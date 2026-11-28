@@ -1,0 +1,43 @@
+Revisión de tipo_lectivo para instalaciones existentes
+
+El valor que ya usa la aplicación es NO_LECTIVO, con guion bajo.
+El script de creación se ha corregido para nuevas instalaciones.
+No se ha ejecutado ninguna migración ni se ha inspeccionado la base de datos en uso.
+Este documento es una propuesta de revisión, no un script ejecutable de migración.
+
+Por qué una instalación existente necesita revisión
+
+- Java utiliza @Enumerated(EnumType.STRING): el texto guardado debe coincidir con LECTIVO o NO_LECTIVO.
+- El CHECK antiguo del script admitía NO LECTIVO. Si sigue activo, puede rechazar NO_LECTIVO.
+- Una fila con NO LECTIVO no corresponde al enum Java y puede fallar al leerse.
+- CREATE TABLE IF NOT EXISTS no sustituye la definición de una tabla existente.
+- No hay que suponer que Hibernate haya corregido un CHECK antiguo ni que todas las instalaciones tengan el mismo tipo de columna.
+
+Comprobaciones propuestas para una revisión posterior autorizada
+
+Estas consultas son de solo lectura. Se incluyen para preparar la revisión; no se han ejecutado:
+
+SELECT VERSION();
+SHOW CREATE TABLE moscosos_solicitudes;
+SELECT tipo_lectivo, COUNT(*) AS total
+FROM moscosos_solicitudes
+GROUP BY tipo_lectivo;
+
+Propuesta concreta según el resultado
+
+1. Guardar una copia de la tabla y de su definición. Probar primero en una copia aislada.
+2. Si solo existen LECTIVO y NO_LECTIVO y las restricciones ya son compatibles, no migrar nada.
+3. Si existen filas con NO LECTIVO, preparar su conversión a NO_LECTIVO conservando IDs, profesores, fechas, estados y motivos.
+4. Si el CHECK antiguo bloquea la conversión, preparar una restricción transitoria que admita los tres textos durante la conversión y terminar admitiendo solo LECTIVO y NO_LECTIVO.
+5. Si la columna es un ENUM de la base de datos, revisar también sus valores permitidos; no basta con cambiar el CHECK.
+6. Si aparecen otros valores, detener la conversión y revisar su significado; no reemplazarlos automáticamente.
+7. Verificar recuentos, lectura desde Java y rechazo de valores inválidos antes de aplicar el procedimiento a la instalación real.
+
+El SQL de modificación debe ajustarse al motor, versión y definición obtenidos. Los cambios de esquema requieren un plan de restauración con la copia previa; no se debe confiar únicamente en un ROLLBACK.
+La aplicación de esa migración a la base de datos en uso queda pendiente de revisar el resultado de las consultas y acordar el procedimiento.
+
+Validación realizada ahora
+
+TipoLectivoSqlTest ejecuta las instrucciones de creación de tablas del script en una base H2 en memoria, omitiendo únicamente CREATE DATABASE y USE.
+Comprueba que se aceptan los dos valores del enum y se rechazan NO LECTIVO y OTRO, con datos ficticios.
+Esta prueba verifica la coherencia del script; no valida una migración sobre MySQL o MariaDB ni demuestra cuál es el esquema de una instalación existente.

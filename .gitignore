@@ -1,1 +1,23 @@
 site/
+# Compilaciones y resultados de pruebas
+build/
+target/
+bin/
+obj/
+coverage/
+*.class
+
+# Caches y configuracion de editores
+.idea/
+.vs/
+.dart_tool/
+.gradle/
+.kotlin/
+ephemeral/
+.plugin_symlinks/
+__pycache__/
+*.iml
+*.user
+*.suo
+*.pyc
+*.log
