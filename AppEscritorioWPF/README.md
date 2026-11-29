@@ -75,24 +75,6 @@ mantiene la sesión y permite corregir los datos; cancelar no guarda cambios.
 Las pantallas mantienen el estilo de recursos de `App.xaml` y la organización con
 eventos que ya usaba el equipo. No se añaden dependencias ni cambios a la API o SQL.
 
-## Comprobaciones aisladas
-
-Desde la carpeta principal del repositorio, en Windows con el SDK .NET 10:
-
-```powershell
-dotnet run --project pruebas/wpf/PruebasWpf.csproj
-```
-
-Es un ejecutable de comprobaciones sin bibliotecas adicionales. Carga los controles
-y estilos reales, usa únicamente un servidor simulado en un puerto local aleatorio
-y coloca las preferencias de ese proceso en una carpeta temporal. No muestra
-ventanas ni utiliza la API, XAMPP o los ajustes habituales del usuario.
-
-Comprueba contratos HTTP, roles, entrada y salida, estado recuperado, doble pulsación,
-errores, respuestas pendientes de vistas anteriores, validaciones, cambio de
-credenciales y navegación al login. Genera capturas de los controles en su carpeta
-temporal para revisar la presentación.
-
 ## Prueba manual con datos ficticios
 
 1. En una instalación de pruebas, iniciar sesión como profesor en WPF.

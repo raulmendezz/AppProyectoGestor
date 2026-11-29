@@ -8,7 +8,6 @@ Proyecto de gestión de permisos con API Spring Boot, aplicación móvil Flutter
 - `AppMovilFlutter`: aplicación móvil.
 - `AppEscritorioWPF`: aplicación de escritorio para Windows.
 - `docs`: documentación del proyecto.
-- `pruebas`: comprobaciones adicionales del proyecto.
 
 ## Requisitos
 
