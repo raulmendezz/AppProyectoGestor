@@ -104,6 +104,6 @@ Más información en [el README de WPF](AppEscritorioWPF/README.md).
 
 ## Archivos que se regeneran
 
-Flutter, Java y WPF generan carpetas como `.dart_tool`, `build`, `target`, `bin` y `obj` al preparar las dependencias, compilar y ejecutar. Los `.gitignore` del proyecto las excluyen de Git. Se conservan el código fuente, las pruebas y los archivos que declaran las dependencias, incluido `pubspec.lock`.
+Flutter, Java y WPF generan carpetas como `.dart_tool`, `build`, `target`, `bin` y `obj` al preparar las dependencias, compilar y ejecutar. Los `.gitignore` del proyecto las excluyen de Git. Se conservan el código fuente y los archivos que declaran las dependencias, incluido `pubspec.lock`.
 
 Referencias: [comandos de Flutter](https://docs.flutter.dev/reference/flutter-cli) y [ejecución con dotnet run](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run).

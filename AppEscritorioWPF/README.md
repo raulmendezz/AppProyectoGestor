@@ -75,20 +75,5 @@ mantiene la sesión y permite corregir los datos; cancelar no guarda cambios.
 Las pantallas mantienen el estilo de recursos de `App.xaml` y la organización con
 eventos que ya usaba el equipo. No se añaden dependencias ni cambios a la API o SQL.
 
-## Prueba manual con datos ficticios
-
-1. En una instalación de pruebas, iniciar sesión como profesor en WPF.
-2. Fichar desde Inicio y comprobar que cambia a **Desfichar**.
-3. Entrar con el mismo profesor en Flutter y actualizar el fichaje: debe aparecer
-   también **Desfichar**.
-4. Registrar la salida desde uno de los dos clientes y actualizar el otro. Deben
-   mostrar el mismo estado y conservar un solo intervalo en la BD.
-5. En WPF, cambiar las credenciales desde Ajustes. Comprobar el retorno al login y
-   entrar con los datos nuevos.
-6. Repetir con un nombre ocupado o contraseña actual incorrecta: debe mostrar el
-   error sin cerrar la sesión.
-7. Entrar como administrador: debe tener el reloj y acceso al cambio de credenciales,
-   sin poder fichar.
-
 Referencias técnicas: [temporizador de WPF](https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatchertimer?view=windowsdesktop-10.0)
 y [control del cierre de una ventana](https://learn.microsoft.com/en-us/dotnet/api/system.windows.window.closing?view=windowsdesktop-10.0).
