@@ -1,6 +1,7 @@
 package com.example.api_bloqueoDias.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import com.example.api_bloqueoDias.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,6 +15,10 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2Error;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -36,10 +41,18 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withSecretKey(
+    public JwtDecoder jwtDecoder(UsuarioRepository usuarios, JwtTokenService tokens) {
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(
                 new SecretKeySpec(jwtSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256")
         ).build();
+        OAuth2TokenValidator<Jwt> credenciales = jwt -> {
+            boolean vigente = jwt.getSubject() != null && usuarios.findByUsername(jwt.getSubject())
+                    .filter(usuario -> tokens.credencialesVigentes(jwt, usuario)).isPresent();
+            return vigente ? OAuth2TokenValidatorResult.success() : OAuth2TokenValidatorResult.failure(
+                    new OAuth2Error("invalid_token", "Las credenciales han cambiado. Inicia sesión de nuevo.", null));
+        };
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(JwtValidators.createDefault(), credenciales));
+        return decoder;
     }
 
     @Bean
@@ -62,6 +75,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error")
                         .permitAll()
+                        .requestMatchers("/api/fichajes/**").hasRole("PROFESOR")
                         // Datos de profesores, grupos y horarios: solo ADMIN (el profesor usa /api/auth/me)
                         .requestMatchers(HttpMethod.GET, "/api/profesores/**", "/api/grupos-alumnado/**",
                                 "/api/sesiones-horario/**", "/api/consultas/**").hasRole("ADMIN")

@@ -6,7 +6,10 @@ class ApiConfig {
 
   // URL activa. Se carga al arrancar desde SharedPreferences; si no hay nada guardado,
   // se usa el valor de --dart-define=API_URL o, en su defecto, localhost.
-  static String urlBase = String.fromEnvironment('API_URL', defaultValue: 'http://10.0.2.2:8080');
+  static String urlBase = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'http://10.0.2.2:8080',
+  );
 
   // Tiempo máximo de espera de cada petición.
   static const Duration tiempoEspera = Duration(seconds: 10);
@@ -14,6 +17,8 @@ class ApiConfig {
   // Endpoints que usa la app.
   static const String login = '/api/auth/login';
   static const String me = '/api/auth/me';
+  static const String credenciales = '/api/auth/credenciales';
+  static const String fichajes = '/api/fichajes';
   static const String bloqueos = '/api/bloqueos-calendario';
   static const String solicitudes = '/api/moscosos-solicitudes';
   static const String configuracion = '/api/configuracion';

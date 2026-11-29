@@ -4,6 +4,7 @@
 export 'package:app_proyecto/widgets/common/boton_modo_noche.dart';
 export 'package:app_proyecto/widgets/common/curved_header.dart';
 export 'package:app_proyecto/widgets/common/custom_bottom_nav.dart';
+export 'package:app_proyecto/widgets/common/imagen_con_placeholder.dart';
 
 // Calendario
 export 'package:app_proyecto/widgets/calendario/boton_plegar.dart';

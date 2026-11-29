@@ -15,8 +15,8 @@ Base URL: `http://localhost:8080`
 
 | Rol | Permisos |
 |---|---|
-| `ADMIN` | Todo: lectura y escritura en todos los recursos, y resolver solicitudes. |
-| `PROFESOR` | Solo lectura (GET) de bloqueos y configuración (profesores, grupos y sesiones: 403; su perfil lo obtiene con `/api/auth/me`). En solicitudes solo ve, crea, edita y borra **las suyas**. |
+| `ADMIN` | Lectura y escritura en los recursos de gestión, resolver solicitudes y cambiar sus propias credenciales. El fichaje es exclusivo de profesores. |
+| `PROFESOR` | Lectura (GET) de bloqueos y configuración (profesores, grupos y sesiones: 403; su perfil lo obtiene con `/api/auth/me`). En solicitudes solo ve, crea, edita y borra **las suyas**. Puede cambiar sus credenciales y registrar sus propios fichajes. |
 
 Un `PROFESOR` recibe `403 Forbidden` en:
 
@@ -37,6 +37,7 @@ Las solicitudes de un `PROFESOR` se asocian al profesor enlazado a su usuario (c
 |---|---|---|---|
 | POST | `/api/auth/login` | Obtiene un token JWT | Público |
 | GET | `/api/auth/me` | Usuario logueado y su profesor | Cualquier rol |
+| PUT | `/api/auth/credenciales` | Cambia las credenciales propias | Cualquier rol |
 
 ### POST /api/auth/login — body
 ```json
@@ -56,6 +57,46 @@ Las solicitudes de un `PROFESOR` se asocian al profesor enlazado a su usuario (c
 
 Credenciales incorrectas → `401 Unauthorized` con formato `ApiError`.
 
+### PUT /api/auth/credenciales — body
+
+```json
+{
+  "passwordActual": "clave_actual_ficticia",
+  "nuevoUsername": "docente_prueba",
+  "nuevaPassword": "clave_nueva_ficticia"
+}
+```
+
+La contraseña actual es obligatoria. Se puede omitir `nuevoUsername` o `nuevaPassword`
+para conservar ese dato; `null` también lo conserva. Debe existir algún cambio.
+El usuario se obtiene del token, nunca de un identificador enviado en el cuerpo.
+No se permite cambiar el rol ni el profesor asociado.
+
+- Nombre de usuario: entre 1 y 50 caracteres; se quitan los espacios de los extremos.
+- Contraseña nueva: no vacía ni formada solo por espacios, con un máximo técnico de
+  72 bytes UTF-8 por BCrypt. Los espacios de la contraseña se conservan.
+- `204 No Content`: cambio guardado. Hay que iniciar sesión con las credenciales nuevas.
+- `400 Bad Request`: faltan datos, no hay cambios o los valores no son válidos.
+- `401 Unauthorized`: falta el token, ya no es válido o la contraseña actual es incorrecta.
+- `409 Conflict`: nombre de usuario ocupado.
+
+Se mantienen los errores `ApiError`. La actualización es transaccional: si falla una
+validación no se cambia ninguno de los dos datos.
+
+Los JWT nuevos incluyen un sello HMAC de la cuenta y de su hash BCrypt actual.
+En cada petición se comprueba que siga vigente, además de la firma y caducidad del JWT.
+Al cambiar las credenciales se genera un hash BCrypt nuevo, incluso si solo cambia el
+nombre: los tokens anteriores dejan de servir y no se reactivan al recuperar un nombre
+antiguo. El token no contiene la contraseña ni el hash BCrypt.
+
+Al instalar esta actualización hay que volver a iniciar sesión en Flutter y WPF:
+los tokens de la versión anterior no tienen ese sello. Los endpoints y la respuesta
+del login conservan su formato. No se añaden tablas ni columnas.
+
+En Flutter: **Ajustes → Usuario y contraseña**. Al guardar se limpia la sesión y las
+solicitudes en memoria, y se vuelve al login. Un error conserva la sesión y permite
+reintentar; cancelar o volver atrás no guarda cambios.
+
 ### GET /api/auth/me — respuesta 200 (PROFESOR)
 ```json
 {
@@ -74,7 +115,52 @@ Credenciales incorrectas → `401 Unauthorized` con formato `ApiError`.
 
 Usuario sin profesor enlazado (p. ej. `admin`): `{ "username": "admin", "rol": "ADMIN", "profesor": null }`.  
 Sin token → `401 Unauthorized`.  
-Al arrancar, `DataSeeder` enlaza el usuario `user` al profesor con id 1 (lo crea con datos de prueba si no existe).
+En una instalación sin usuarios, `DataSeeder` crea las dos cuentas de ejemplo y enlaza
+el usuario profesor al profesor con id 1 (lo crea con datos de prueba si no existe).
+Si ya hay usuarios, no recrea las cuentas iniciales ni restablece sus credenciales.
+
+---
+
+## Fichajes `/api/fichajes`
+
+Solo el rol `PROFESOR`; sin token se devuelve `401` y un administrador recibe `403`.
+El profesor se obtiene del usuario autenticado, no de un identificador enviado.
+
+| Método | Ruta | Respuesta correcta |
+|---|---|---|
+| GET | `/api/fichajes/actual` | `200`: estado del fichaje propio |
+| POST | `/api/fichajes/entrada` | `201`: entrada registrada |
+| POST | `/api/fichajes/salida` | `200`: salida registrada |
+
+Los POST no necesitan cuerpo. La API asigna identificador y horas.
+
+Estado sin fichaje abierto:
+
+```json
+{ "fichado": false, "fichaje": null }
+```
+
+Estado con fichaje abierto (ejemplo ficticio):
+
+```json
+{
+  "fichado": true,
+  "fichaje": { "idFichaje": 7, "entrada": "2026-12-04T08:00:00Z", "salida": null }
+}
+```
+
+La entrada y la salida devuelven el objeto `fichaje` del ejemplo, sin el envoltorio.
+Una salida correcta contiene además `salida`, con su instante UTC. Flutter muestra
+las horas en la zona local del dispositivo.
+
+Solo puede haber un fichaje abierto por profesor. Una entrada duplicada o una salida
+sin entrada devuelve `409` con `ApiError`. Se permiten varios intervalos en un día.
+Un profesor sin cuenta enlazada a un profesor también recibe `409`.
+
+Cerrar sesión o cerrar la app no registra una salida. El fichaje se recupera de la
+base de datos al volver a entrar. No se cierra automáticamente al cambiar de día.
+
+La tabla nueva es `fichajes`. Consulta la [guía de puesta en marcha y demostración](prueba_fichajes.md).
 
 ---
 
@@ -87,6 +173,29 @@ Al arrancar, `DataSeeder` enlaza el usuario `user` al profesor con id 1 (lo crea
 | POST | `/api/profesores` | Crea un profesor | ADMIN |
 | PUT | `/api/profesores/{id}` | Actualiza un profesor | ADMIN |
 | DELETE | `/api/profesores/{id}` | Elimina un profesor | ADMIN |
+| POST | `/api/profesores/importar-xml` | Importa profesores nuevos desde un archivo XML, todo o nada | ADMIN |
+
+### POST /api/profesores/importar-xml
+
+Enviar `multipart/form-data` con un archivo en el campo `archivo`, usando el token
+del administrador. El [formato y la demostración con Swagger](importacion_xml.md)
+incluyen un XML con datos ficticios.
+
+Respuesta `201 Created`:
+
+```json
+{ "importados": 2 }
+```
+
+- `400`: archivo ausente, vacío, malformado o con campos no válidos.
+- `401`: falta un token válido.
+- `403`: el usuario no es administrador.
+- `409`: DNI repetido en el archivo o ya existente; no se guarda ningún profesor del archivo.
+- `413`: archivo mayor que el límite de carga de Spring Boot (1 MB por defecto).
+- `415`: la petición no utiliza `multipart/form-data`.
+
+Los errores conservan el formato `ApiError`. No se admiten identificadores de profesor
+en el XML: la base de datos los genera. No se actualizan profesores ni se crean cuentas.
 
 ---
 

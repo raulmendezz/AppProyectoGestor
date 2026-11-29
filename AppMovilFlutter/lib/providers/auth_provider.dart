@@ -32,6 +32,23 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<String?> cambiarCredenciales(
+    String passwordActual, {
+    String? nuevoUsername,
+    String? nuevaPassword,
+  }) async {
+    try {
+      await AuthService.cambiarCredenciales(
+        passwordActual,
+        nuevoUsername: nuevoUsername,
+        nuevaPassword: nuevaPassword,
+      );
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
+  }
+
   void cerrarSesion() {
     AuthService.cerrarSesion();
     _usuario = null;

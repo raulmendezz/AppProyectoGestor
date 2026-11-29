@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:app_proyecto/theme/app_tema.dart';
+import 'package:app_proyecto/widgets/common/imagen_con_placeholder.dart';
 
 /// Logo M&Z con animación de entrada (aparece y crece) y un pulso suave continuo.
 class SplashLogo extends StatefulWidget {
@@ -58,7 +59,7 @@ class _SplashLogoState extends State<SplashLogo> with TickerProviderStateMixin {
                   ],
                 ),
                 clipBehavior: Clip.antiAlias,
-                child: Image.asset('assets/images/icono_app.png', fit: BoxFit.cover),
+                child: const ImagenConPlaceholder(ruta: 'assets/images/icono_app.png'),
               ),
             ),
             const SizedBox(height: 32),

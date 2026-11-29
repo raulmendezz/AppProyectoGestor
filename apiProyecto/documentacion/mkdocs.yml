@@ -12,6 +12,7 @@ theme:
 nav:
   - Inicio: index.md
   - Endpoints de la API: api.md
+  - Importación XML de profesores: importacion_xml.md
   - Modelo de Datos: modelo.md
   - Variables de Entorno: configuracion.md
 

@@ -19,9 +19,17 @@ class CalendarioNavegacion extends StatelessWidget {
           icon: const Icon(Icons.chevron_left, color: Colors.white),
           onPressed: calendario.anterior,
         ),
-        Text(
-          '${nombreMes(mes)} ${mes.year}',
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        Expanded(
+          child: Text(
+            '${nombreMes(mes)} ${mes.year}',
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
         IconButton(
           icon: const Icon(Icons.chevron_right, color: Colors.white),

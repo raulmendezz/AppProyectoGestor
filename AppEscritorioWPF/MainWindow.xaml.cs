@@ -118,6 +118,11 @@ public partial class MainWindow : Window
             Sesion.Cerrar();
             MostrarLogin();
         };
+        vista.CredencialesCambiadas += (_, _) =>
+        {
+            Sesion.Cerrar();
+            MostrarLogin();
+        };
         Mostrar(vista, "Ajustes");
     }
 

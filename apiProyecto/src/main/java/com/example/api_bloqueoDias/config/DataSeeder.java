@@ -26,6 +26,9 @@ public class DataSeeder {
 
  @PostConstruct
  void seed() {
+  // Las cuentas de ejemplo solo se crean en una instalación sin usuarios.
+  // Así no reaparecen con su nombre original después de cambiarlas.
+  if (repo.count() > 0) return;
   sembrar(adminUsername, adminPassword, Rol.ADMIN);
   sembrar(userUsername, userPassword, Rol.PROFESOR);
   enlazarProfesor(userUsername);

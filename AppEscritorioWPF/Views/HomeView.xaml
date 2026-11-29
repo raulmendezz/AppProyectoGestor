@@ -19,7 +19,31 @@
             </Grid>
         </Border>
 
-        <UniformGrid Grid.Row="1" Columns="2" MaxWidth="640" Margin="16,20,16,0" VerticalAlignment="Top">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
+          <StackPanel>
+            <Border Style="{StaticResource TarjetaEstilo}" MaxWidth="608" Margin="24,20,24,0" Padding="20">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Name="HoraTextBlock" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource AzulPincel}"/>
+                            <TextBlock x:Name="FechaTextBlock" Foreground="{StaticResource TextoSecundarioPincel}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="ActualizarFichajeBoton" Grid.Column="1" Style="{StaticResource BotonIconoEstilo}"
+                                Content="&#xE72C;" ToolTip="Actualizar fichaje" Click="ActualizarFichajeBoton_Click"/>
+                    </Grid>
+                    <StackPanel x:Name="FichajeStackPanel" Margin="0,16,0,0">
+                        <TextBlock x:Name="EstadoFichajeTextBlock" Text="Consultando fichaje..." TextWrapping="Wrap"/>
+                        <TextBlock x:Name="MensajeFichajeTextBlock" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        <Button x:Name="FicharBoton" Style="{StaticResource BotonPrimarioEstilo}" Content="Fichar"
+                                IsEnabled="False" Margin="0,12,0,0" Click="FicharBoton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <UniformGrid Columns="2" MaxWidth="640" Margin="16,20,16,20" VerticalAlignment="Top">
             <Button x:Name="PermisosBoton" Style="{StaticResource BotonTarjetaEstilo}" Height="150" Tag="Permisos" Click="TarjetaBoton_Click">
                 <StackPanel>
                     <Border Style="{StaticResource InsigniaIconoEstilo}" Width="64" Height="64" CornerRadius="18">
@@ -68,7 +92,9 @@
                     <TextBlock Text="Preferencias" FontSize="12" Foreground="{StaticResource TextoSecundarioPincel}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                 </StackPanel>
             </Button>
-        </UniformGrid>
+            </UniformGrid>
+          </StackPanel>
+        </ScrollViewer>
 
         <Button x:Name="SalirBoton" Grid.Row="2" Style="{StaticResource BotonSecundarioEstilo}" MaxWidth="608" Margin="24,0,24,24" Content="Cerrar sesión" Click="SalirBoton_Click"/>
     </Grid>
