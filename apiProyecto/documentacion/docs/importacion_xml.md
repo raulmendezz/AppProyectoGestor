@@ -83,29 +83,23 @@ archivo XML vacío o sin ningún `<profesor>` también se rechaza.
 El límite de archivo usa `spring.servlet.multipart.max-file-size`, igual que la carga
 de Spring Boot: 1 MB por defecto. No se ha cambiado la configuración del proyecto.
 
-## Cómo probarlo desde Swagger
+## Importar desde Swagger
 
-Estos pasos escriben datos en la base a la que conecte la API. Para la demostración,
-usar una instalación de pruebas y el archivo ficticio incluido. Durante el desarrollo
-solo se han ejecutado pruebas aisladas con H2.
+La operación registra profesores en la base de datos a la que conecta la API.
 
-1. Arrancar manualmente la API actualizada en la instalación de pruebas.
+1. Iniciar MySQL y la API.
 2. Abrir `http://localhost:8080/swagger-ui.html`.
-3. En `POST /api/auth/login`, usar la cuenta ADMIN y su contraseña actual. Copiar el
-   valor `token` de la respuesta.
+3. En `POST /api/auth/login`, iniciar sesión como ADMIN y copiar el valor `token`.
 4. Pulsar **Authorize** y pegar el token. El esquema Bearer añade la cabecera de
    autenticación; no es necesario escribir la palabra `Bearer` en ese campo.
 5. Abrir `POST /api/profesores/importar-xml` y pulsar **Try it out**.
-6. En el campo `archivo`, seleccionar `apiProyecto/ejemplos/profesores.xml` y ejecutar.
-7. Debe devolver `201` con `{"importados":2}`. En phpMyAdmin, tabla `profesores`, deben
-   aparecer las dos filas nuevas y conservarse las anteriores.
-8. Repetir la carga del mismo archivo: debe devolver `409` y no añadir filas.
-9. En una copia del XML, quitar un campo obligatorio del segundo profesor. Debe
-   devolver `400` sin importar ninguno de los dos.
-10. Probar con una cuenta PROFESOR: debe devolver `403`.
+6. En `archivo`, seleccionar el XML de profesores con el formato descrito y ejecutar.
+   El archivo `apiProyecto/ejemplos/profesores.xml` muestra el formato con datos ficticios.
+7. La respuesta `201` indica el número de profesores importados. Los nuevos registros
+   quedan disponibles en las consultas de profesores existentes.
 
-No hace falta volver a importar el SQL ni cambiar las aplicaciones Flutter o WPF.
-Los registros nuevos estarán disponibles en las consultas de profesores existentes.
+Si la API detecta un error de formato, datos o DNI duplicados, rechaza la carga
+completa y devuelve el motivo. Solo ADMIN puede realizar esta operación.
 
 ## Dónde está cada parte
 
@@ -116,32 +110,10 @@ Los registros nuevos estarán disponibles en las consultas de profesores existen
 | `ProfesorRepository.java` | Comprueba DNI existentes y guarda las entidades |
 | `ImportacionProfesoresDto.java` | Devuelve el número de profesores importados |
 | `GlobalExceptionHandler.java` | Mantiene los errores `ApiError`, incluidos los de carga de archivos |
-| `ProfesorImportacionXmlTest.java` | Pruebas aisladas con H2 y peticiones multipart simuladas |
 
 El lector utiliza las clases XML incluidas en Java. Se desactivan DTD y accesos a
 recursos externos: un archivo de profesores no necesita leer ficheros del equipo ni
 conectarse a otras direcciones.
-
-## Validación y explicación para la exposición
-
-Las pruebas cubren importación correcta, todos los campos obligatorios y sus límites,
-tildes, caracteres XML, codificación, duplicados, archivos incorrectos, permisos,
-tamaño de archivo, descripción OpenAPI y conservación del CRUD JSON existente.
-
-Una prueba provoca un fallo controlado con una restricción temporal creada únicamente
-en H2. Comprueba que se revierten incluso las filas insertadas antes del fallo y
-retira la restricción al terminar. No modifica el script SQL ni una base real.
-
-Desde `apiProyecto`, en esta terminal con Java 25:
-
-```powershell
-.\mvnw.cmd "-Dmaven.compiler.proc=full" test
-```
-
-Para explicarlo al profesor: «El administrador carga un XML con varios profesores.
-La API comprueba su estructura, los campos y que los DNI no estén repetidos. Solo si
-todo es correcto guarda la carga completa; si falla algo, no queda una importación a
-medias. Utilizamos la misma tabla de profesores que ya tenía el proyecto.»
 
 Referencias técnicas: [carga multipart en Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/multipart-forms.html)
 y [lectura XML segura con las clases de Java](https://docs.oracle.com/en/java/javase/17/security/java-api-xml-processing-jaxp-security-guide.html).

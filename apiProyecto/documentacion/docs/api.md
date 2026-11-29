@@ -160,7 +160,7 @@ Un profesor sin cuenta enlazada a un profesor también recibe `409`.
 Cerrar sesión o cerrar la app no registra una salida. El fichaje se recupera de la
 base de datos al volver a entrar. No se cierra automáticamente al cambiar de día.
 
-La tabla nueva es `fichajes`. Consulta la [guía de puesta en marcha y demostración](prueba_fichajes.md).
+La tabla nueva es `fichajes`. Consulta la [guía de funcionamiento del fichaje](fichajes.md).
 
 ---
 

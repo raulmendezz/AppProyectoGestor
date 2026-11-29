@@ -30,8 +30,8 @@ Swagger: http://localhost:8080/swagger-ui.html
 
 ## Credenciales y fichajes
 
-- [Cambiar usuario y contraseña propios (tarea #6)](documentacion/docs/prueba_cambio_credenciales.md).
-- [Fichaje real del profesor desde Flutter (tarea #9)](documentacion/docs/prueba_fichajes.md).
+- [Cambiar usuario y contraseña propios (tarea #6)](documentacion/docs/credenciales.md).
+- [Fichaje real del profesor desde Flutter (tarea #9)](documentacion/docs/fichajes.md).
 - [Contrato de los endpoints](documentacion/docs/api.md).
 
 La tarea #6 conserva la tabla `usuarios`. Al actualizar la API hay que volver a iniciar
@@ -50,7 +50,7 @@ dato inválido o DNI duplicado rechaza el archivo sin guardar registros parciale
 No actualiza profesores existentes ni crea usuarios o contraseñas.
 
 - [XML ficticio de ejemplo](ejemplos/profesores.xml).
-- [Formato, prueba con Swagger y explicación para la exposición](documentacion/docs/importacion_xml.md).
+- [Formato e importación desde Swagger](documentacion/docs/importacion_xml.md).
 
 La funcionalidad utiliza la tabla `profesores` existente, sin cambios de esquema ni
 dependencias nuevas. Las funciones actuales de Flutter y WPF se conservan.

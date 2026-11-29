@@ -1,6 +1,6 @@
 # Fichaje real del profesor (tarea #9)
 
-## Funcionamiento acordado
+## Funcionamiento
 
 Inicio conserva el saludo y las secciones existentes. Añade un reloj y, para el
 profesor conectado, un botón **Fichar** que pasa a **Desfichar** cuando la API confirma
@@ -45,7 +45,6 @@ El último bloque de `database/gestion_digital_permisos.sql` crea esta tabla y s
 Las instrucciones anteriores se conservan. No se añaden `DROP`, `TRUNCATE` ni cambios
 de las restricciones de las tablas existentes.
 
-No se ha ejecutado el script contra MySQL durante el desarrollo de esta entrega.
 Con `spring.jpa.hibernate.ddl-auto=update`, al arrancar esta versión de la API,
 Hibernate intentará crear `fichajes` si no existe. Esa será la incorporación de la
 tabla a la instalación real: no hace falta borrar la base de datos ni reimportar todo
@@ -88,37 +87,3 @@ global de la base de datos ni el de los servicios existentes.
 
 Referencias: [FOR UPDATE en MariaDB](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/for-update)
 y [lecturas por nivel de aislamiento en MySQL](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html).
-
-## Cómo demostrarlo con datos ficticios
-
-1. En una instalación de pruebas, arrancar la versión actualizada de la API y entrar
-   en Flutter con un profesor de ejemplo.
-2. En Inicio, comprobar el saludo, el reloj y el botón **Fichar**.
-3. Pulsar **Fichar**: debe cambiar a **Desfichar** y mostrar la entrada confirmada.
-4. Cerrar sesión y volver a entrar: debe seguir apareciendo **Desfichar**.
-5. Pulsar **Desfichar**: se guarda la salida en el mismo registro.
-6. Consultar `fichajes` en phpMyAdmin para comprobar sus horas y el profesor asociado.
-   Se muestran en UTC en la tabla; la app las muestra en hora local.
-7. Volver a fichar y salir para comprobar que se crea un segundo registro.
-8. Entrar con el administrador: debe ver el reloj, sin poder fichar.
-
-Para explicarlo al profesor: «El móvil pide registrar una entrada o una salida. La API
-comprueba quién es el profesor y si ya tiene una entrada abierta. La base guarda las
-horas y conserva el registro, así que no se pierde al cerrar la aplicación.»
-
-## Validación automatizada
-
-- `FichajeTest`: permisos, identidad del profesor, horas del servidor, entradas y salidas,
-  duplicados, conservación del historial, sesión nueva y cambio de nombre de usuario.
-- `FichajeConcurrenciaTest`: dos entradas o dos salidas simultáneas sobre H2, con
-  transacciones independientes. Solo una de las dos se admite.
-- `FichajeMariaDbCompatibilidadTest`: usa el dialecto MySQL sobre otra base H2 en
-  memoria e inspecciona las consultas ejecutadas al entrar y salir. Comprueba que
-  conservan `FOR UPDATE` y no incluyen el sufijo incompatible `OF`.
-- `FichajesSqlTest`: ejecuta el script real en H2 en modo MySQL, repite su carga y
-  comprueba que conserva datos y exige un profesor válido.
-- `fichajes_test.dart`: panel de Inicio, reloj, roles, estado recuperado, errores de red,
-  peticiones HTTP simuladas y limpieza de datos al cerrar sesión.
-
-Se ejecuta además la regresión anterior de API y Flutter. H2 no sustituye una prueba
-de integración con el MySQL real; esa conexión no se ha utilizado en estas pruebas.

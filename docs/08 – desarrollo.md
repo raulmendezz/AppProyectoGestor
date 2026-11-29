@@ -49,5 +49,4 @@ campo multipart `archivo`. Utiliza los campos de la tabla `profesores` existente
 La carga es completa o nada: se rechazan campos inválidos y DNI duplicados, sin
 actualizar profesores existentes ni crear cuentas. El ejemplo ficticio está en
 `apiProyecto/ejemplos/profesores.xml` y la guía de Swagger en
-`apiProyecto/documentacion/docs/importacion_xml.md`. La implementación se valida
-con H2, incluyendo la reversión de inserciones si falla la base de datos.
+`apiProyecto/documentacion/docs/importacion_xml.md`.
