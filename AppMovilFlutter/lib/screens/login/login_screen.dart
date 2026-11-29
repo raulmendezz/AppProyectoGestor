@@ -84,9 +84,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
                         ),
                         clipBehavior: Clip.hardEdge,
-                        child: Image.asset(
-                          'assets/images/logo.png',
-                          fit: BoxFit.cover,
+                        child: const ImagenConPlaceholder(
+                          ruta: 'assets/images/logo.png',
                         ),
                       ),
                     ),

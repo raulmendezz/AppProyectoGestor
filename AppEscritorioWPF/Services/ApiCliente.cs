@@ -96,6 +96,63 @@ public static class ApiCliente
         return Usuario.DesdeJson(json!.Value);
     }
 
+    public static async Task CambiarCredencialesAsync(string passwordActual, string? nuevoUsername = null, string? nuevaPassword = null)
+    {
+        var datos = new Dictionary<string, string> { ["passwordActual"] = passwordActual };
+        if (nuevoUsername != null) datos["nuevoUsername"] = nuevoUsername;
+        if (nuevaPassword != null) datos["nuevaPassword"] = nuevaPassword;
+        try
+        {
+            await EnviarAsync(HttpMethod.Put, "/api/auth/credenciales", datos);
+        }
+        catch (JsonException)
+        {
+            throw new ApiException("La API ha devuelto una respuesta no válida.");
+        }
+    }
+
+    public static async Task<Fichaje?> ObtenerFichajeActualAsync()
+    {
+        try
+        {
+            var json = await EnviarAsync(HttpMethod.Get, "/api/fichajes/actual");
+            if (json == null) throw new ApiException("La API no ha devuelto el estado del fichaje.");
+            if (!json.Value.GetProperty("fichado").GetBoolean()) return null;
+            var fichaje = Fichaje.DesdeJson(json.Value.GetProperty("fichaje"));
+            if (fichaje.Salida != null) throw new ApiException("La API ha devuelto un estado de fichaje no válido.");
+            return fichaje;
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            throw new ApiException("La API ha devuelto un estado de fichaje no válido.");
+        }
+    }
+
+    public static Task<Fichaje> FicharAsync() => RegistrarFichajeAsync(entrada: true);
+
+    public static Task<Fichaje> DesficharAsync() => RegistrarFichajeAsync(entrada: false);
+
+    private static async Task<Fichaje> RegistrarFichajeAsync(bool entrada)
+    {
+        try
+        {
+            // El profesor y las horas los decide la API; el escritorio no los envía.
+            var ruta = entrada ? "/api/fichajes/entrada" : "/api/fichajes/salida";
+            var json = await EnviarAsync(HttpMethod.Post, ruta);
+            if (json == null) throw new ApiException("La API no ha confirmado el fichaje.");
+            var fichaje = Fichaje.DesdeJson(json.Value);
+            if ((entrada && fichaje.Salida != null) || (!entrada && fichaje.Salida == null))
+            {
+                throw new ApiException("La API no ha confirmado el fichaje correctamente. Actualiza su estado.");
+            }
+            return fichaje;
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            throw new ApiException("La API no ha confirmado el fichaje correctamente. Actualiza su estado.");
+        }
+    }
+
     public static async Task<List<BloqueoCalendario>> ObtenerBloqueosAsync()
     {
         var json = await EnviarAsync(HttpMethod.Get, "/api/bloqueos-calendario");

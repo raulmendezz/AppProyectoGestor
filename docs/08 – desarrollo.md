@@ -42,4 +42,12 @@ El código y la documentación se versionan con Git y se alojan en GitHub. La do
 
 ## Importación de datos
 
-Pendiente de implementar según la planificación (Sprint 4: importación de profesores desde XML). Mientras tanto, los datos de prueba se cargan con el volcado SQL de `database/gestion_digital_permisos.sql`.
+Implementada la importación de profesores desde XML del Sprint 4 mediante
+`POST /api/profesores/importar-xml`, disponible para ADMIN. El archivo se envía en el
+campo multipart `archivo`. Utiliza los campos de la tabla `profesores` existente.
+
+La carga es completa o nada: se rechazan campos inválidos y DNI duplicados, sin
+actualizar profesores existentes ni crear cuentas. El ejemplo ficticio está en
+`apiProyecto/ejemplos/profesores.xml` y la guía de Swagger en
+`apiProyecto/documentacion/docs/importacion_xml.md`. La implementación se valida
+con H2, incluyendo la reversión de inserciones si falla la base de datos.

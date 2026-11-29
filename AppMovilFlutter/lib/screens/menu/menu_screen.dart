@@ -6,6 +6,7 @@ import 'package:app_proyecto/navigation/navegacion_principal.dart';
 import 'package:app_proyecto/providers/auth_provider.dart';
 import 'package:app_proyecto/providers/menu_provider.dart';
 import 'package:app_proyecto/widgets/widgets.dart';
+import 'package:app_proyecto/widgets/common/panel_inicio.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -26,7 +27,8 @@ class MenuScreen extends StatelessWidget {
 
     return Scaffold(
       bottomNavigationBar: const CustomBottomNavBar(currentIndex: 0),
-      body: Column(
+      body: ListView(
+        padding: EdgeInsets.zero,
         children: [
           CurvedHeader(
             height: 180,
@@ -35,14 +37,35 @@ class MenuScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Bienvenido/a', style: TextStyle(color: Colors.white70)),
-                      Text('Hola, ${usuario.primerNombre}', style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 4),
-                      const Text('¿Qué quieres hacer hoy?', style: TextStyle(color: Colors.white70)),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Bienvenido/a',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                        Text(
+                          'Hola, ${usuario.primerNombre}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          '¿Qué quieres hacer hoy?',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                      ],
+                    ),
                   ),
                   Row(
                     children: [
@@ -53,61 +76,85 @@ class MenuScreen extends StatelessWidget {
                         child: CircleAvatar(
                           radius: 25,
                           backgroundColor: Colors.amber,
-                          child: Text(usuario.iniciales, style: const TextStyle(color: Color(0xFF1C3A70), fontWeight: FontWeight.bold)),
+                          child: Text(
+                            usuario.iniciales,
+                            style: const TextStyle(
+                              color: Color(0xFF1C3A70),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
           ),
-          Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(24),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                childAspectRatio: 1.1,
-              ),
-              itemCount: menuItems.length,
-              itemBuilder: (context, index) {
-                final item = menuItems[index];
-                return GestureDetector(
-                  onTap: () {
-                    final int? seccion = switch (item.titulo) {
-                      'Permisos' => 2,
-                      'Calendario' => 1,
-                      'Avisos' => 3,
-                      'Mi perfil' => 4,
-                      'Ajustes' => 5,
-                      _ => null,
-                    };
-                    if (seccion != null) abrirSeccion(context, seccion);
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10, offset: const Offset(0, 4))
-                      ]
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(item.icono, color: Theme.of(context).colorScheme.primary, size: 32),
-                        const SizedBox(height: 12),
-                        Text(item.titulo, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 4),
-                        Text(item.subtitulo, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-                      ],
-                    ),
-                  ),
-                );
-              },
+          const PanelInicio(),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(24),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              mainAxisExtent: 150,
             ),
+            itemCount: menuItems.length,
+            itemBuilder: (context, index) {
+              final item = menuItems[index];
+              return GestureDetector(
+                onTap: () {
+                  final int? seccion = switch (item.titulo) {
+                    'Permisos' => 2,
+                    'Calendario' => 1,
+                    'Avisos' => 3,
+                    'Mi perfil' => 4,
+                    'Ajustes' => 5,
+                    _ => null,
+                  };
+                  if (seccion != null) abrirSeccion(context, seccion);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        item.icono,
+                        color: Theme.of(context).colorScheme.primary,
+                        size: 32,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        item.titulo,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        item.subtitulo,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
           Padding(
             padding: const EdgeInsets.all(24.0),
@@ -116,11 +163,16 @@ class MenuScreen extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 50),
                 side: BorderSide(color: Theme.of(context).colorScheme.primary),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
-              child: Text('Cerrar sesión', style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+              child: Text(
+                'Cerrar sesión',
+                style: TextStyle(color: Theme.of(context).colorScheme.primary),
+              ),
             ),
-          )
+          ),
         ],
       ),
     );

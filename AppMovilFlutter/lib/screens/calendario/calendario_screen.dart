@@ -18,10 +18,13 @@ class _CalendarioScreenState extends State<CalendarioScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _cargar());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _cargar();
+    });
   }
 
-  bool get _esAdmin => context.read<AuthProvider>().usuario?.rol == RolUsuario.admin;
+  bool get _esAdmin =>
+      context.read<AuthProvider>().usuario?.rol == RolUsuario.admin;
 
   // Bloqueos para todos; las solicitudes solo hacen falta al profesor
   // (al admin la API le devolvería las de todos y no las pintamos).
@@ -37,12 +40,12 @@ class _CalendarioScreenState extends State<CalendarioScreen> {
     // El CalendarioProvider se crea al abrir la pantalla, así siempre arranca en el día de hoy.
     return ChangeNotifierProvider(
       create: (_) => CalendarioProvider(),
-      child: const Scaffold(
-        bottomNavigationBar: CustomBottomNavBar(currentIndex: 1),
-        body: Column(
-          children: [
-            CalendarioPanel(),
-            Expanded(child: EventosDiaLista()),
+      child: Scaffold(
+        bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
+        body: CustomScrollView(
+          slivers: [
+            const SliverToBoxAdapter(child: CalendarioPanel()),
+            EventosDiaLista(onReintentar: _cargar),
           ],
         ),
       ),

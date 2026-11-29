@@ -21,6 +21,13 @@ La aplicación no tiene credenciales hardcodeadas. Configura las siguientes vari
 | `USER1_USERNAME` | Username del usuario PROFESOR inicial | `user` |
 | `USER1_PASSWORD` | Contraseña del usuario PROFESOR (texto plano o bcrypt `$2...`) | — |
 
+Las cuentas iniciales se crean solo si la tabla `usuarios` está vacía. Si ya hay
+usuarios, reiniciar la API o cambiar estas variables no restablece sus nombres ni
+contraseñas. Así, una cuenta renombrada no reaparece con su nombre original.
+
+Para cambiar las credenciales propias se utiliza `PUT /api/auth/credenciales`,
+también disponible desde Ajustes en Flutter. Véase [la documentación de autenticación](api.md).
+
 !!! warning "Nunca subas estos valores al repositorio"
     Usa un fichero `.env` o las variables de entorno del servidor. El `.gitignore` ya excluye `.env` y `application-local.properties`.
 

@@ -2,6 +2,7 @@ package com.example.api_bloqueoDias.controller;
 import com.example.api_bloqueoDias.dto.LoginRequestDto;
 import com.example.api_bloqueoDias.dto.LoginResponseDto;
 import com.example.api_bloqueoDias.dto.MeDto;
+import com.example.api_bloqueoDias.dto.CambioCredencialesDto;
 import com.example.api_bloqueoDias.service.AuthService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -20,6 +21,14 @@ public class AuthController {
  @GetMapping("/me")
  public ResponseEntity<MeDto> me(@AuthenticationPrincipal Jwt jwt) {
   return ResponseEntity.ok(authService.me(jwt.getSubject()));
+ }
+
+ @Operation(summary = "Cambia las credenciales del propio usuario")
+ @PutMapping("/credenciales")
+ public ResponseEntity<Void> cambiarCredenciales(@AuthenticationPrincipal Jwt jwt,
+   @Valid @RequestBody CambioCredencialesDto dto) {
+  authService.cambiarCredenciales(jwt.getSubject(), dto);
+  return ResponseEntity.noContent().build();
  }
 
  @Operation(summary = "Obtiene un token JWT", security = {})

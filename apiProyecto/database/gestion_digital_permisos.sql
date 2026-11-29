@@ -60,3 +60,12 @@ CREATE TABLE IF NOT EXISTS usuarios (
  id_profesor BIGINT UNIQUE,
  CONSTRAINT fk_usuario_profesor FOREIGN KEY (id_profesor) REFERENCES profesores(id_profesor)
 );
+
+CREATE TABLE IF NOT EXISTS fichajes (
+ id_fichaje BIGINT AUTO_INCREMENT PRIMARY KEY,
+ id_profesor BIGINT NOT NULL,
+ entrada DATETIME(6) NOT NULL,
+ salida DATETIME(6) NULL,
+ CONSTRAINT fk_fichaje_profesor FOREIGN KEY (id_profesor) REFERENCES profesores(id_profesor),
+ INDEX idx_fichajes_profesor_salida (id_profesor, salida)
+);

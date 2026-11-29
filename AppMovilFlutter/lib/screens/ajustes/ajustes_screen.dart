@@ -4,6 +4,7 @@ import 'package:app_proyecto/config/api_config.dart';
 import 'package:app_proyecto/navigation/cerrar_sesion.dart';
 import 'package:app_proyecto/providers/tema_provider.dart';
 import 'package:app_proyecto/widgets/common/configuracion_servidor_dialog.dart';
+import 'package:app_proyecto/screens/perfil/credenciales_screen.dart';
 
 class AjustesScreen extends StatelessWidget {
   const AjustesScreen({super.key});
@@ -28,6 +29,20 @@ class AjustesScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          Text('Cuenta', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.manage_accounts_outlined),
+              title: const Text('Usuario y contraseña'),
+              subtitle: const Text('Cambiar tus credenciales de acceso'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const CredencialesScreen()),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text('Apariencia', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
           Card(

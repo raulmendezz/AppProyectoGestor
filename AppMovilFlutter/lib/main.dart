@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:app_proyecto/config/api_config.dart';
 import 'package:app_proyecto/providers/auth_provider.dart';
+import 'package:app_proyecto/providers/fichajes_provider.dart';
 import 'package:app_proyecto/providers/bloqueos_provider.dart';
 import 'package:app_proyecto/providers/solicitudes_provider.dart';
 import 'package:app_proyecto/providers/tema_provider.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => TemaProvider()),
         ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => FichajesProvider()),
         ChangeNotifierProvider(create: (_) => BloqueosProvider()),
         ChangeNotifierProvider(create: (_) => SolicitudesProvider()),
       ],

@@ -14,7 +14,7 @@ El script usa `LECTIVO` y `NO_LECTIVO`, igual que el enum Java y los clientes. S
 
 ## Ejecutar
 
-Desde la carpeta `proyecto-moscoso`:
+Desde la carpeta `apiProyecto`:
 
 ```bash
 ./mvnw spring-boot:run
@@ -27,6 +27,33 @@ En Windows:
 ```
 
 Swagger: http://localhost:8080/swagger-ui.html
+
+## Credenciales y fichajes
+
+- [Cambiar usuario y contraseña propios (tarea #6)](documentacion/docs/prueba_cambio_credenciales.md).
+- [Fichaje real del profesor desde Flutter (tarea #9)](documentacion/docs/prueba_fichajes.md).
+- [Contrato de los endpoints](documentacion/docs/api.md).
+
+La tarea #6 conserva la tabla `usuarios`. Al actualizar la API hay que volver a iniciar
+sesión en los clientes para obtener los tokens nuevos.
+
+La tarea #9 añade la tabla `fichajes`. El script SQL incluye solo un bloque nuevo para
+ella; no borra datos ni altera las tablas anteriores. Con la configuración actual
+`spring.jpa.hibernate.ddl-auto=update`, la API intentará crear la tabla que falte cuando
+se arranque. No hace falta borrar la base ni reimportar todo el script.
+
+## Importación XML de profesores (Sprint 4)
+
+Un administrador puede cargar profesores nuevos mediante `POST /api/profesores/importar-xml`.
+La importación utiliza los campos actuales del modelo y es completa o nada: cualquier
+dato inválido o DNI duplicado rechaza el archivo sin guardar registros parciales.
+No actualiza profesores existentes ni crea usuarios o contraseñas.
+
+- [XML ficticio de ejemplo](ejemplos/profesores.xml).
+- [Formato, prueba con Swagger y explicación para la exposición](documentacion/docs/importacion_xml.md).
+
+La funcionalidad utiliza la tabla `profesores` existente, sin cambios de esquema ni
+dependencias nuevas. Las funciones actuales de Flutter y WPF se conservan.
 
 ## Endpoints
 

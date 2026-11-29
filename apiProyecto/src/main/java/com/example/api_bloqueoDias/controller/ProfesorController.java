@@ -1,12 +1,17 @@
 package com.example.api_bloqueoDias.controller;
 
 import com.example.api_bloqueoDias.dto.ProfesorResumenDto;
+import com.example.api_bloqueoDias.dto.ImportacionProfesoresDto;
 import com.example.api_bloqueoDias.model.Profesor;
 import com.example.api_bloqueoDias.service.ProfesorService;
+import com.example.api_bloqueoDias.service.ProfesorImportacionService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -14,9 +19,11 @@ import java.util.List;
 @RequestMapping("/api/profesores")
 public class ProfesorController {
     private final ProfesorService service;
+    private final ProfesorImportacionService importacionService;
 
-    public ProfesorController(ProfesorService service) {
+    public ProfesorController(ProfesorService service, ProfesorImportacionService importacionService) {
         this.service = service;
+        this.importacionService = importacionService;
     }
 
     @GetMapping
@@ -32,6 +39,12 @@ public class ProfesorController {
     @PostMapping
     public ResponseEntity<ProfesorResumenDto> crear(@Valid @RequestBody Profesor entidad) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ProfesorResumenDto.from(service.crear(entidad)));
+    }
+
+    @Operation(summary = "Importa profesores nuevos desde XML: todo o nada")
+    @PostMapping(value = "/importar-xml", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ImportacionProfesoresDto> importarXml(@RequestParam("archivo") MultipartFile archivo) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(importacionService.importar(archivo));
     }
 
     @PutMapping("/{id}")

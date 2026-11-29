@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:app_proyecto/providers/auth_provider.dart';
+import 'package:app_proyecto/providers/fichajes_provider.dart';
 import 'package:app_proyecto/providers/solicitudes_provider.dart';
 import 'package:app_proyecto/screens/login/login_screen.dart';
 
@@ -30,6 +31,7 @@ Future<void> confirmarCerrarSesion(BuildContext context) async {
 void cerrarSesionYVolverAlLogin(BuildContext context) {
   context.read<AuthProvider>().cerrarSesion();
   context.read<SolicitudesProvider>().limpiar();
+  context.read<FichajesProvider>().limpiar();
   Navigator.of(context).pushAndRemoveUntil(
     MaterialPageRoute(builder: (_) => const LoginScreen()),
     (_) => false,

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profesores>
+  <profesor>
+    <nombre>Profesor Uno</nombre>
+    <apellidos>Ejemplo Ficticio</apellidos>
+    <dni>FICTICIO-XML-01</dni>
+    <cp>00000</cp>
+    <localidad>Localidad de prueba</localidad>
+    <telefono>000000000</telefono>
+    <direccion>Direccion ficticia 1</direccion>
+    <cuerpo>Profesorado de prueba</cuerpo>
+    <especialidad>Informática</especialidad>
+    <departamento>Tecnología</departamento>
+  </profesor>
+  <profesor>
+    <nombre>Profesor Dos</nombre>
+    <apellidos>Ejemplo Ficticio</apellidos>
+    <dni>FICTICIO-XML-02</dni>
+    <cp>00000</cp>
+    <localidad>Localidad de prueba</localidad>
+    <telefono>000000000</telefono>
+    <direccion>Direccion ficticia 2</direccion>
+    <cuerpo>Profesorado de prueba</cuerpo>
+    <especialidad>Sistemas</especialidad>
+    <departamento>Tecnología</departamento>
+  </profesor>
+</profesores>

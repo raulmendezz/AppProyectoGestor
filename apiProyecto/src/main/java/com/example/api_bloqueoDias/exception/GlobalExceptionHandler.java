@@ -11,6 +11,10 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
@@ -58,6 +62,26 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiError> rutaNoEncontrada(NoResourceFoundException ex, HttpServletRequest req) {
         return respuesta(HttpStatus.NOT_FOUND, "Recurso no encontrado: " + req.getRequestURI(), req);
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ApiError> faltaArchivo(MissingServletRequestPartException ex, HttpServletRequest req) {
+        return respuesta(HttpStatus.BAD_REQUEST, "Adjunta el archivo XML en el campo archivo.", req);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiError> archivoDemasiadoGrande(MaxUploadSizeExceededException ex, HttpServletRequest req) {
+        return respuesta(HttpStatus.valueOf(413), "El archivo supera el tamaño máximo de carga permitido.", req);
+    }
+
+    @ExceptionHandler(MultipartException.class)
+    public ResponseEntity<ApiError> archivoInvalido(MultipartException ex, HttpServletRequest req) {
+        return respuesta(HttpStatus.BAD_REQUEST, "No se ha podido leer el archivo adjunto.", req);
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ApiError> tipoContenidoInvalido(HttpMediaTypeNotSupportedException ex, HttpServletRequest req) {
+        return respuesta(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Tipo de contenido no admitido para esta operación.", req);
     }
 
     @ExceptionHandler(Exception.class)

@@ -1,0 +1,49 @@
+<Window x:Class="AppEscritorioGestor.CredencialesFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Usuario y contraseña" Width="540" Height="660" MinWidth="420" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource FondoClaroPincel}"
+        Closing="CredencialesFormWindow_Closing" Closed="CredencialesFormWindow_Closed">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Usuario y contraseña" FontSize="22" FontWeight="Bold"/>
+            <TextBlock Text="Puedes cambiar tu usuario, tu contraseña o ambos. Al guardar tendrás que iniciar sesión de nuevo."
+                       TextWrapping="Wrap" Foreground="{StaticResource TextoSecundarioPincel}" Margin="0,10,0,20"/>
+            <StackPanel x:Name="FormularioStackPanel">
+                <TextBlock Text="Nombre de usuario" Style="{StaticResource EtiquetaEstilo}"/>
+                <TextBox x:Name="UsuarioTextBox" Style="{StaticResource EntradaTextBoxEstilo}" MaxLength="50"/>
+                <TextBlock Text="Contraseña actual" Style="{StaticResource EtiquetaEstilo}" Margin="0,16,0,4"/>
+                <Grid>
+                    <PasswordBox x:Name="ActualPasswordBox" Style="{StaticResource EntradaPasswordBoxEstilo}"/>
+                    <TextBox x:Name="ActualVisibleTextBox" Style="{StaticResource EntradaTextBoxEstilo}" Visibility="Collapsed"/>
+                </Grid>
+                <TextBlock Text="Nueva contraseña" Style="{StaticResource EtiquetaEstilo}" Margin="0,16,0,4"/>
+                <Grid>
+                    <PasswordBox x:Name="NuevaPasswordBox" Style="{StaticResource EntradaPasswordBoxEstilo}"/>
+                    <TextBox x:Name="NuevaVisibleTextBox" Style="{StaticResource EntradaTextBoxEstilo}" Visibility="Collapsed"/>
+                </Grid>
+                <TextBlock Text="Déjala vacía para conservar tu contraseña." FontSize="12"
+                           Foreground="{StaticResource TextoSecundarioPincel}" Margin="0,5,0,0"/>
+                <TextBlock Text="Repetir nueva contraseña" Style="{StaticResource EtiquetaEstilo}" Margin="0,16,0,4"/>
+                <Grid>
+                    <PasswordBox x:Name="ConfirmacionPasswordBox" Style="{StaticResource EntradaPasswordBoxEstilo}"/>
+                    <TextBox x:Name="ConfirmacionVisibleTextBox" Style="{StaticResource EntradaTextBoxEstilo}" Visibility="Collapsed"/>
+                </Grid>
+                <CheckBox x:Name="MostrarContrasenasCheckBox" Content="Mostrar contraseñas" Margin="0,16,0,0"
+                          Checked="MostrarContrasenasCheckBox_Cambiado" Unchecked="MostrarContrasenasCheckBox_Cambiado"/>
+            </StackPanel>
+            <TextBlock x:Name="ErrorTextBlock" Foreground="{StaticResource ErrorPincel}"
+                       TextWrapping="Wrap" Margin="0,16,0,0" Visibility="Collapsed"/>
+            <Grid Margin="0,24,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="CancelarBoton" Style="{StaticResource BotonSecundarioEstilo}" Content="Cancelar" IsCancel="True"/>
+                <Button x:Name="GuardarBoton" Grid.Column="2" Style="{StaticResource BotonPrimarioEstilo}"
+                        Content="Guardar cambios" IsDefault="True" Click="GuardarBoton_Click"/>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

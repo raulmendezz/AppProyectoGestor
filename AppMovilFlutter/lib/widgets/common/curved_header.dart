@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class CurvedHeader extends StatelessWidget {
-  final double height;
+  // Sin altura fija, la cabecera se adapta al contenido (por ejemplo en Perfil).
+  final double? height;
   final Widget child;
 
   const CurvedHeader({super.key, required this.height, required this.child});

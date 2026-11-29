@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:app_proyecto/config/api_config.dart';
 import 'package:app_proyecto/models/models.dart';
 import 'package:app_proyecto/providers/auth_provider.dart';
+import 'package:app_proyecto/providers/fichajes_provider.dart';
 import 'package:app_proyecto/providers/bloqueos_provider.dart';
 import 'package:app_proyecto/providers/calendario_provider.dart';
 import 'package:app_proyecto/providers/solicitudes_provider.dart';
@@ -70,6 +71,14 @@ class _Bloqueos extends BloqueosProvider {
     cargas++;
     notifyListeners();
   }
+}
+
+class _Fichajes extends FichajesProvider {
+  @override
+  EstadoCarga get estado => EstadoCarga.ok;
+
+  @override
+  Future<void> cargar() async {}
 }
 
 class _Solicitudes extends SolicitudesProvider {
@@ -143,6 +152,7 @@ class _Escenario {
   final navigator = GlobalKey<NavigatorState>();
   late _Auth auth;
   final tema = TemaProvider();
+  final fichajes = _Fichajes();
 
   Future<void> iniciar(
     WidgetTester tester, {
@@ -157,6 +167,7 @@ class _Escenario {
     addTearDown(bloqueos.dispose);
     addTearDown(solicitudes.dispose);
     addTearDown(tema.dispose);
+    addTearDown(fichajes.dispose);
     auth = _Auth(rol);
     addTearDown(auth.dispose);
 
@@ -164,6 +175,7 @@ class _Escenario {
       MultiProvider(
         providers: [
           ChangeNotifierProvider<AuthProvider>.value(value: auth),
+          ChangeNotifierProvider<FichajesProvider>.value(value: fichajes),
           ChangeNotifierProvider<TemaProvider>.value(value: tema),
           ChangeNotifierProvider<BloqueosProvider>.value(value: bloqueos),
           ChangeNotifierProvider<SolicitudesProvider>.value(value: solicitudes),
@@ -184,6 +196,7 @@ class _Escenario {
       ),
     );
     await tester.pumpAndSettle();
+    addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
   }
 }
 
@@ -623,6 +636,12 @@ void main() {
       final escenario = _Escenario();
       await escenario.iniciar(tester);
       AuthService.token = 'token-de-prueba';
+      await tester.scrollUntilVisible(
+        find.text('Cerrar sesión'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Cerrar sesión'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancelar'));
