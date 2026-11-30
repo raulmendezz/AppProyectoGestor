@@ -1,32 +1,66 @@
 # Diseño de la solución
 
-## Propuesta de solución
+## Propuesta
 
-Sistema cliente-servidor con una API REST central que aplica las reglas de negocio y dos clientes que la consumen: una aplicación móvil (Flutter) y una aplicación de escritorio (C# y WPF). Los dos clientes comparten el mismo diseño y las mismas funciones, de modo que el profesorado y la dirección pueden usar el que prefieran.
+Sistema cliente-servidor con una API REST central y dos clientes independientes. La API aplica la autorización, las reglas de negocio y la persistencia. Los clientes presentan los datos y realizan comprobaciones para facilitar la introducción de información.
 
-## Flujo principal
+Ambos clientes comparten identidad visual, autenticación, solicitudes propias, calendario, fichaje y ajustes de cuenta y conexión. WPF incorpora además las pantallas de gestión administrativa; Flutter incorpora avisos y modo oscuro.
 
-Solicitud, validaciones y avisos, revisión humana, autorización o denegación motivada, actualización del estado e histórico.
+## Flujo de una solicitud
 
-1. El profesor inicia sesión y elige un día en el calendario, que no deja elegir fines de semana, días bloqueados ni días ya solicitados.
-2. La API valida las reglas y guarda la solicitud con el estado **Pendiente**.
-3. La dirección revisa las solicitudes pendientes, puede marcar el día como lectivo o no lectivo y las aprueba o las rechaza.
-4. El profesor ve el nuevo estado en su lista y en el calendario.
+```mermaid
+sequenceDiagram
+    actor P as Profesor
+    participant C as Flutter o WPF
+    participant A as API REST
+    participant D as WPF de dirección
+    P->>C: Elegir fecha y enviar
+    C->>A: POST solicitud
+    A->>A: Comprobar bloqueo y duplicado
+    A-->>C: Solicitud PENDIENTE o error
+    D->>A: Consultar solicitudes
+    D->>A: PATCH estado APROBADA o RECHAZADA
+    A->>A: Comprobar estado y capacidad al aprobar
+    A-->>D: Estado guardado o error
+    C->>A: Actualizar solicitudes
+    A-->>C: Estado actual
+```
 
-## Diseño de la interfaz
+Al crear, el servidor fuerza el estado pendiente. El profesor puede anular una pendiente; esta operación borra el registro. Una resolución no se puede repetir ni devolver a pendiente mediante el endpoint de cambio de estado.
 
-Se ha mantenido el mismo estilo visual en la aplicación móvil y en la de escritorio.
+El campo `motivo` describe la solicitud del profesor. No sustituye a la motivación de una denegación, que todavía no tiene campo ni flujo propio.
+
+## Calendario y disponibilidad
+
+El calendario permite navegar por meses o semanas, volver a hoy y seleccionar una fecha para consultar sus eventos. Los bloqueos incluyen fecha de inicio, fecha final y un tipo descriptivo.
+
+- El profesor consulta bloqueos y solicitudes propias en ambos clientes.
+- El administrador consulta los bloqueos en Flutter.
+- En WPF, el administrador también ve las solicitudes del día, la ocupación aprobada frente a la capacidad y los controles para crear, editar y borrar bloqueos.
+- Los formularios de solicitud excluyen fines de semana, días bloqueados y fechas ya solicitadas; limitan la selección desde hoy hasta un año.
+
+El texto «Día libre» en Flutter indica que no se han cargado eventos para ese día. No representa por sí solo una autorización ni una comprobación de todos los requisitos del permiso.
+
+## Flujo de fichaje
+
+1. El profesor abre Inicio y el cliente consulta el fichaje actual.
+2. Si no hay entrada abierta, **Fichar** envía una petición sin profesor ni hora en el cuerpo.
+3. La API identifica al profesor mediante su cuenta y registra la hora del servidor.
+4. **Desfichar** cierra ese mismo registro.
+5. Ante un fallo de envío, el cliente exige actualizar el estado antes de volver a operar.
+
+El reloj de Inicio usa la hora local del equipo o dispositivo. Las horas registradas las decide la API en UTC y los clientes las convierten a su zona local al mostrarlas.
+
+## Interfaz
 
 | Elemento | Diseño |
 |---|---|
-| Colores | Azul `#1C3A70` y dorado `#E9BC3C` (amarillo del logo del centro) |
-| Cabecera | Banda azul con la parte inferior curvada |
-| Contenido | Tarjetas blancas con esquinas redondeadas y sombra suave |
-| Estados | Pendiente en ámbar, Aprobada en verde y Rechazada en rojo |
-| Navegación | Barra inferior: Inicio, Calendario, Permisos y Perfil |
+| Identidad | Azul `#1C3A70` y dorado `#E9BC3C` |
+| Cabecera | Banda azul con borde inferior curvado |
+| Contenido | Tarjetas y formularios con esquinas redondeadas |
+| Estados | Pendiente en ámbar, aprobada en verde y rechazada en rojo |
+| Navegación WPF | Inicio, Calendario, Permisos y Perfil; Ajustes desde Inicio |
+| Navegación Flutter | Inicio, Calendario, Permisos, Avisos y Perfil; Permisos se oculta a ADMIN |
+| Ajustes | Credenciales y servidor en ambos; apariencia también en Flutter |
 
-Pantallas: inicio de sesión, inicio (menú en tarjetas), mis asuntos propios, solicitud de permiso, gestión de solicitudes (dirección), calendario y perfil.
-
-El **calendario** muestra el mes completo (se puede plegar a una semana). Los días bloqueados se marcan en rojo, el día seleccionado en dorado y un punto de color indica el estado de las solicitudes de ese día. Debajo se listan los bloqueos y las solicitudes del día elegido. La dirección puede crear, editar y borrar bloqueos desde esta pantalla.
-
-## Diagramas
+Las vistas presentan estados de carga y errores según la operación. La gestión de WPF permite filtrar solicitudes por nombre del profesor y fecha, cambiar entre pendientes y resueltas y actualizar la lista.

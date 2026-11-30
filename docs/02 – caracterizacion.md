@@ -1,46 +1,45 @@
 # Caracterización del reto
 
-## Identificación del reto
+## Contexto y problemática
 
-Digitalizar la gestión de los permisos por asuntos particulares del profesorado de un centro educativo.
+El profesorado solicita permisos por asuntos particulares y la dirección decide sobre su concesión. Gestionar este proceso con formularios separados dificulta localizar solicitudes, conocer su estado y comprobar qué personas tienen un permiso aprobado para una fecha.
 
-## Contexto
-
-Centro educativo de la Comunitat Valenciana en el que intervienen el profesorado, que solicita el permiso, y la dirección, que lo autoriza o lo deniega. El procedimiento actual se hace con formularios en papel o escaneados.
-
-## Problemática
-
-### ¿Qué problema se intenta resolver?
-
-La solicitud, la comprobación de las reglas, la resolución y el seguimiento se hacen a mano, lo que provoca errores, pérdidas de información y falta de control sobre los días disponibles.
-
-### ¿Por qué es importante resolverlo?
-
-Las reglas de la Instrucción 1/2026 (plazos, cupos, fechas restringidas, consecutividad y límite de personas por día) son difíciles de comprobar a mano. Una aplicación ayuda a verificarlas y deja un histórico de cada decisión.
+La aplicación pretende reducir la introducción repetida de datos y centralizar las comprobaciones. La decisión de aprobar o rechazar sigue correspondiendo a la dirección.
 
 ## Interesados
 
-| Perfil | Relación con el proyecto | Necesidad |
+| Perfil | Necesidad | Respuesta actual |
 |---|---|---|
-| Profesorado | Solicita los permisos y consulta su estado | Conocer su saldo y el estado de sus solicitudes |
-| Dirección o perfil gestor | Revisa y resuelve las solicitudes | Comprobaciones claras y resolución motivada |
-| Administración del sistema | Mantiene calendario, datos y usuarios | Configurar el centro sin tocar el código |
-| Alumnado y familias | Les afecta de forma indirecta | Clases cubiertas con un plan de actividades |
+| Profesorado | Pedir días y consultar su tramitación | Solicitudes propias, calendario y estado en móvil y escritorio |
+| Dirección | Revisar peticiones y controlar la ocupación diaria | Gestión de solicitudes y bloqueos en WPF; endpoints de administración en la API |
+| Administración del sistema | Preparar conexión, parámetros y datos | Variables de entorno, configuración dinámica e importación XML de profesores |
+| Alumnado y familias | Continuidad de la actividad educativa | Beneficiarios indirectos; sin acceso propio a la aplicación |
 
-## Primeras ideas de solución
+En el código existen dos roles: `ADMIN` y `PROFESOR`. Dirección y administración del sistema comparten el rol `ADMIN`; no son roles técnicos separados.
 
-- Calendario para solicitar días con validaciones y avisos.
-- Panel de la dirección para resolver y motivar las denegaciones.
-- Consulta del saldo de días lectivos y no lectivos.
+## Alcance implementado
 
-## Alcance inicial
+- Autenticación con JWT, consulta del perfil y cambio de credenciales propias.
+- Solicitudes de un día, con tipo lectivo o no lectivo y estado pendiente, aprobado o rechazado.
+- Motivo opcional de la solicitud en la API y WPF.
+- Calendario con bloqueos por intervalo y consulta de solicitudes propias.
+- Resolución administrativa, filtros por profesor y fecha y ocupación diaria en WPF.
+- Capacidad diaria ajustable desde la API, sin reinicio.
+- CRUD de profesores, grupos y horarios e importación XML de profesores en la API.
+- Fichaje y desfichaje del profesor en ambos clientes.
+- Configuración persistente de la URL de la API; avisos y modo oscuro en Flutter.
 
-### Incluido
+Las pantallas de Flutter y WPF tienen una identidad visual común, pero su cobertura funcional es diferente. La tabla de [Inicio](index.md) resume esa diferencia.
 
-Gestión de usuarios y roles, solicitudes, comprobaciones de las reglas, resolución, histórico, calendario configurable, consultas para la dirección e importación de datos.
+## Alcance pendiente
 
-### Pendiente de acordar con el profesorado
+- Cálculo de días asignados, disponibles y disfrutados por curso y tipo de día.
+- Reglas de antelación, consecutividad, cupos personales y nombramientos sucesivos.
+- Fecha de presentación, curso, responsable y motivación de la resolución.
+- Historial de cambios y anulaciones conservado como auditoría.
+- Registro y comprobación del plan de actividades para el alumnado.
+- Tratamiento específico de las solicitudes de directores y directoras.
+- Importación de grupos y horarios, informes y exportación de datos.
+- Interfaces de administración de usuarios y de gestión completa en Flutter.
 
-- Alcance de la tramitación de las solicitudes de directores y directoras.
-- Registro o comprobación del plan de actividades para el alumnado.
-- Criterio de contabilización de los días y de los casos de nombramientos sucesivos.
+Los turnos figuraban en los requisitos iniciales, pero no tienen entidad, campo ni regla en el modelo actual. Su eventual incorporación requiere confirmar primero la necesidad con el centro.

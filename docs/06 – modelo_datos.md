@@ -1,48 +1,124 @@
 # Modelo de datos
 
-## Diagrama entidad-relación
+## Entidades y relaciones
 
+El modelo JPA contiene **ocho entidades**. La base de datos predeterminada se llama `gestion_digital_permisos`.
+
+```mermaid
+erDiagram
+    PROFESORES ||--o{ GRUPOS_ALUMNADO : asociado
+    PROFESORES ||--o{ SESIONES_HORARIO : imparte
+    GRUPOS_ALUMNADO ||--o{ SESIONES_HORARIO : contiene
+    PROFESORES ||--o{ MOSCOSOS_SOLICITUDES : solicita
+    PROFESORES o|--o| USUARIOS : vinculado
+    PROFESORES ||--o{ FICHAJES : registra
+    PROFESORES {
+        bigint id_profesor PK
+        varchar dni UK
+        varchar nombre
+        varchar apellidos
+    }
+    GRUPOS_ALUMNADO {
+        varchar cod_grupo PK
+        bigint id_profesor FK
+    }
+    SESIONES_HORARIO {
+        bigint id_sesion PK
+        varchar cod_grupo FK
+        bigint id_profesor FK
+        time hora_inicio
+        time hora_fin
+        varchar dia_semana
+    }
+    MOSCOSOS_SOLICITUDES {
+        bigint id_solicitud PK
+        bigint id_profesor FK
+        date fecha
+        varchar estado
+        varchar tipo_lectivo
+        varchar motivo
+    }
+    USUARIOS {
+        bigint id_usuario PK
+        varchar username UK
+        varchar password
+        varchar rol
+        bigint id_profesor FK
+    }
+    FICHAJES {
+        bigint id_fichaje PK
+        bigint id_profesor FK
+        datetime entrada
+        datetime salida
+    }
+    BLOQUEOS_CALENDARIO {
+        bigint id PK
+        date fecha_inicio
+        date fecha_fin
+        varchar tipo
+    }
+    CONFIGURACION {
+        varchar clave PK
+        varchar valor
+    }
 ```
-PROFESOR (1) ---- (N) GRUPO_ALUMNADO
-PROFESOR (1) ---- (N) SESION_HORARIO
-PROFESOR (1) ---- (N) MOSCOSO_SOLICITUD
-PROFESOR (1) ---- (0..1) USUARIO
-BLOQUEO_CALENDARIO        CONFIGURACION
-```
 
-## Descripción de las entidades
+Cada grupo, sesión, solicitud y fichaje pertenece a un profesor. Cada sesión pertenece también a un grupo. La cuenta puede no tener profesor; un profesor puede tener como máximo una cuenta vinculada. El administrador inicial no tiene profesor asociado.
 
-| Entidad (tabla) | Contenido |
+El diagrama resume claves y campos relevantes. La tabla siguiente completa los datos del profesor. `PK` identifica una clave primaria, `FK` una clave externa y `UK` un valor único; `usuarios.id_profesor` es además único y opcional. El motivo y la salida del fichaje también son opcionales.
+
+## Tablas
+
+| Tabla | Clave primaria | Datos principales |
+|---|---|---|
+| `profesores` | `id_profesor`, autogenerada | Nombre, apellidos, DNI único, CP, localidad, teléfono, dirección, cuerpo, especialidad y departamento |
+| `grupos_alumnado` | `cod_grupo`, texto de hasta 30 caracteres | `id_profesor` obligatorio |
+| `sesiones_horario` | `id_sesion`, autogenerada | Grupo, profesor, hora de inicio, hora final y día de la semana |
+| `moscosos_solicitudes` | `id_solicitud`, autogenerada | Profesor, fecha del permiso, estado, tipo lectivo y motivo opcional |
+| `bloqueos_calendario` | `id`, autogenerada | Fecha inicial, final y tipo descriptivo |
+| `configuracion` | `clave`, texto de hasta 60 caracteres | `valor`, texto de hasta 100 caracteres |
+| `usuarios` | `id_usuario`, autogenerada | Username único, hash de contraseña, rol y profesor opcional con unicidad |
+| `fichajes` | `id_fichaje`, autogenerada | Profesor, entrada obligatoria y salida nullable |
+
+## Enumerados y formatos
+
+| Concepto | Valores o formato |
 |---|---|
-| `profesores` | Datos personales y profesionales: nombre, apellidos, DNI, código postal, localidad, teléfono, dirección, cuerpo, especialidad y departamento |
-| `grupos_alumnado` | Código de grupo y profesor asociado |
-| `sesiones_horario` | Sesión de clase: grupo, profesor, día de la semana, hora de inicio y de fin |
-| `moscosos_solicitudes` | Solicitud de un día: profesor, fecha, estado y tipo (lectivo o no lectivo) |
-| `bloqueos_calendario` | Periodo en el que no se pueden pedir días: fecha de inicio, de fin y tipo (vacaciones, exámenes, festivo...) |
-| `configuracion` | Parámetros ajustables en caliente, como `capacidad_diaria` |
-| `usuarios` | Cuenta de acceso: nombre de usuario, contraseña cifrada con bcrypt, rol y profesor vinculado |
+| `EstadoSolicitud` | `PENDIENTE`, `APROBADA`, `RECHAZADA` |
+| `TipoLectivo` | `LECTIVO`, `NO_LECTIVO` |
+| `DiaSemana` | `LUNES`, `MARTES`, `MIERCOLES`, `JUEVES`, `VIERNES` |
+| `Rol` | `ADMIN`, `PROFESOR` |
+| Fechas de permisos y bloqueos | `LocalDate`; JSON `yyyy-MM-dd` |
+| Horas de sesiones | `LocalTime` |
+| Entrada y salida | `Instant`; JSON de instante UTC con sufijo `Z` |
 
-Enumerados: `EstadoSolicitud` (PENDIENTE, APROBADA, RECHAZADA), `TipoLectivo` (LECTIVO, NO_LECTIVO), `DiaSemana` (de lunes a viernes) y `Rol` (ADMIN, PROFESOR).
+El motivo de la solicitud es nullable y admite hasta 200 caracteres. La API lo conserva si un `PUT` omite el campo o envía `null`; una cadena vacía lo borra. Flutter todavía no lo representa en su modelo.
 
-## Modelo relacional
+Un fichaje con `salida = null` permanece abierto aunque se cierre la aplicación o cambie el día. Se permiten varios intervalos cerrados por jornada.
 
-La base de datos se llama `gestion_digital_permisos`. Las claves ajenas son `id_profesor` en grupos, sesiones, solicitudes y usuarios, y `cod_grupo` en sesiones. La relación entre `usuarios` y `profesores` es 1:1 opcional: el administrador no tiene profesor vinculado.
+## Integridad y reglas
 
-## Decisiones de diseño
+- DNI y username tienen unicidad en sus tablas; `usuarios.id_profesor` también es único.
+- Las claves externas mantienen las relaciones con profesores y grupos.
+- El SQL incluye comprobaciones para el orden de fechas de los bloqueos, el orden de horas de las sesiones y los valores del tipo lectivo.
+- La prevención de solicitudes repetidas, los solapes y la capacidad diaria se comprueban en servicios; no hay una restricción única de profesor y fecha en el SQL.
+- `fichajes` tiene el índice `idx_fichajes_profesor_salida`. La exclusión de dos fichajes abiertos se aplica bloqueando la fila del profesor dentro de la transacción, sin una restricción única equivalente en la tabla.
+- No se configura borrado en cascada para eliminar el historial de un profesor.
 
-- El concepto de **turnos** se descartó en el Sprint 2 porque no aplica a este dominio.
-- Una solicitud siempre se crea como `PENDIENTE`; solo la dirección la pasa a aprobada o rechazada.
-- La capacidad diaria es un parámetro de la tabla `configuracion` (clave `capacidad_diaria`) y se puede cambiar sin reiniciar la API.
-- Reglas de negocio que aplica la API:
+## Parámetros y datos iniciales
 
-| Regla | Descripción |
-|---|---|
-| 3.1 | No se puede crear una solicitud en una fecha bloqueada |
-| 3.2 | Un profesor no puede tener dos solicitudes el mismo día |
-| 3.4 | Un profesor no puede tener dos sesiones de horario solapadas |
-| 3.5 | No se puede aprobar si ya se alcanzó la capacidad diaria |
-| 3.6 | Solo se puede resolver una solicitud pendiente |
+`ConfiguracionService` crea `capacidad_diaria = "5"` si la clave falta. Representa el máximo de solicitudes aprobadas para una misma fecha, sin separar tipos lectivos.
 
-## Justificación de los cambios
+`DataSeeder` crea las cuentas de ejemplo únicamente si `usuarios` está vacía. Vincula la cuenta PROFESOR al profesor con ID 1 si existe; si no existe, crea un profesor ficticio y vincula la cuenta a ese registro. No actualiza las cuentas existentes al reiniciar.
 
-En el Sprint 3 se añadió la tabla `usuarios` para el inicio de sesión y los perfiles, vinculada de forma opcional a un profesor para poder aplicar la regla de que cada profesor solo ve sus propias solicitudes.
+## SQL de instalación y esquema JPA
+
+El archivo `apiProyecto/database/gestion_digital_permisos.sql` contiene siete tablas, incluida `fichajes` y la columna `motivo`. **No incluye la tabla `configuracion`**, que pertenece al modelo JPA y se crea con `spring.jpa.hibernate.ddl-auto=update`; su valor inicial se inserta desde el servicio.
+
+Las instrucciones `CREATE TABLE IF NOT EXISTS` no migran tablas existentes. Hibernate intenta actualizar el esquema, pero no debe suponerse que corrija restricciones antiguas. El esquema efectivamente instalado debe revisarse por separado.
+
+Una instalación antigua puede conservar `NO LECTIVO`, incompatible con el enum actual `NO_LECTIVO`. La propuesta de revisión está en `apiProyecto/database/revision_tipo_lectivo.txt`; no es una migración ejecutada.
+
+## Datos todavía no modelados
+
+No existen campos para curso, fecha de presentación, saldo de días, fecha o autor de resolución, motivo de denegación, plan de actividades ni historial de estados. Tampoco existe un estado ANULADA: anular una pendiente elimina su fila.

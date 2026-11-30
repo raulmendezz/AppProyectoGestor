@@ -2,39 +2,79 @@
 
 ## Arquitectura general
 
+```mermaid
+flowchart LR
+    F["Flutter · Android / proyecto iOS"] -->|"HTTP y JSON · Bearer JWT"| A["API Spring Boot"]
+    W["WPF · Windows"] -->|"HTTP y JSON · Bearer JWT"| A
+    A --> S["Servicios y reglas de negocio"]
+    S --> R["Repositorios JPA / consultas nativas"]
+    R --> B[("MySQL / MariaDB")]
 ```
- App móvil (Flutter)  ─┐
-                       ├── HTTP + JSON + token JWT ──>  API REST (Spring Boot)  ──>  MySQL / MariaDB
- App escritorio (WPF) ─┘
-```
 
-La API concentra las reglas de negocio y la seguridad. Los dos clientes no acceden a la base de datos: solo hablan con la API.
+Los clientes solo acceden a la API. La identidad del usuario y los permisos se comprueban en el servidor; ocultar un botón en el cliente no sustituye a esa autorización.
 
-## Tecnologías utilizadas
+La sesión de los clientes se mantiene en memoria. La URL del servidor se guarda localmente y puede cambiarse desde el login o Ajustes. Los datos de negocio se conservan en la base compartida.
 
-| Tecnología | Uso |
+## Tecnologías declaradas
+
+| Tecnología | Declaración en el proyecto | Uso |
+|---|---|---|
+| Java | 17 en `pom.xml` | API |
+| Spring Boot | 4.1.2 | Aplicación REST |
+| Spring Security OAuth2 Resource Server | Dependencias de Spring Boot | JWT y autorización |
+| Spring Data JPA, Hibernate y Lombok | Dependencias de Maven | Entidades y acceso a datos |
+| MySQL Connector/J | Driver JDBC configurado | Conexión a MySQL; adaptación local utilizada también con MariaDB/XAMPP |
+| Maven Wrapper | Distribución 3.9.9 | Preparación y ejecución de la API |
+| Springdoc OpenAPI | 3.0.1 | Swagger UI y especificación OpenAPI |
+| Flutter y Dart | Dart `^3.13.5` en `pubspec.yaml` | Cliente móvil |
+| Provider, http, intl y shared_preferences | `pubspec.yaml` | Estado, peticiones, fechas y URL persistente |
+| C# y WPF | `net9.0-windows` | Cliente de escritorio |
+| MkDocs Material | Tema indicado en `mkdocs.yml` | Memoria técnica |
+
+El destino de WPF es **.NET 9 para Windows**. Los README existentes recomiendan el SDK de .NET 10 para el entorno de desarrollo; eso no cambia el `TargetFramework` del proyecto ni elimina el requisito del runtime correspondiente al ejecutarlo.
+
+El repositorio contiene proyectos Android e iOS para Flutter. La presencia del proyecto iOS no acredita una compilación o validación funcional de esa plataforma. No se incluyen proyectos Flutter web o Windows.
+
+## Capas de la API
+
+| Paquete | Responsabilidad |
 |---|---|
-| Java 17 | Lenguaje de la API |
-| Spring Boot 4.1 | API REST |
-| Spring Security y JWT | Autenticación y autorización por roles |
-| Spring Data JPA (Hibernate) | Acceso a la base de datos |
-| MySQL 8 (también probado con MariaDB 10.4) | Base de datos |
-| Maven (mvnw) | Gestión de dependencias y arranque |
-| Swagger / OpenAPI | Documentación interactiva de la API |
-| Flutter y Dart | Aplicación móvil |
-| C#, .NET 10 y WPF | Aplicación de escritorio |
-| GitHub Projects | Planificación y control de versiones |
-| MkDocs (Material) | Documentación |
+| `controller` | Rutas REST, validación de entrada y códigos de respuesta |
+| `service` | Reglas, propiedad de solicitudes y transacciones |
+| `repository` | Interfaces JPA y consultas de horarios, solicitudes y fichajes |
+| `model` | Ocho entidades y enumerados |
+| `dto` | Contratos de autenticación, perfil, importación y fichaje; resumen de profesores |
+| `exception` | Formato `ApiError` y traducción de excepciones a respuestas HTTP |
+| `security` | Firma, validación y vigencia de JWT; reglas por rol |
+| `config` | OpenAPI, cuentas iniciales y reloj UTC del servidor |
 
-## Arquitectura en capas
+Las consultas de sesiones por día y el bloqueo de profesor para fichaje utilizan SQL nativo. El resto del acceso se apoya principalmente en Spring Data JPA.
 
-**API (Spring Boot):** `controller` (endpoints REST), `service` (reglas de negocio), `repository` (acceso a datos), `model` (entidades JPA), `dto` (objetos de entrada y salida), `exception` (errores con formato único), `security` (JWT y configuración de seguridad) y `config` (datos iniciales y OpenAPI).
+## Organización de Flutter
 
-**Aplicación de escritorio (WPF):**
-
-| Carpeta | Contenido |
+| Carpeta dentro de `lib` | Responsabilidad |
 |---|---|
-| `Views` | Pantallas (UserControl) y ventana del formulario de bloqueos |
-| `Models` | Profesor, usuario, solicitud, bloqueo y utilidades de fechas |
-| `Services` | `ApiCliente`, que realiza todas las llamadas a la API |
-| `Data` | `Sesion`, con el usuario conectado y los datos cargados |
+| `config` | URL de la API, endpoints y tiempo de espera |
+| `services` | Peticiones HTTP, token y traducción de errores |
+| `providers` | Estado de autenticación, solicitudes, bloqueos, fichaje, calendario y tema |
+| `models` | Modelos de usuario, profesor, solicitud, bloqueo y fichaje |
+| `screens` | Pantallas de acceso, inicio, solicitudes, calendario, avisos, perfil y ajustes |
+| `widgets` | Controles comunes, tarjetas y componentes de calendario y solicitudes |
+| `navigation` | Cambio de sección y limpieza de sesión |
+| `theme` y `utils` | Tema visual y utilidades de fechas |
+
+`main.dart` carga la URL persistida, inicializa fechas en español y registra los proveedores globales.
+
+## Organización de WPF
+
+| Archivo o carpeta | Responsabilidad |
+|---|---|
+| `MainWindow.xaml.cs` | Navegación y respuesta a eventos de las vistas |
+| `Views` | UserControls, tarjetas y ventanas de bloqueo, servidor y credenciales |
+| `Services/ApiCliente.cs` | Cliente HTTP compartido con cabecera Bearer |
+| `Data/Sesion.cs` | Usuario, token indirecto y listas en memoria |
+| `Data/ConfiguracionLocal.cs` | Persistencia de la URL en `%LOCALAPPDATA%/AppEscritorioGestor/ajustes.json` |
+| `Models` | Modelos y conversiones de JSON, fechas y enumerados |
+| `App.xaml` | Colores, estilos y recursos visuales |
+
+La lógica de interfaz utiliza código asociado a las vistas y eventos que recibe la ventana principal. No hay una capa de ViewModels que permita describirlo como una implementación MVVM.
