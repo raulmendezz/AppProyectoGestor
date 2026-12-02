@@ -1,0 +1,1243 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../11%20%E2%80%93%20puesta_marcha/">
+      
+      
+        <link rel="next" href="../13%20%E2%80%93%20conclusiones/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Manuales - Documentacion PI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#manual-de-usuario-y-administracion" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Documentacion PI" class="md-header__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentacion PI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Manuales
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentacion PI" class="md-nav__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentacion PI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01%20-%20presentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02%20%E2%80%93%20caracterizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caracterizacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03%20%E2%80%93%20analisis-requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisis de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04%20%E2%80%93%20diseno-solucion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseno de la solucion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05%20%E2%80%93%20planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06%20%E2%80%93%20modelo_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07%20%E2%80%93%20arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08%20%E2%80%93%20desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09%20%E2%80%93%20pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10%20%E2%80%93%20seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11%20%E2%80%93%20puesta_marcha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puesta en marcha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuales
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#acceso-comun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso común
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-del-profesorado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual del profesorado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual del profesorado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solicitar-un-dia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solicitar un día
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-o-anular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar o anular
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calendario-y-avisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calendario y avisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fichar-y-desfichar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fichar y desfichar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credenciales-y-ajustes-para-ambos-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credenciales y ajustes para ambos roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-de-direccion-wpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual de dirección: WPF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual de dirección: WPF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolver-solicitudes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolver solicitudes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-resueltas-y-ocupacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar resueltas y ocupación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestionar-bloqueos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestionar bloqueos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#administracion-tecnica-mediante-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Administración técnica mediante API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Administración técnica mediante API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usar-swagger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usar Swagger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cambiar-capacidad-diaria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiar capacidad diaria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-profesores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar profesores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cuentas-y-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuentas y mantenimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guion-para-la-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guion para la demostración
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13%20%E2%80%93%20conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#acceso-comun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso común
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-del-profesorado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual del profesorado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual del profesorado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solicitar-un-dia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solicitar un día
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-o-anular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar o anular
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calendario-y-avisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calendario y avisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fichar-y-desfichar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fichar y desfichar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credenciales-y-ajustes-para-ambos-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credenciales y ajustes para ambos roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-de-direccion-wpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual de dirección: WPF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual de dirección: WPF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolver-solicitudes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolver solicitudes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-resueltas-y-ocupacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar resueltas y ocupación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestionar-bloqueos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestionar bloqueos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#administracion-tecnica-mediante-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Administración técnica mediante API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Administración técnica mediante API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usar-swagger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usar Swagger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cambiar-capacidad-diaria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiar capacidad diaria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-profesores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar profesores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cuentas-y-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuentas y mantenimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guion-para-la-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guion para la demostración
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="manual-de-usuario-y-administracion">Manual de usuario y administración</h1>
+<h2 id="acceso-comun">Acceso común</h2>
+<ol>
+<li>Comprobar que la API y la base de datos están en marcha.</li>
+<li>En <strong>Configurar servidor</strong> del login, indicar la URL de la API si difiere de la guardada.</li>
+<li>Introducir el usuario y la contraseña vigentes y pulsar <strong>Entrar</strong>.</li>
+<li>Consultar <strong>Mi perfil</strong> para ver la cuenta, el rol y los datos del profesor vinculado.</li>
+</ol>
+<p>La cuenta ADMIN inicial no tiene profesor asociado. La sección para pedir permisos en Flutter se reserva a PROFESOR.</p>
+<h2 id="manual-del-profesorado">Manual del profesorado</h2>
+<h3 id="solicitar-un-dia">Solicitar un día</h3>
+<p><strong>En Flutter:</strong></p>
+<ol>
+<li>Abrir <strong>Permisos → Pedir día</strong>.</li>
+<li>Elegir una fecha disponible.</li>
+<li>Pulsar <strong>Enviar solicitud</strong>. El móvil la envía como lectiva y queda pendiente de resolución.</li>
+</ol>
+<p>El formulario móvil no solicita motivo ni declaración de conformidad y no permite elegir el tipo de día.</p>
+<p><strong>En WPF:</strong></p>
+<ol>
+<li>Abrir <strong>Permisos → Pedir día</strong>.</li>
+<li>Elegir fecha y tipo <strong>Lectivo</strong> o <strong>No lectivo</strong>.</li>
+<li>Escribir, si se desea, un motivo de hasta 200 caracteres.</li>
+<li>Marcar la declaración de conformidad.</li>
+<li>Pulsar <strong>Enviar solicitud</strong>.</li>
+</ol>
+<p>Los selectores limitan las fechas desde hoy hasta un año y excluyen fines de semana, bloqueos y días ya solicitados. La API puede rechazar la petición si los datos han cambiado desde que se cargó el calendario.</p>
+<h3 id="consultar-o-anular">Consultar o anular</h3>
+<p>En <strong>Permisos</strong> se muestran las solicitudes propias con su fecha, tipo y estado. WPF muestra además el motivo cuando existe. Para consultar cambios realizados por la dirección, actualizar la lista; en Flutter puede deslizarse hacia abajo.</p>
+<p>La cruz de anulación está disponible para pendientes y pide confirmación. La anulación elimina el registro: no queda un estado ANULADA ni una copia en un historial de auditoría. El profesor no puede borrar solicitudes resueltas.</p>
+<p>Una solicitud rechazada sigue ocupando la combinación profesor/fecha: el servidor no permite pedir de nuevo ese día mientras exista el registro.</p>
+<h3 id="calendario-y-avisos">Calendario y avisos</h3>
+<p>El calendario permite cambiar de mes, plegar a semana, volver a hoy y consultar el día elegido. Los bloqueos se marcan en rojo y las solicitudes se distinguen por su estado.</p>
+<p>Flutter ofrece <strong>Avisos</strong> con las solicitudes propias ya resueltas y los bloqueos actuales o próximos. Se actualizan al cargar la pantalla, con el botón de actualización o al deslizar. No son notificaciones push.</p>
+<h3 id="fichar-y-desfichar">Fichar y desfichar</h3>
+<ol>
+<li>Abrir <strong>Inicio</strong> y esperar la consulta de estado.</li>
+<li>Pulsar <strong>Fichar</strong> para registrar una entrada.</li>
+<li>Comprobar que aparece la entrada y el botón cambia a <strong>Desfichar</strong>.</li>
+<li>Pulsar <strong>Desfichar</strong> para registrar la salida.</li>
+</ol>
+<p>Puede registrarse la entrada en Flutter y la salida en WPF con la misma cuenta. Actualizar el estado en el segundo cliente antes de operar.</p>
+<p>Las horas las asigna el servidor y se muestran en la zona local del dispositivo. El reloj de Inicio muestra la hora del equipo. Si la zona local del emulador es incorrecta, debe corregirse en sus ajustes de fecha y hora.</p>
+<p>Cerrar sesión, cerrar la aplicación o cambiar de día no registra una salida. Si se pierde una respuesta, actualizar el fichaje antes de volver a intentarlo. No existe todavía una pantalla de historial de jornada.</p>
+<h2 id="credenciales-y-ajustes-para-ambos-roles">Credenciales y ajustes para ambos roles</h2>
+<p>En <strong>Ajustes → Usuario y contraseña</strong>:</p>
+<ol>
+<li>Introducir la contraseña actual.</li>
+<li>Cambiar el nombre, la contraseña o ambos.</li>
+<li>Para conservar la contraseña, dejar vacíos los campos de nueva contraseña y confirmación.</li>
+<li>Si se cambia, repetir la nueva contraseña y guardar.</li>
+<li>Iniciar sesión de nuevo.</li>
+</ol>
+<p>El nombre admite hasta 50 caracteres y debe estar libre. La contraseña nueva tiene un límite técnico de 72 bytes UTF-8; caracteres acentuados y otros símbolos pueden ocupar más de un byte.</p>
+<p>Al guardar se cierra la sesión y los tokens antiguos dejan de ser válidos también en otros clientes. Cancelar no guarda cambios.</p>
+<p>La URL se cambia en <strong>Ajustes → Servidor</strong> de Flutter o <strong>Cambiar servidor</strong> de WPF. Se conserva localmente y guardar una dirección diferente desde Ajustes cierra la sesión. Guardar la misma dirección no la cierra. Flutter permite además alternar el modo oscuro; esa preferencia se mantiene durante la ejecución, sin persistencia implementada.</p>
+<h2 id="manual-de-direccion-wpf">Manual de dirección: WPF</h2>
+<h3 id="resolver-solicitudes">Resolver solicitudes</h3>
+<ol>
+<li>Abrir <strong>Permisos/Solicitudes</strong> con una cuenta ADMIN.</li>
+<li>Consultar <strong>Pendientes</strong>; filtrar por nombre del profesor y/o fecha si es necesario.</li>
+<li>Revisar los datos y el motivo de la solicitud cuando exista.</li>
+<li>Cambiar <strong>Lectivo / No lectivo</strong> si procede.</li>
+<li>Pulsar <strong>Aprobar</strong> o <strong>Rechazar</strong> y confirmar.</li>
+</ol>
+<p>La API comprueba que la solicitud siga pendiente y que haya capacidad al aprobar. La resolución no se puede deshacer desde esta pantalla ni repetirse mediante el endpoint de estado.</p>
+<p>No existe un formulario para escribir el motivo de denegación. El texto mostrado como motivo pertenece a la solicitud del docente.</p>
+<h3 id="consultar-resueltas-y-ocupacion">Consultar resueltas y ocupación</h3>
+<p><strong>Resueltas</strong> lista las aprobadas y rechazadas; se pueden aplicar los mismos filtros y actualizar los datos. No hay exportación de informes.</p>
+<p>En <strong>Calendario</strong>, seleccionar una fecha para ver las solicitudes del día y el número de aprobadas frente a la capacidad diaria.</p>
+<h3 id="gestionar-bloqueos">Gestionar bloqueos</h3>
+<ol>
+<li>En <strong>Calendario</strong>, pulsar el control de creación de <strong>Bloqueo</strong>.</li>
+<li>Indicar fecha inicial, final y tipo.</li>
+<li>Guardar. El intervalo incluye los dos extremos.</li>
+<li>Utilizar los controles del bloqueo para editarlo o borrarlo.</li>
+</ol>
+<p>Un bloqueo nuevo impide crear o actualizar solicitudes dentro del intervalo. No cancela solicitudes existentes ni modifica sus estados; estas deben revisarse por separado.</p>
+<p>Flutter no incluye controles para resolver solicitudes ni mantener bloqueos. Un ADMIN utiliza allí calendario, avisos de bloqueos, perfil y ajustes; el fichaje no está disponible para ese rol.</p>
+<h2 id="administracion-tecnica-mediante-api">Administración técnica mediante API</h2>
+<h3 id="usar-swagger">Usar Swagger</h3>
+<ol>
+<li>Abrir <code>http://localhost:8080/swagger-ui.html</code>.</li>
+<li>Ejecutar <code>POST /api/auth/login</code> con la cuenta ADMIN.</li>
+<li>Copiar el campo <code>token</code> y utilizar <strong>Authorize</strong> del esquema Bearer.</li>
+<li>Ejecutar el endpoint necesario y comprobar su respuesta.</li>
+</ol>
+<p>Si la API se aloja en otro equipo, sustituir la dirección local por la URL correspondiente.</p>
+<h3 id="cambiar-capacidad-diaria">Cambiar capacidad diaria</h3>
+<p>Ejecutar <code>PUT /api/configuracion/capacidad_diaria</code> con:</p>
+<pre><code class="language-json">{
+  &quot;clave&quot;: &quot;capacidad_diaria&quot;,
+  &quot;valor&quot;: &quot;6&quot;
+}
+</code></pre>
+<p>El valor debe ser un entero no negativo. Cero impide nuevas aprobaciones; no elimina las ya existentes. El cambio se aplica sin reinicio y es común a todos los profesores y tipos de día.</p>
+<h3 id="importar-profesores">Importar profesores</h3>
+<ol>
+<li>Preparar el XML con la estructura de <code>apiProyecto/ejemplos/profesores.xml</code> y datos ficticios para una demostración.</li>
+<li>En Swagger, seleccionar <code>POST /api/profesores/importar-xml</code>.</li>
+<li>Adjuntar el fichero en el campo <strong>archivo</strong> de multipart y ejecutar.</li>
+<li>Comprobar la respuesta <code>201</code> con el número de importados.</li>
+<li>Si hay un error, corregir el fichero antes de reenviarlo: una carga inválida no guarda profesores parcialmente.</li>
+</ol>
+<p>El formato exige los diez campos del profesor, sin ID ni atributos XML. Los DNI no pueden repetirse en el archivo ni existir en la base. No se crean usuarios ni contraseñas. La importación de grupos y horarios y una pantalla de carga en clientes quedan pendientes.</p>
+<p>El <a href="../08%20%E2%80%93%20desarrollo/#ejemplo-de-xml">ejemplo de XML</a> sirve para preparar la primera carga.</p>
+<h3 id="cuentas-y-mantenimiento">Cuentas y mantenimiento</h3>
+<p>Los CRUD de profesores, grupos y horarios están disponibles para ADMIN en la API. No hay endpoint de alta o restablecimiento de usuarios.</p>
+<p>Las variables <code>ADMIN1_*</code> y <code>USER1_*</code> solo inicializan una base sin usuarios. No se deben borrar cuentas para intentar recuperar credenciales; esa recuperación requiere un procedimiento de administración todavía no implementado.</p>
+<p>La guía para instalar y arrancar los módulos está en <a href="../11%20%E2%80%93%20puesta_marcha/">Puesta en marcha</a>.</p>
+<h2 id="guion-para-la-demostracion">Guion para la demostración</h2>
+<p>Podemos repartir la demostración en tres partes, con una base de pruebas y cuentas ficticias.</p>
+<ol>
+<li><strong>Flutter.</strong> Entramos como profesor, pedimos un día y mostramos cómo queda pendiente. Después fichamos.</li>
+<li><strong>WPF.</strong> Entramos como administrador y resolvemos la solicitud. Actualizamos la lista de Flutter para ver el cambio. Luego entramos en WPF como profesor y cerramos el fichaje que quedó abierto desde el móvil.</li>
+<li><strong>API y datos.</strong> Importamos el XML desde Swagger. Repetimos la carga para mostrar el aviso de duplicado. Terminamos explicando <a href="../03%20%E2%80%93%20analisis-requisitos/#cobertura-de-las-reglas-del-enunciado">qué partes del enunciado cubrimos</a> y qué queda pendiente.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

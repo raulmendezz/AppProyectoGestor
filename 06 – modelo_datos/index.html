@@ -1,0 +1,1043 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../05%20%E2%80%93%20planificacion/">
+      
+      
+        <link rel="next" href="../07%20%E2%80%93%20arquitectura/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Modelo de datos - Documentacion PI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#modelo-de-datos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Documentacion PI" class="md-header__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentacion PI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Modelo de datos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentacion PI" class="md-nav__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentacion PI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01%20-%20presentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02%20%E2%80%93%20caracterizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caracterizacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03%20%E2%80%93%20analisis-requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisis de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04%20%E2%80%93%20diseno-solucion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseno de la solucion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05%20%E2%80%93%20planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de datos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#entidades-y-relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidades y relaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tablas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tablas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerados-y-formatos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerados y formatos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integridad-y-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integridad y reglas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametros-y-datos-iniciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros y datos iniciales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sql-de-instalacion-y-esquema-jpa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL de instalación y esquema JPA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datos-todavia-no-modelados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos todavía no modelados
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07%20%E2%80%93%20arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08%20%E2%80%93%20desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09%20%E2%80%93%20pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10%20%E2%80%93%20seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11%20%E2%80%93%20puesta_marcha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puesta en marcha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12%20%E2%80%93%20manuales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13%20%E2%80%93%20conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#entidades-y-relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entidades y relaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tablas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tablas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerados-y-formatos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerados y formatos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integridad-y-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integridad y reglas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametros-y-datos-iniciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros y datos iniciales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sql-de-instalacion-y-esquema-jpa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL de instalación y esquema JPA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datos-todavia-no-modelados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos todavía no modelados
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="modelo-de-datos">Modelo de datos</h1>
+<h2 id="entidades-y-relaciones">Entidades y relaciones</h2>
+<p>El modelo JPA contiene <strong>ocho entidades</strong>. La base de datos predeterminada se llama <code>gestion_digital_permisos</code>.</p>
+<pre><code class="language-mermaid">erDiagram
+    PROFESORES ||--o{ GRUPOS_ALUMNADO : asociado
+    PROFESORES ||--o{ SESIONES_HORARIO : imparte
+    GRUPOS_ALUMNADO ||--o{ SESIONES_HORARIO : contiene
+    PROFESORES ||--o{ MOSCOSOS_SOLICITUDES : solicita
+    PROFESORES o|--o| USUARIOS : vinculado
+    PROFESORES ||--o{ FICHAJES : registra
+    PROFESORES {
+        bigint id_profesor PK
+        varchar dni UK
+        varchar nombre
+        varchar apellidos
+    }
+    GRUPOS_ALUMNADO {
+        varchar cod_grupo PK
+        bigint id_profesor FK
+    }
+    SESIONES_HORARIO {
+        bigint id_sesion PK
+        varchar cod_grupo FK
+        bigint id_profesor FK
+        time hora_inicio
+        time hora_fin
+        varchar dia_semana
+    }
+    MOSCOSOS_SOLICITUDES {
+        bigint id_solicitud PK
+        bigint id_profesor FK
+        date fecha
+        varchar estado
+        varchar tipo_lectivo
+        varchar motivo
+    }
+    USUARIOS {
+        bigint id_usuario PK
+        varchar username UK
+        varchar password
+        varchar rol
+        bigint id_profesor FK
+    }
+    FICHAJES {
+        bigint id_fichaje PK
+        bigint id_profesor FK
+        datetime entrada
+        datetime salida
+    }
+    BLOQUEOS_CALENDARIO {
+        bigint id PK
+        date fecha_inicio
+        date fecha_fin
+        varchar tipo
+    }
+    CONFIGURACION {
+        varchar clave PK
+        varchar valor
+    }
+</code></pre>
+<p>Cada grupo, sesión, solicitud y fichaje pertenece a un profesor. Cada sesión pertenece también a un grupo. La cuenta puede no tener profesor; un profesor puede tener como máximo una cuenta vinculada. El administrador inicial no tiene profesor asociado.</p>
+<p>El diagrama resume claves y campos relevantes. La tabla siguiente completa los datos del profesor. <code>PK</code> identifica una clave primaria, <code>FK</code> una clave externa y <code>UK</code> un valor único; <code>usuarios.id_profesor</code> es además único y opcional. El motivo y la salida del fichaje también son opcionales.</p>
+<h2 id="tablas">Tablas</h2>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Clave primaria</th>
+<th>Datos principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profesores</code></td>
+<td><code>id_profesor</code>, autogenerada</td>
+<td>Nombre, apellidos, DNI único, CP, localidad, teléfono, dirección, cuerpo, especialidad y departamento</td>
+</tr>
+<tr>
+<td><code>grupos_alumnado</code></td>
+<td><code>cod_grupo</code>, texto de hasta 30 caracteres</td>
+<td><code>id_profesor</code> obligatorio</td>
+</tr>
+<tr>
+<td><code>sesiones_horario</code></td>
+<td><code>id_sesion</code>, autogenerada</td>
+<td>Grupo, profesor, hora de inicio, hora final y día de la semana</td>
+</tr>
+<tr>
+<td><code>moscosos_solicitudes</code></td>
+<td><code>id_solicitud</code>, autogenerada</td>
+<td>Profesor, fecha del permiso, estado, tipo lectivo y motivo opcional</td>
+</tr>
+<tr>
+<td><code>bloqueos_calendario</code></td>
+<td><code>id</code>, autogenerada</td>
+<td>Fecha inicial, final y tipo descriptivo</td>
+</tr>
+<tr>
+<td><code>configuracion</code></td>
+<td><code>clave</code>, texto de hasta 60 caracteres</td>
+<td><code>valor</code>, texto de hasta 100 caracteres</td>
+</tr>
+<tr>
+<td><code>usuarios</code></td>
+<td><code>id_usuario</code>, autogenerada</td>
+<td>Username único, hash de contraseña, rol y profesor opcional con unicidad</td>
+</tr>
+<tr>
+<td><code>fichajes</code></td>
+<td><code>id_fichaje</code>, autogenerada</td>
+<td>Profesor, entrada obligatoria y salida nullable</td>
+</tr>
+</tbody>
+</table>
+<h2 id="enumerados-y-formatos">Enumerados y formatos</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Valores o formato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EstadoSolicitud</code></td>
+<td><code>PENDIENTE</code>, <code>APROBADA</code>, <code>RECHAZADA</code></td>
+</tr>
+<tr>
+<td><code>TipoLectivo</code></td>
+<td><code>LECTIVO</code>, <code>NO_LECTIVO</code></td>
+</tr>
+<tr>
+<td><code>DiaSemana</code></td>
+<td><code>LUNES</code>, <code>MARTES</code>, <code>MIERCOLES</code>, <code>JUEVES</code>, <code>VIERNES</code></td>
+</tr>
+<tr>
+<td><code>Rol</code></td>
+<td><code>ADMIN</code>, <code>PROFESOR</code></td>
+</tr>
+<tr>
+<td>Fechas de permisos y bloqueos</td>
+<td><code>LocalDate</code>; JSON <code>yyyy-MM-dd</code></td>
+</tr>
+<tr>
+<td>Horas de sesiones</td>
+<td><code>LocalTime</code></td>
+</tr>
+<tr>
+<td>Entrada y salida</td>
+<td><code>Instant</code>; JSON de instante UTC con sufijo <code>Z</code></td>
+</tr>
+</tbody>
+</table>
+<p>El motivo de la solicitud es nullable y admite hasta 200 caracteres. La API lo conserva si un <code>PUT</code> omite el campo o envía <code>null</code>; una cadena vacía lo borra. Flutter todavía no lo representa en su modelo.</p>
+<p>Un fichaje con <code>salida = null</code> permanece abierto aunque se cierre la aplicación o cambie el día. Se permiten varios intervalos cerrados por jornada.</p>
+<h2 id="integridad-y-reglas">Integridad y reglas</h2>
+<ul>
+<li>DNI y username tienen unicidad en sus tablas; <code>usuarios.id_profesor</code> también es único.</li>
+<li>Las claves externas mantienen las relaciones con profesores y grupos.</li>
+<li>El SQL incluye comprobaciones para el orden de fechas de los bloqueos, el orden de horas de las sesiones y los valores del tipo lectivo.</li>
+<li>La prevención de solicitudes repetidas, los solapes y la capacidad diaria se comprueban en servicios; no hay una restricción única de profesor y fecha en el SQL.</li>
+<li><code>fichajes</code> tiene el índice <code>idx_fichajes_profesor_salida</code>. La exclusión de dos fichajes abiertos se aplica bloqueando la fila del profesor dentro de la transacción, sin una restricción única equivalente en la tabla.</li>
+<li>No se configura borrado en cascada para eliminar el historial de un profesor.</li>
+</ul>
+<h2 id="parametros-y-datos-iniciales">Parámetros y datos iniciales</h2>
+<p><code>ConfiguracionService</code> crea <code>capacidad_diaria = "5"</code> si la clave falta. Representa el máximo de solicitudes aprobadas para una misma fecha, sin separar tipos lectivos.</p>
+<p><code>DataSeeder</code> crea las cuentas de ejemplo únicamente si <code>usuarios</code> está vacía. Vincula la cuenta PROFESOR al profesor con ID 1 si existe; si no existe, crea un profesor ficticio y vincula la cuenta a ese registro. No actualiza las cuentas existentes al reiniciar.</p>
+<h2 id="sql-de-instalacion-y-esquema-jpa">SQL de instalación y esquema JPA</h2>
+<p>El archivo <code>apiProyecto/database/gestion_digital_permisos.sql</code> contiene siete tablas, incluida <code>fichajes</code> y la columna <code>motivo</code>. <strong>No incluye la tabla <code>configuracion</code></strong>, que pertenece al modelo JPA y se crea con <code>spring.jpa.hibernate.ddl-auto=update</code>; su valor inicial se inserta desde el servicio.</p>
+<p>Las instrucciones <code>CREATE TABLE IF NOT EXISTS</code> no migran tablas existentes. Hibernate intenta actualizar el esquema, pero no debe suponerse que corrija restricciones antiguas. El esquema efectivamente instalado debe revisarse por separado.</p>
+<p>Una instalación antigua puede conservar <code>NO LECTIVO</code>, incompatible con el enum actual <code>NO_LECTIVO</code>. La propuesta de revisión está en <code>apiProyecto/database/revision_tipo_lectivo.txt</code>; no es una migración ejecutada.</p>
+<h2 id="datos-todavia-no-modelados">Datos todavía no modelados</h2>
+<p>No existen campos para curso, fecha de presentación, saldo de días, fecha o autor de resolución, motivo de denegación, plan de actividades ni historial de estados. Tampoco existe un estado ANULADA: anular una pendiente elimina su fila.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

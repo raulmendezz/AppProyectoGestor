@@ -1,0 +1,1284 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../02%20%E2%80%93%20caracterizacion/">
+      
+      
+        <link rel="next" href="../04%20%E2%80%93%20diseno-solucion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Analisis de requisitos - Documentacion PI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analisis-de-requisitos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Documentacion PI" class="md-header__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentacion PI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Analisis de requisitos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentacion PI" class="md-nav__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentacion PI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01%20-%20presentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02%20%E2%80%93%20caracterizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caracterizacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisis de requisitos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisis de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-funcionales-y-cobertura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos funcionales y cobertura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-no-funcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos no funcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perfiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reglas-de-negocio-implementadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reglas de negocio implementadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cobertura-de-las-reglas-del-enunciado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cobertura de las reglas del enunciado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterios-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relacion-entre-requisitos-y-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relación entre requisitos y pruebas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04%20%E2%80%93%20diseno-solucion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseno de la solucion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05%20%E2%80%93%20planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06%20%E2%80%93%20modelo_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07%20%E2%80%93%20arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08%20%E2%80%93%20desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09%20%E2%80%93%20pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10%20%E2%80%93%20seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11%20%E2%80%93%20puesta_marcha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puesta en marcha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12%20%E2%80%93%20manuales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13%20%E2%80%93%20conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-funcionales-y-cobertura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos funcionales y cobertura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-no-funcionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos no funcionales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perfiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reglas-de-negocio-implementadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reglas de negocio implementadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cobertura-de-las-reglas-del-enunciado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cobertura de las reglas del enunciado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterios-de-aceptacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de aceptación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relacion-entre-requisitos-y-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relación entre requisitos y pruebas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="analisis-de-requisitos">Análisis de requisitos</h1>
+<h2 id="requisitos-funcionales-y-cobertura">Requisitos funcionales y cobertura</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito</th>
+<th>Estado en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF01</td>
+<td>Iniciar sesión y consultar el perfil según el rol</td>
+<td>Implementado en API, Flutter y WPF</td>
+</tr>
+<tr>
+<td>RF02</td>
+<td>Cambiar el usuario y la contraseña propios</td>
+<td>Implementado en los dos clientes y la API</td>
+</tr>
+<tr>
+<td>RF03</td>
+<td>Crear y consultar solicitudes propias; anular las pendientes</td>
+<td>Implementado; la consulta incluye todos sus estados y la anulación elimina el registro</td>
+</tr>
+<tr>
+<td>RF04</td>
+<td>Resolver solicitudes y consultar las resueltas</td>
+<td>API y WPF, solo ADMIN</td>
+</tr>
+<tr>
+<td>RF05</td>
+<td>Registrar un motivo opcional al solicitar</td>
+<td>API y WPF, máximo 200 caracteres; pendiente en Flutter</td>
+</tr>
+<tr>
+<td>RF06</td>
+<td>Consultar bloqueos y mantener el calendario</td>
+<td>Consulta en ambos clientes; mantenimiento en API y WPF</td>
+</tr>
+<tr>
+<td>RF07</td>
+<td>Aplicar una capacidad máxima de aprobaciones por fecha</td>
+<td>API; valor inicial 5, configurable</td>
+</tr>
+<tr>
+<td>RF08</td>
+<td>Gestionar profesores, grupos y horarios</td>
+<td>CRUD en la API; sin pantallas dedicadas en los clientes</td>
+</tr>
+<tr>
+<td>RF09</td>
+<td>Importar profesorado desde XML</td>
+<td>API, solo ADMIN, operación completa o nada</td>
+</tr>
+<tr>
+<td>RF10</td>
+<td>Registrar entradas y salidas del profesor</td>
+<td>API y ambos clientes</td>
+</tr>
+<tr>
+<td>RF11</td>
+<td>Configurar la dirección del servidor</td>
+<td>Implementado en ambos clientes, con almacenamiento local</td>
+</tr>
+<tr>
+<td>RF12</td>
+<td>Consultar avisos de resoluciones y bloqueos próximos</td>
+<td>Flutter; se obtienen al cargar o actualizar la pantalla</td>
+</tr>
+<tr>
+<td>RF13</td>
+<td>Consultar saldo personal y cupos por curso</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>RF14</td>
+<td>Registrar motivación de la resolución y auditoría de cambios</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>RF15</td>
+<td>Importar grupos/horarios y exportar informes</td>
+<td>Pendiente; existe un resumen de sesiones por día en la API</td>
+</tr>
+</tbody>
+</table>
+<h2 id="requisitos-no-funcionales">Requisitos no funcionales</h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Mecanismo o situación actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autorización por perfil y propietario</td>
+<td>Spring Security y comprobaciones de propiedad en el servicio de solicitudes</td>
+</tr>
+<tr>
+<td>Protección de contraseñas</td>
+<td>Hash BCrypt y comprobación de la contraseña actual al cambiar credenciales</td>
+</tr>
+<tr>
+<td>Coherencia del fichaje entre clientes</td>
+<td>Persistencia central y bloqueo transaccional por profesor</td>
+</tr>
+<tr>
+<td>Gestión comprensible de fallos</td>
+<td>Errores JSON y mensajes de conexión; tiempo de espera de 10 segundos en los clientes</td>
+</tr>
+<tr>
+<td>Interfaz en español</td>
+<td>Textos de las aplicaciones y localización de fechas</td>
+</tr>
+<tr>
+<td>Uso en pantallas pequeñas</td>
+<td>Desplazamiento y estados de carga, error y vacío en Flutter</td>
+</tr>
+<tr>
+<td>Datos para demostraciones</td>
+<td>Profesor inicial y XML de ejemplo con datos ficticios</td>
+</tr>
+<tr>
+<td>Calidad y validación</td>
+<td>Plan manual documentado; sin batería automatizada de negocio incluida</td>
+</tr>
+</tbody>
+</table>
+<h2 id="perfiles">Perfiles</h2>
+<p><code>PROFESOR</code> consulta sus solicitudes y su perfil, solicita días, elimina pendientes y registra sus fichajes. <code>ADMIN</code> gestiona los recursos del centro y resuelve solicitudes. Ambos pueden leer bloqueos y configuración y cambiar sus propias credenciales. El fichaje es exclusivo de <code>PROFESOR</code>.</p>
+<h2 id="reglas-de-negocio-implementadas">Reglas de negocio implementadas</h2>
+<p>Los números 3.x se conservan como identificadores internos de la documentación anterior.</p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Comprobación real</th>
+<th>Lugar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>No crear ni actualizar una solicitud en una fecha incluida en un bloqueo, con ambos extremos incluidos</td>
+<td><code>MoscosoSolicitudService.validarSolicitud</code></td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>No repetir profesor y fecha, independientemente del estado de la solicitud existente</td>
+<td><code>MoscosoSolicitudService.validarSolicitud</code></td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>No solapar sesiones del mismo profesor en el mismo día; inicio anterior al fin</td>
+<td><code>SesionHorarioService</code></td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>No aprobar cuando ya se ha alcanzado la capacidad diaria; también se comprueba al mover una aprobada a otra fecha</td>
+<td><code>MoscosoSolicitudService</code></td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Resolver únicamente solicitudes pendientes, pasando a APROBADA o RECHAZADA</td>
+<td><code>MoscosoSolicitudService.cambiarEstado</code></td>
+</tr>
+<tr>
+<td>Propiedad</td>
+<td>El profesor solo accede a sus solicitudes y solo edita o elimina las pendientes</td>
+<td>Servicio de solicitudes</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>El servidor fuerza PENDIENTE e impide enviar un identificador al crear; para PROFESOR toma el propietario del token</td>
+<td>Servicio de solicitudes</td>
+</tr>
+<tr>
+<td>Bloqueos</td>
+<td>La fecha inicial no puede ser posterior a la final</td>
+<td><code>BloqueoCalendarioService</code></td>
+</tr>
+<tr>
+<td>Capacidad</td>
+<td><code>capacidad_diaria</code> debe ser un entero mayor o igual que cero</td>
+<td><code>ConfiguracionService</code></td>
+</tr>
+<tr>
+<td>Fichaje</td>
+<td>Una sola entrada abierta; salida solo con entrada; las horas proceden del servidor</td>
+<td><code>FichajeService</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las restricciones de fines de semana, fechas anteriores a hoy y selección hasta un año están en los formularios de los clientes. La API no aplica esas restricciones de fecha. Tampoco aplica todavía el conjunto completo de plazos, saldos y límites personales previsto inicialmente.</p>
+<p>Crear un bloqueo no modifica las solicitudes ya existentes. La resolución comprueba estado y capacidad, sin volver a comprobar si después se añadió un bloqueo para esa fecha.</p>
+<h2 id="cobertura-de-las-reglas-del-enunciado">Cobertura de las reglas del enunciado</h2>
+<p>La tabla sigue los apartados 3 a 6 del enunciado del Proyecto Intermodular. Las condiciones descritas son las del encargo académico. La implantación en un centro requiere validar su interpretación y los datos de cada curso.</p>
+<table>
+<thead>
+<tr>
+<th>Regla del enunciado</th>
+<th>Estado y decisión pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cupo anual de hasta seis días, tres lectivos y tres no lectivos, del 1 de septiembre al 31 de julio. El saldo no pasa al curso siguiente.</td>
+<td><strong>Pendiente.</strong> El sistema registra el tipo de la solicitud. Faltan curso, saldo por tipo y criterio de consumo para distinguir días solicitados, aprobados y disfrutados.</td>
+</tr>
+<tr>
+<td>Proporcionalidad según la duración de los nombramientos, conservando el saldo pendiente entre nombramientos del mismo curso.</td>
+<td><strong>Pendiente.</strong> Faltan datos de nombramientos y un criterio validado de cómputo y redondeo.</td>
+</tr>
+<tr>
+<td>Antelación de siete días naturales a un mes, con revisión de circunstancias excepcionales.</td>
+<td><strong>Pendiente.</strong> Los clientes ofrecen un intervalo de selección distinto y falta la fecha de presentación. Queda por diseñar cómo se registra y revisa una excepción.</td>
+</tr>
+<tr>
+<td>Resolución expresa, denegación motivada y silencio negativo.</td>
+<td><strong>Parcial.</strong> Dirección resuelve pendientes en WPF y el estado pendiente nunca se contabiliza como aprobado. Faltan la motivación de la denegación y la gestión del silencio. El motivo opcional del formulario pertenece a la solicitud del docente.</td>
+</tr>
+<tr>
+<td>Fechas restringidas al inicio y final del curso, alrededor de Navidad, Pascua y fiestas locales, durante evaluaciones y entre las evaluaciones finales.</td>
+<td><strong>Parcial.</strong> ADMIN puede definir intervalos de bloqueo. Faltan el calendario lectivo por curso, el cálculo de las ventanas de siete días lectivos y la comprobación al resolver una solicitud previa al bloqueo.</td>
+</tr>
+<tr>
+<td>Evitar permisos en días lectivos consecutivos, considerando viernes y lunes consecutivos.</td>
+<td><strong>Pendiente.</strong> El servidor comprueba duplicados de una misma fecha. Falta comparar fechas lectivas consecutivas entre solicitudes y permisos autorizados.</td>
+</tr>
+<tr>
+<td>Límite de docentes por día lectivo según la plantilla. El enunciado fija un cupo de 1 hasta 20 docentes, uno más por cada tramo de 20 hasta 200, y 11 por encima de 200.</td>
+<td><strong>Parcial.</strong> La API aplica una capacidad diaria global configurable, con valor inicial 5, a todas las aprobaciones. Faltan el cálculo a partir de la plantilla y la aplicación específica a días lectivos.</td>
+</tr>
+<tr>
+<td>Reparto proporcional entre turnos y prioridad para quien todavía no ha disfrutado permisos.</td>
+<td><strong>Pendiente.</strong> Hay que modelar los turnos y documentar el criterio de redondeo y las prioridades que acuerde el centro.</td>
+</tr>
+<tr>
+<td>Autorización humana condicionada al servicio y tramitación de solicitudes de dirección ante la Dirección Territorial.</td>
+<td><strong>Parcial.</strong> ADMIN revisa y resuelve en WPF. Quedan por definir el perfil de gestión diferenciado y el flujo territorial.</td>
+</tr>
+<tr>
+<td>Plan de actividades para el alumnado.</td>
+<td><strong>Pendiente.</strong> Hay que acordar qué dato acredita su entrega y en qué punto se comprueba.</td>
+</tr>
+</tbody>
+</table>
+<p>El fichaje compartido amplía la aplicación. La importación se puede demostrar con profesorado ficticio, mientras que la carga de grupos y horarios, los informes por turno y saldo y la trazabilidad de cambios forman parte de los entregables pendientes. El <a href="../09%20%E2%80%93%20pruebas/#pruebas-de-reglas-pendientes-del-enunciado">plan de pruebas</a> recoge los casos que habrá que ejecutar al completar esas reglas.</p>
+<h2 id="casos-de-uso">Casos de uso</h2>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Actor</th>
+<th>Secuencia y resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CU01 · Pedir día</td>
+<td>Profesor</td>
+<td>Entrar, elegir fecha y enviar; la API valida y devuelve la solicitud pendiente</td>
+</tr>
+<tr>
+<td>CU02 · Anular pendiente</td>
+<td>Profesor</td>
+<td>Confirmar anulación; se elimina la solicitud propia y se actualiza la lista</td>
+</tr>
+<tr>
+<td>CU03 · Resolver</td>
+<td>ADMIN en WPF o API</td>
+<td>Revisar pendiente, ajustar tipo si procede y aprobar o rechazar; se guarda el estado final</td>
+</tr>
+<tr>
+<td>CU04 · Mantener bloqueo</td>
+<td>ADMIN en WPF o API</td>
+<td>Definir intervalo y tipo, guardar, modificar o eliminar</td>
+</tr>
+<tr>
+<td>CU05 · Cambiar credenciales</td>
+<td>Cualquier rol</td>
+<td>Indicar contraseña actual y cambios; al guardar debe volver a iniciar sesión</td>
+</tr>
+<tr>
+<td>CU06 · Registrar jornada</td>
+<td>Profesor</td>
+<td>Consultar estado, fichar y desfichar; puede usar clientes diferentes</td>
+</tr>
+<tr>
+<td>CU07 · Importar profesores</td>
+<td>ADMIN en API</td>
+<td>Enviar XML; todos los registros se guardan o se rechaza la carga completa</td>
+</tr>
+<tr>
+<td>CU08 · Mantener datos del centro</td>
+<td>ADMIN en API</td>
+<td>Crear, consultar, actualizar y eliminar profesores, grupos y sesiones respetando sus relaciones</td>
+</tr>
+</tbody>
+</table>
+<h2 id="criterios-de-aceptacion">Criterios de aceptación</h2>
+<ul>
+<li>Un profesor no obtiene datos de solicitudes ajenas y no resuelve solicitudes.</li>
+<li>Una fecha bloqueada o una segunda solicitud para el mismo profesor y fecha produce <code>409</code>.</li>
+<li>La resolución solo cambia una pendiente y respeta la capacidad al aprobar.</li>
+<li>Un cambio de credenciales válido conserva rol y profesor e invalida los tokens anteriores.</li>
+<li>Una entrada abierta en un cliente se recupera desde el otro al actualizar.</li>
+<li>Un XML con DNI duplicado no inserta parcialmente los demás profesores.</li>
+<li>Un fallo de red muestra un mensaje y permite recuperar el estado; el fichaje exige consultarlo antes de otro envío.</li>
+</ul>
+<p>Estos criterios se concretan en los casos del <a href="../09%20%E2%80%93%20pruebas/">plan de pruebas</a>; su presencia en esta lista no implica que se hayan ejecutado.</p>
+<h2 id="relacion-entre-requisitos-y-pruebas">Relación entre requisitos y pruebas</h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Caso de uso</th>
+<th>Pruebas previstas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF01 · Acceso y perfil</td>
+<td>Acceso común a los casos</td>
+<td>P01–P04, P36</td>
+</tr>
+<tr>
+<td>RF02 · Credenciales</td>
+<td>CU05</td>
+<td>P19–P21</td>
+</tr>
+<tr>
+<td>RF03 · Solicitudes propias</td>
+<td>CU01, CU02</td>
+<td>P04–P10</td>
+</tr>
+<tr>
+<td>RF04 · Resolución</td>
+<td>CU03</td>
+<td>P03, P11, P12, P18, P39</td>
+</tr>
+<tr>
+<td>RF05 · Motivo</td>
+<td>CU01, CU03</td>
+<td>P16, P17, P39</td>
+</tr>
+<tr>
+<td>RF06 · Calendario y bloqueos</td>
+<td>CU04 y consulta común</td>
+<td>P07, P09, P14, P33</td>
+</tr>
+<tr>
+<td>RF07 · Capacidad</td>
+<td>CU03 y configuración técnica</td>
+<td>P12, P13</td>
+</tr>
+<tr>
+<td>RF08 · Datos del centro</td>
+<td>CU08</td>
+<td>P03, P15, P35</td>
+</tr>
+<tr>
+<td>RF09 · Importación XML</td>
+<td>CU07</td>
+<td>P28–P31</td>
+</tr>
+<tr>
+<td>RF10 · Fichaje</td>
+<td>CU06</td>
+<td>P22–P27, P34</td>
+</tr>
+<tr>
+<td>RF11 · Servidor</td>
+<td>Configuración común</td>
+<td>P32, P37</td>
+</tr>
+<tr>
+<td>RF12 · Avisos</td>
+<td>Consulta en Flutter</td>
+<td>P33, P38</td>
+</tr>
+<tr>
+<td>RF13–RF15 · Funciones pendientes</td>
+<td>Por definir al concretar su alcance</td>
+<td>Se añadirán criterios específicos antes de implementarlas</td>
+</tr>
+</tbody>
+</table>
+<p>Las pruebas de capacidad y duplicados describen operaciones secuenciales. Los <a href="../09%20%E2%80%93%20pruebas/#escenarios-pendientes-de-robustez">escenarios simultáneos</a> figuran en el plan de pruebas. El <a href="../08%20%E2%80%93%20desarrollo/#mapa-de-codigo-por-funcion">mapa de código</a> enlaza estos requisitos con los componentes y los manuales.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

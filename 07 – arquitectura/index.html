@@ -1,0 +1,1034 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../06%20%E2%80%93%20modelo_datos/">
+      
+      
+        <link rel="next" href="../08%20%E2%80%93%20desarrollo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Arquitectura - Documentacion PI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arquitectura-y-tecnologias" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Documentacion PI" class="md-header__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentacion PI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Arquitectura
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentacion PI" class="md-nav__button md-logo" aria-label="Documentacion PI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentacion PI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01%20-%20presentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02%20%E2%80%93%20caracterizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caracterizacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03%20%E2%80%93%20analisis-requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisis de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04%20%E2%80%93%20diseno-solucion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseno de la solucion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05%20%E2%80%93%20planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificacion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06%20%E2%80%93%20modelo_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura general
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tecnologias-declaradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tecnologías declaradas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capas-de-la-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capas de la API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-de-flutter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización de Flutter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-de-wpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización de WPF
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08%20%E2%80%93%20desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09%20%E2%80%93%20pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10%20%E2%80%93%20seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11%20%E2%80%93%20puesta_marcha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puesta en marcha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12%20%E2%80%93%20manuales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13%20%E2%80%93%20conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura general
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tecnologias-declaradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tecnologías declaradas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capas-de-la-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capas de la API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-de-flutter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización de Flutter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-de-wpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización de WPF
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="arquitectura-y-tecnologias">Arquitectura y tecnologías</h1>
+<h2 id="arquitectura-general">Arquitectura general</h2>
+<pre><code class="language-mermaid">flowchart LR
+    F[&quot;Flutter · Android / proyecto iOS&quot;] --&gt;|&quot;HTTP y JSON · Bearer JWT&quot;| A[&quot;API Spring Boot&quot;]
+    W[&quot;WPF · Windows&quot;] --&gt;|&quot;HTTP y JSON · Bearer JWT&quot;| A
+    A --&gt; S[&quot;Servicios y reglas de negocio&quot;]
+    S --&gt; R[&quot;Repositorios JPA / consultas nativas&quot;]
+    R --&gt; B[(&quot;MySQL / MariaDB&quot;)]
+</code></pre>
+<p>Los clientes solo acceden a la API. La identidad del usuario y los permisos se comprueban en el servidor; ocultar un botón en el cliente no sustituye a esa autorización.</p>
+<p>La sesión de los clientes se mantiene en memoria. La URL del servidor se guarda localmente y puede cambiarse desde el login o Ajustes. Los datos de negocio se conservan en la base compartida.</p>
+<h2 id="tecnologias-declaradas">Tecnologías declaradas</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Declaración en el proyecto</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>17 en <code>pom.xml</code></td>
+<td>API</td>
+</tr>
+<tr>
+<td>Spring Boot</td>
+<td>4.1.2</td>
+<td>Aplicación REST</td>
+</tr>
+<tr>
+<td>Spring Security OAuth2 Resource Server</td>
+<td>Dependencias de Spring Boot</td>
+<td>JWT y autorización</td>
+</tr>
+<tr>
+<td>Spring Data JPA, Hibernate y Lombok</td>
+<td>Dependencias de Maven</td>
+<td>Entidades y acceso a datos</td>
+</tr>
+<tr>
+<td>MySQL Connector/J</td>
+<td>Driver JDBC configurado</td>
+<td>Conexión a MySQL; adaptación local utilizada también con MariaDB/XAMPP</td>
+</tr>
+<tr>
+<td>Maven Wrapper</td>
+<td>Distribución 3.9.9</td>
+<td>Preparación y ejecución de la API</td>
+</tr>
+<tr>
+<td>Springdoc OpenAPI</td>
+<td>3.0.1</td>
+<td>Swagger UI y especificación OpenAPI</td>
+</tr>
+<tr>
+<td>Flutter y Dart</td>
+<td>Dart <code>^3.13.5</code> en <code>pubspec.yaml</code></td>
+<td>Cliente móvil</td>
+</tr>
+<tr>
+<td>Provider, http, intl y shared_preferences</td>
+<td><code>pubspec.yaml</code></td>
+<td>Estado, peticiones, fechas y URL persistente</td>
+</tr>
+<tr>
+<td>C# y WPF</td>
+<td><code>net10.0-windows</code></td>
+<td>Cliente de escritorio</td>
+</tr>
+<tr>
+<td>MkDocs Material</td>
+<td>Tema indicado en <code>mkdocs.yml</code></td>
+<td>Memoria técnica</td>
+</tr>
+</tbody>
+</table>
+<p>WPF se compila y ejecuta en Windows con el SDK de .NET 10. La versión de destino está en <code>AppEscritorioWPF/AppEscritorioGestor.csproj</code>.</p>
+<p>El repositorio contiene proyectos Android e iOS para Flutter. La presencia del proyecto iOS no acredita una compilación o validación funcional de esa plataforma. No se incluyen proyectos Flutter web o Windows.</p>
+<h2 id="capas-de-la-api">Capas de la API</h2>
+<table>
+<thead>
+<tr>
+<th>Paquete</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>controller</code></td>
+<td>Rutas REST, validación de entrada y códigos de respuesta</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Reglas, propiedad de solicitudes y transacciones</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>Interfaces JPA y consultas de horarios, solicitudes y fichajes</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Ocho entidades y enumerados</td>
+</tr>
+<tr>
+<td><code>dto</code></td>
+<td>Contratos de autenticación, perfil, importación y fichaje; resumen de profesores</td>
+</tr>
+<tr>
+<td><code>exception</code></td>
+<td>Formato <code>ApiError</code> y traducción de excepciones a respuestas HTTP</td>
+</tr>
+<tr>
+<td><code>security</code></td>
+<td>Firma, validación y vigencia de JWT; reglas por rol</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>OpenAPI, cuentas iniciales y reloj UTC del servidor</td>
+</tr>
+</tbody>
+</table>
+<p>Las consultas de sesiones por día y el bloqueo de profesor para fichaje utilizan SQL nativo. El resto del acceso se apoya principalmente en Spring Data JPA.</p>
+<h2 id="organizacion-de-flutter">Organización de Flutter</h2>
+<table>
+<thead>
+<tr>
+<th>Carpeta dentro de <code>lib</code></th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config</code></td>
+<td>URL de la API, endpoints y tiempo de espera</td>
+</tr>
+<tr>
+<td><code>services</code></td>
+<td>Peticiones HTTP, token y traducción de errores</td>
+</tr>
+<tr>
+<td><code>providers</code></td>
+<td>Estado de autenticación, solicitudes, bloqueos, fichaje, calendario y tema</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>Modelos de usuario, profesor, solicitud, bloqueo y fichaje</td>
+</tr>
+<tr>
+<td><code>screens</code></td>
+<td>Pantallas de acceso, inicio, solicitudes, calendario, avisos, perfil y ajustes</td>
+</tr>
+<tr>
+<td><code>widgets</code></td>
+<td>Controles comunes, tarjetas y componentes de calendario y solicitudes</td>
+</tr>
+<tr>
+<td><code>navigation</code></td>
+<td>Cambio de sección y limpieza de sesión</td>
+</tr>
+<tr>
+<td><code>theme</code> y <code>utils</code></td>
+<td>Tema visual y utilidades de fechas</td>
+</tr>
+</tbody>
+</table>
+<p><code>main.dart</code> carga la URL persistida, inicializa fechas en español y registra los proveedores globales.</p>
+<h2 id="organizacion-de-wpf">Organización de WPF</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo o carpeta</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MainWindow.xaml.cs</code></td>
+<td>Navegación y respuesta a eventos de las vistas</td>
+</tr>
+<tr>
+<td><code>Views</code></td>
+<td>UserControls, tarjetas y ventanas de bloqueo, servidor y credenciales</td>
+</tr>
+<tr>
+<td><code>Services/ApiCliente.cs</code></td>
+<td>Cliente HTTP compartido con cabecera Bearer</td>
+</tr>
+<tr>
+<td><code>Data/Sesion.cs</code></td>
+<td>Usuario, token indirecto y listas en memoria</td>
+</tr>
+<tr>
+<td><code>Data/ConfiguracionLocal.cs</code></td>
+<td>Persistencia de la URL en <code>%LOCALAPPDATA%/AppEscritorioGestor/ajustes.json</code></td>
+</tr>
+<tr>
+<td><code>Models</code></td>
+<td>Modelos y conversiones de JSON, fechas y enumerados</td>
+</tr>
+<tr>
+<td><code>App.xaml</code></td>
+<td>Colores, estilos y recursos visuales</td>
+</tr>
+</tbody>
+</table>
+<p>La lógica de interfaz utiliza código asociado a las vistas y eventos que recibe la ventana principal. El <a href="../08%20%E2%80%93%20desarrollo/#mapa-de-codigo-por-funcion">mapa de código por función</a> indica dónde empieza cada flujo.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
