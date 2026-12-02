@@ -605,10 +605,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#que-aprendimos-al-juntar-las-aplicaciones" class="md-nav__link">
+  <a href="#problemas-y-soluciones-tecnicas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Qué aprendimos al juntar las aplicaciones
+        Problemas y soluciones técnicas
       
     </span>
   </a>
@@ -616,10 +616,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#que-hariamos-despues" class="md-nav__link">
+  <a href="#que-nos-queda-por-mejorar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Qué haríamos después
+        Qué nos queda por mejorar
       
     </span>
   </a>
@@ -661,10 +661,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#que-aprendimos-al-juntar-las-aplicaciones" class="md-nav__link">
+  <a href="#problemas-y-soluciones-tecnicas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Qué aprendimos al juntar las aplicaciones
+        Problemas y soluciones técnicas
       
     </span>
   </a>
@@ -672,10 +672,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#que-hariamos-despues" class="md-nav__link">
+  <a href="#que-nos-queda-por-mejorar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Qué haríamos después
+        Qué nos queda por mejorar
       
     </span>
   </a>
@@ -700,20 +700,43 @@
 
 
 <h1 id="conclusiones-y-mejoras-futuras">Conclusiones y mejoras futuras</h1>
-<p>Empezamos con unas pantallas en Flutter. El avance más claro llegó al conectar las dos aplicaciones. Ahora podemos pedir un día desde el móvil, resolver la solicitud desde el ordenador y volver a verla con el estado actualizado en Flutter. El fichaje también se comparte. Una entrada que se abre en una aplicación se puede cerrar desde la otra.</p>
-<h2 id="que-aprendimos-al-juntar-las-aplicaciones">Qué aprendimos al juntar las aplicaciones</h2>
+<p>Hemos construido un prototipo que conecta dos aplicaciones a una API y una base de datos compartidas. Las pruebas realizadas muestran los estados de permisos, los bloqueos del calendario y el registro de un fichaje iniciado en WPF y cerrado en Flutter.</p>
+<h2 id="problemas-y-soluciones-tecnicas">Problemas y soluciones técnicas</h2>
+<table>
+<thead>
+<tr>
+<th>Necesidad técnica</th>
+<th>Solución aplicada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compartir datos entre aplicaciones</td>
+<td>API REST y MySQL.</td>
+</tr>
+<tr>
+<td>Conectar escritorio y emulador a la API</td>
+<td>URL configurable en los clientes.</td>
+</tr>
+<tr>
+<td>Distinguir profesor y administrador</td>
+<td>Autenticación y autorización en el servidor.</td>
+</tr>
+<tr>
+<td>Compartir una entrada y su salida</td>
+<td>Registro centralizado de fichajes.</td>
+</tr>
+</tbody>
+</table>
+<p>Estas son decisiones de diseño comprobables; no representan una lista de incidencias históricas fechadas.</p>
+<h2 id="que-nos-queda-por-mejorar">Qué nos queda por mejorar</h2>
 <ul>
-<li><strong>Las comprobaciones de un permiso tienen que estar en la API.</strong> El calendario ayuda a elegir una fecha, y el servidor comprueba si el día está bloqueado o ya existe una solicitud del mismo profesor.</li>
-<li><strong>Un fallo de conexión puede dejar dudas sobre qué se ha guardado.</strong> Si falla el envío de un fichaje, la aplicación vuelve a consultar el estado antes de dejar que el profesor lo intente de nuevo.</li>
-<li><strong>El enunciado necesita decisiones que afectan a los datos.</strong> Por ejemplo, podemos configurar una capacidad diaria, pero calcularla por plantilla y por turnos requiere guardar esos datos y acordar cómo repartir el cupo.</li>
+<li>Completar las reglas administrativas pendientes, especialmente saldos y plazos.</li>
+<li>Ampliar las pruebas de errores, seguridad y concurrencia.</li>
+<li>Incorporar historial de cambios, motivación de resoluciones e informes.</li>
+<li>Validar el producto con el centro antes de su implantación.</li>
 </ul>
-<h2 id="que-hariamos-despues">Qué haríamos después</h2>
-<ol>
-<li>Probar de principio a fin las solicitudes, los bloqueos, el fichaje y la carga XML con una base de pruebas. Dejar anotados los resultados en el <a href="../09%20%E2%80%93%20pruebas/">plan de pruebas</a>.</li>
-<li>Completar las reglas de saldo, plazos y días consecutivos. Añadir la motivación y el historial de las resoluciones para poder explicar qué se decidió y quién lo hizo.</li>
-<li>Revisar qué ocurre si dos administradores aprueban al mismo tiempo con un solo hueco disponible. Completar después la importación de grupos y horarios y las consultas que necesita dirección.</li>
-</ol>
-<p>La <a href="../03%20%E2%80%93%20analisis-requisitos/#cobertura-de-las-reglas-del-enunciado">tabla de requisitos del enunciado</a> recoge el resto de trabajo pendiente.</p>
+<p>El objetivo de esta entrega es mostrar el avance real del proyecto, no presentarlo como un sistema terminado.</p>
 
 
 

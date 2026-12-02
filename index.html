@@ -203,24 +203,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Inicio
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -237,47 +219,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#que-funciona-hoy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Qué funciona hoy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#por-donde-empezar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Por dónde empezar
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -654,36 +595,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#que-funciona-hoy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Qué funciona hoy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#por-donde-empezar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Por dónde empezar
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -700,59 +611,29 @@
 
 
 <h1 id="gestion-digital-de-permisos-por-asuntos-particulares">Gestión digital de permisos por asuntos particulares</h1>
-<p>Proyecto intermodular de un equipo de tres estudiantes de 2.º DAM · Curso 2026/2027</p>
-<p>Partimos de un trámite que se hacía en papel. Queríamos que un profesor pudiera pedir un día y consultar desde el móvil si seguía pendiente, y que dirección pudiera revisar esa misma solicitud desde el ordenador.</p>
-<p>Lo primero que subimos a Git fue el prototipo en Flutter. Después conectamos el inicio de sesión, las solicitudes y el calendario a la API. Cuando añadimos WPF, ya podíamos trabajar sobre la misma solicitud desde dos aplicaciones. <a href="05%20%E2%80%93%20planificacion/#como-fue-avanzando-el-proyecto">Así fue avanzando el proyecto</a>.</p>
-<h2 id="que-funciona-hoy">Qué funciona hoy</h2>
+<p><strong>Proyecto INNOVATEC · 2.º DAM · IES Marcos Zaragoza</strong></p>
+<p>Somos Marcel, Raúl y Samuel. Hemos desarrollado un sistema para digitalizar las solicitudes de permiso del profesorado y facilitar su gestión por dirección.</p>
+<p>El proyecto consta de una aplicación móvil con Flutter, una aplicación de escritorio con WPF y una API REST compartida que almacena los datos en MySQL.</p>
 <table>
 <thead>
 <tr>
-<th>Tarea</th>
-<th>Flutter</th>
-<th>WPF</th>
+<th>Perfil</th>
+<th>Funciones principales</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Iniciar sesión, ver el perfil y cambiar credenciales</td>
-<td>Sí</td>
-<td>Sí</td>
+<td>Profesor</td>
+<td>Solicitar permisos, consultar su estado, calendario y fichaje.</td>
 </tr>
 <tr>
-<td>Pedir un día, consultar solicitudes y anular una pendiente</td>
-<td>Sí</td>
-<td>Sí</td>
-</tr>
-<tr>
-<td>Indicar el tipo de día y añadir un motivo</td>
-<td>Envía la solicitud como lectiva</td>
-<td>Permite elegir el tipo y escribir un motivo</td>
-</tr>
-<tr>
-<td>Consultar el calendario y fichar</td>
-<td>Sí</td>
-<td>Sí</td>
-</tr>
-<tr>
-<td>Resolver solicitudes y gestionar bloqueos</td>
-<td>Consulta del calendario</td>
-<td>Sí, con el perfil de administración</td>
-</tr>
-<tr>
-<td>Consultar avisos y cambiar a modo oscuro</td>
-<td>Sí</td>
-<td>—</td>
+<td>Administrador</td>
+<td>Revisar, aprobar o rechazar solicitudes y gestionar bloqueos desde WPF.</td>
 </tr>
 </tbody>
 </table>
-<p>Con Swagger también podemos importar profesorado desde XML y ajustar la capacidad diaria. <a href="08%20%E2%80%93%20desarrollo/">Desarrollo y contrato de la API</a>.</p>
-<h2 id="por-donde-empezar">Por dónde empezar</h2>
-<ul>
-<li><a href="11%20%E2%80%93%20puesta_marcha/">Puesta en marcha</a> para arrancar la API y las aplicaciones.</li>
-<li><a href="12%20%E2%80%93%20manuales/">Manual</a> para pedir un día, resolverlo y preparar la demostración.</li>
-<li><a href="03%20%E2%80%93%20analisis-requisitos/#cobertura-de-las-reglas-del-enunciado">Requisitos del enunciado</a> para ver qué cubre esta versión.</li>
-<li><a href="09%20%E2%80%93%20pruebas/">Plan de pruebas</a> para comprobar cada flujo con datos ficticios.</li>
-</ul>
+<p><strong>Estado actual:</strong> prototipo funcional probado con datos ficticios en un entorno local. No está implantado en el centro.</p>
+<p><a href="https://github.com/raulmendezz/AppProyectoGestor">Repositorio del proyecto</a></p>
 
 
 

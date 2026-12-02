@@ -510,10 +510,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pruebas-automatizadas-disponibles" class="md-nav__link">
+  <a href="#evidencias-de-solicitudes-y-calendario" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pruebas automatizadas disponibles
+        Evidencias de solicitudes y calendario
       
     </span>
   </a>
@@ -521,10 +521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#preparacion-de-la-validacion-funcional" class="md-nav__link">
+  <a href="#prueba-de-integracion-fichaje-multiplataforma" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Preparación de la validación funcional
+        Prueba de integración: fichaje multiplataforma
       
     </span>
   </a>
@@ -532,43 +532,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#casos-de-aceptacion-y-regresion" class="md-nav__link">
+  <a href="#pruebas-pendientes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Casos de aceptación y regresión
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#escenarios-pendientes-de-robustez" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Escenarios pendientes de robustez
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#pruebas-de-reglas-pendientes-del-enunciado" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pruebas de reglas pendientes del enunciado
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#registro-de-resultados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Registro de resultados
+        Pruebas pendientes
       
     </span>
   </a>
@@ -729,10 +696,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pruebas-automatizadas-disponibles" class="md-nav__link">
+  <a href="#evidencias-de-solicitudes-y-calendario" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pruebas automatizadas disponibles
+        Evidencias de solicitudes y calendario
       
     </span>
   </a>
@@ -740,10 +707,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#preparacion-de-la-validacion-funcional" class="md-nav__link">
+  <a href="#prueba-de-integracion-fichaje-multiplataforma" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Preparación de la validación funcional
+        Prueba de integración: fichaje multiplataforma
       
     </span>
   </a>
@@ -751,43 +718,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#casos-de-aceptacion-y-regresion" class="md-nav__link">
+  <a href="#pruebas-pendientes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Casos de aceptación y regresión
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#escenarios-pendientes-de-robustez" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Escenarios pendientes de robustez
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#pruebas-de-reglas-pendientes-del-enunciado" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pruebas de reglas pendientes del enunciado
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#registro-de-resultados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Registro de resultados
+        Pruebas pendientes
       
     </span>
   </a>
@@ -813,275 +747,86 @@
 
 <h1 id="pruebas-y-validacion">Pruebas y validación</h1>
 <h2 id="que-hemos-comprobado">Qué hemos comprobado</h2>
-<p>La documentación se comprobó generando el sitio con <code>mkdocs build --strict</code>. El funcionamiento de la aplicación se comprueba por separado, con la API y los dos clientes conectados a la misma base de pruebas.</p>
-<p>En una versión anterior anotamos como correctos el inicio de sesión, el envío y la resolución de solicitudes y los bloqueos en WPF. Volveremos a pasar esos casos con la versión actual y a guardar la fecha, los datos de prueba y el resultado.</p>
-<h2 id="pruebas-automatizadas-disponibles">Pruebas automatizadas disponibles</h2>
-<ul>
-<li>No se incluyen pruebas Java de negocio en <code>apiProyecto/src/test</code> ni dependencias de pruebas en el <code>pom.xml</code> actual.</li>
-<li>No hay proyecto de pruebas WPF ni carpeta <code>test</code> de Flutter.</li>
-<li>Existe <code>ios/RunnerTests/RunnerTests.swift</code> con un método <code>testExample</code> vacío de la plantilla; no comprueba el arranque ni el proceso de permisos.</li>
-<li><code>database/revision_tipo_lectivo.txt</code> menciona una prueba <code>TipoLectivoSqlTest</code>, pero su código y configuración no están presentes en esta copia. Esa referencia no permite acreditar su ejecución actual.</li>
-</ul>
-<h2 id="preparacion-de-la-validacion-funcional">Preparación de la validación funcional</h2>
-<ol>
-<li>Utilizar una base de datos aislada con datos ficticios y la API configurada.</li>
-<li>Preparar ADMIN y dos cuentas PROFESOR vinculadas a profesores diferentes para comprobar la propiedad.</li>
-<li>Disponer de Flutter y WPF conectados al mismo servidor.</li>
-<li>Anotar versiones, fecha, estado inicial y capacidad diaria.</li>
-<li>Elegir fechas de prueba y registrar IDs creados, respuesta HTTP y resultado visible.</li>
-</ol>
-<p>El arranque inicial solo crea un administrador y una cuenta de profesor. La segunda cuenta debe prepararse como dato de prueba; no existe una pantalla de alta de usuarios.</p>
-<h2 id="casos-de-aceptacion-y-regresion">Casos de aceptación y regresión</h2>
-<p>Todos los casos de esta tabla están <strong>pendientes de ejecución en esta revisión</strong>. Los resultados esperados se han obtenido del código.</p>
+<p>Pruebas manuales realizadas el <strong>2 de diciembre de 2026</strong> en local con datos ficticios. Los resultados siguientes se limitan a las operaciones observadas y a las capturas disponibles.</p>
 <table>
 <thead>
 <tr>
-<th>ID</th>
 <th>Prueba</th>
-<th>Resultado esperado</th>
+<th>Resultado observado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P01</td>
-<td>Entrar con cada rol y con contraseña incorrecta</td>
-<td>Inicio y perfil correctos; credenciales erróneas producen 401</td>
+<td>Acceso a los menús</td>
+<td>Se muestran las interfaces de profesor y administrador.</td>
 </tr>
 <tr>
-<td>P02</td>
-<td>Acceder a recursos protegidos sin JWT o con JWT caducado</td>
-<td>401</td>
+<td>Apariencia</td>
+<td>El menú de Flutter se muestra en tema claro y oscuro.</td>
 </tr>
 <tr>
-<td>P03</td>
-<td>PROFESOR consulta profesores, grupos, horarios o intenta resolver</td>
-<td>403</td>
+<td>Solicitudes</td>
+<td>Una pendiente, una aprobada y una rechazada aparecen en WPF.</td>
 </tr>
 <tr>
-<td>P04</td>
-<td>PROFESOR B consulta, modifica o borra la solicitud de A</td>
-<td>403; sus listados no incluyen solicitudes de A</td>
+<td>Calendario</td>
+<td>Flutter muestra esos estados y el bloqueo de exámenes.</td>
 </tr>
 <tr>
-<td>P05</td>
-<td>Crear una solicitud válida</td>
-<td>201 y estado PENDIENTE, asociado al profesor autenticado</td>
+<td>Fichaje cruzado</td>
+<td>Entrada desde WPF y salida desde Flutter; ambas almacenadas en MySQL.</td>
 </tr>
 <tr>
-<td>P06</td>
-<td>Crear con <code>idSolicitud</code> o datos obligatorios ausentes</td>
-<td>400; no se sobrescribe una solicitud existente</td>
-</tr>
-<tr>
-<td>P07</td>
-<td>Solicitar un día dentro de un bloqueo, incluidos sus extremos</td>
-<td>409</td>
-</tr>
-<tr>
-<td>P08</td>
-<td>Solicitar otra vez la misma fecha, incluso si la anterior está rechazada</td>
-<td>409</td>
-</tr>
-<tr>
-<td>P09</td>
-<td>Usar el selector de fechas de cada cliente</td>
-<td>Excluye fines de semana, días bloqueados, ya solicitados y fuera del intervalo de selección</td>
-</tr>
-<tr>
-<td>P10</td>
-<td>Anular una pendiente propia y tratar de anular una resuelta</td>
-<td>La pendiente se elimina; la resuelta produce 409 para PROFESOR</td>
-</tr>
-<tr>
-<td>P11</td>
-<td>Aprobar o rechazar una pendiente y repetir resolución</td>
-<td>Primer cambio correcto; segundo intento produce 409</td>
-</tr>
-<tr>
-<td>P12</td>
-<td>Alcanzar la capacidad de aprobadas y aprobar otra petición</td>
-<td>409; capacidad cero impide aprobar cualquier solicitud</td>
-</tr>
-<tr>
-<td>P13</td>
-<td>Actualizar capacidad con entero negativo o texto</td>
-<td>400; un entero no negativo se guarda sin reiniciar</td>
-</tr>
-<tr>
-<td>P14</td>
-<td>Crear bloqueo con fechas invertidas y editar uno válido</td>
-<td>Rango invertido produce 400; los cambios válidos aparecen al recargar</td>
-</tr>
-<tr>
-<td>P15</td>
-<td>Crear sesiones solapadas y sesiones contiguas del mismo profesor</td>
-<td>Solape produce 409; contiguas no se consideran solapadas</td>
-</tr>
-<tr>
-<td>P16</td>
-<td>Crear motivo en WPF y recargar solicitudes de profesor y ADMIN</td>
-<td>Se conserva y se muestra; se valida el máximo de 200 caracteres</td>
-</tr>
-<tr>
-<td>P17</td>
-<td>Cambiar tipo sin enviar motivo; enviar después motivo vacío por API</td>
-<td>El primer PUT conserva el texto; el segundo lo borra</td>
-</tr>
-<tr>
-<td>P18</td>
-<td>Filtrar por profesor y fecha en WPF y limpiar filtros</td>
-<td>Listas y contadores corresponden al filtro</td>
-</tr>
-<tr>
-<td>P19</td>
-<td>Cambiar credenciales en un cliente con sesión abierta en el otro</td>
-<td>Guardado 204, vuelta al login y tokens anteriores rechazados</td>
-</tr>
-<tr>
-<td>P20</td>
-<td>Cambiar credenciales con contraseña actual errónea, username ocupado o contraseña de más de 72 bytes UTF-8</td>
-<td>401, 409 o 400 según el caso; sin cambios parciales</td>
-</tr>
-<tr>
-<td>P21</td>
-<td>Reiniciar API después de renombrar una cuenta</td>
-<td>No se recrea el nombre inicial ni se restablece la contraseña</td>
-</tr>
-<tr>
-<td>P22</td>
-<td>Fichar en Flutter, actualizar WPF y desfichar allí</td>
-<td>Se consulta y cierra el mismo intervalo</td>
-</tr>
-<tr>
-<td>P23</td>
-<td>Doble entrada o salida sin entrada por API</td>
-<td>409</td>
-</tr>
-<tr>
-<td>P24</td>
-<td>Enviar dos entradas simultáneas para el mismo profesor</td>
-<td>Una se registra y la otra encuentra la entrada abierta</td>
-</tr>
-<tr>
-<td>P25</td>
-<td>Cerrar sesión o aplicación con entrada abierta y volver</td>
-<td>El intervalo permanece abierto y se recupera</td>
-</tr>
-<tr>
-<td>P26</td>
-<td>Intentar fichaje con ADMIN o PROFESOR sin vinculación</td>
-<td>403 para ADMIN; 409 si falta el profesor</td>
-</tr>
-<tr>
-<td>P27</td>
-<td>Perder la respuesta de un fichaje después del envío</td>
-<td>El cliente exige consultar el estado antes de permitir otro envío</td>
-</tr>
-<tr>
-<td>P28</td>
-<td>Importar XML válido y repetirlo</td>
-<td>Primera carga 201; repetición 409 sin inserciones parciales</td>
-</tr>
-<tr>
-<td>P29</td>
-<td>XML vacío, malformado, con campos repetidos/desconocidos o DOCTYPE</td>
-<td>400 y ninguna inserción</td>
-</tr>
-<tr>
-<td>P30</td>
-<td>XML con varios profesores y uno inválido o duplicado</td>
-<td>Se rechaza la carga completa</td>
-</tr>
-<tr>
-<td>P31</td>
-<td>Importar archivo superior al límite o con contenido HTTP incorrecto</td>
-<td>413 o 415</td>
-</tr>
-<tr>
-<td>P32</td>
-<td>Cambiar servidor, reiniciar cliente y volver a entrar</td>
-<td>URL persistida; cambiar desde Ajustes cierra la sesión</td>
-</tr>
-<tr>
-<td>P33</td>
-<td>Cargar calendario/avisos sin datos, con red caída y reintentar</td>
-<td>Estado vacío diferenciado del error; recuperación al reintentar</td>
-</tr>
-<tr>
-<td>P34</td>
-<td>Comparar UTC recibido con hora mostrada y cambiar de zona local</td>
-<td>Se conserva el instante y cambia su representación local</td>
-</tr>
-<tr>
-<td>P35</td>
-<td>ADMIN crea, consulta y actualiza un profesor, un grupo y una sesión y los elimina en orden inverso</td>
-<td>Operaciones CRUD correctas; los intentos de borrar datos todavía referenciados producen conflicto, sin borrado en cascada</td>
-</tr>
-<tr>
-<td>P36</td>
-<td>Consultar <code>/api/auth/me</code> con ambos roles y el resumen de profesores con ADMIN</td>
-<td>Cuenta y rol correctos; profesor inicial nulo para ADMIN; el resumen utiliza <code>id</code> y el perfil <code>idProfesor</code>, sin contraseña en las respuestas</td>
-</tr>
-<tr>
-<td>P37</td>
-<td>Guardar una URL inválida o la misma URL desde Ajustes</td>
-<td>La inválida se rechaza; la URL actual no provoca cambio ni cierre de sesión</td>
-</tr>
-<tr>
-<td>P38</td>
-<td>Abrir Avisos con pendientes, resueltas y bloqueos pasados y futuros</td>
-<td>PROFESOR ve sus resueltas y bloqueos no finalizados; ADMIN solo ve esos bloqueos; actualizar consulta de nuevo los datos</td>
-</tr>
-<tr>
-<td>P39</td>
-<td>Enviar PUT solo con motivo; después enviar fecha, estado y tipo válidos e intentar cambiar estado por PUT</td>
-<td>El cuerpo incompleto produce 400; el PUT válido conserva el estado guardado aunque el cuerpo indique otro</td>
+<td>API y base de datos</td>
+<td>Swagger accesible y ocho tablas visibles en phpMyAdmin.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="escenarios-pendientes-de-robustez">Escenarios pendientes de robustez</h2>
-<ul>
-<li>Aprobaciones simultáneas con el último hueco de capacidad: detectar si el recuento permite superar el límite y definir una solución transaccional.</li>
-<li>Creaciones simultáneas del mismo profesor y fecha: el SQL no incluye una restricción única que respalde la comprobación del servicio.</li>
-<li>Crear un bloqueo sobre una solicitud existente: actualmente no se modifica la solicitud y resolver no vuelve a validar el bloqueo.</li>
-<li>Fallo al cargar bloqueos o solicitudes antes de pedir un día: comprobar especialmente WPF, donde el calendario solo aplica sus restricciones después de una carga correcta y el botón de envío no exige que esa carga haya terminado.</li>
-<li>Revisar el esquema real de una instalación antigua con <code>NO LECTIVO</code>, sin aplicar una migración a partir de suposiciones.</li>
-</ul>
-<h2 id="pruebas-de-reglas-pendientes-del-enunciado">Pruebas de reglas pendientes del enunciado</h2>
-<p>Estos casos se incorporarán a la aceptación cuando se acuerde e implemente cada regla. Los resultados esperados se concretarán con el criterio del centro.</p>
+<h2 id="evidencias-de-solicitudes-y-calendario">Evidencias de solicitudes y calendario</h2>
+<p><img alt="Solicitud pendiente en WPF" src="../assets/wpf-pendientes.png" /></p>
+<p><em>Solicitud del 21 de diciembre pendiente; opciones de resolución y filtros disponibles.</em></p>
+<p><img alt="Solicitudes resueltas en WPF" src="../assets/wpf-resueltas.png" /></p>
+<p><em>Solicitud del 4 de diciembre aprobada y del 10 rechazada.</em></p>
+<p><img alt="Calendario de Flutter" src="../assets/flutter-calendario.png" /></p>
+<p><em>Los tres estados y el bloqueo del 14 al 18 de diciembre aparecen en el calendario del profesor.</em></p>
+<h2 id="prueba-de-integracion-fichaje-multiplataforma">Prueba de integración: fichaje multiplataforma</h2>
+<p>Se registró la entrada desde WPF con el profesor de prueba y la salida desde Flutter, utilizando la misma cuenta y API.</p>
+<p><img alt="Fichaje abierto en WPF" src="../assets/wpf-fichaje.png" /></p>
+<p><img alt="Entrada y salida almacenadas en MySQL" src="../assets/mysql-fichaje.png" /></p>
 <table>
 <thead>
 <tr>
-<th>Regla</th>
-<th>Casos que debe cubrir la prueba</th>
+<th>Resultado en la base de datos</th>
+<th>Valor</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Curso, saldo y nombramientos</td>
-<td>Cambio de curso, agotamiento de un tipo de día, nombramiento parcial y sucesión de dos nombramientos dentro del mismo curso.</td>
+<td>ID de fichaje</td>
+<td>1</td>
 </tr>
 <tr>
-<td>Plazos y excepciones</td>
-<td>Un día antes y en el mínimo de siete días, límite de un mes según el calendario y registro de una excepción revisada.</td>
+<td>ID de profesor</td>
+<td>1</td>
 </tr>
 <tr>
-<td>Calendario y consecutividad</td>
-<td>Primer y último día lectivo de cada ventana restringida, fiesta local aplicable y permiso en viernes con una segunda solicitud el lunes.</td>
+<td>Entrada</td>
+<td>02/12/2026 21:04:05</td>
 </tr>
 <tr>
-<td>Capacidad y turnos</td>
-<td>Salto de 20 a 21 docentes y de 200 a 201, reparto que da fracciones y prioridad de quien aún no ha disfrutado permisos.</td>
+<td>Salida</td>
+<td>02/12/2026 21:08:41</td>
 </tr>
 <tr>
-<td>Resolución, plan y trazabilidad</td>
-<td>Denegación motivada, estado tras un plazo sin respuesta, registro de autor y fecha, comprobación del plan de actividades y derivación de una solicitud de dirección.</td>
+<td>Duración</td>
+<td>4 min 36 s</td>
 </tr>
 </tbody>
 </table>
-<h2 id="registro-de-resultados">Registro de resultados</h2>
-<p>Para cada ejecución debe guardarse: ID de caso, fecha, entorno, pasos, datos ficticios usados, respuesta obtenida, evidencia, resultado y responsable. Los cambios necesarios sobre la base de pruebas deben documentarse, sin borrar datos de una instalación compartida.</p>
-<p>La documentación anterior también anotaba incidencias locales de certificados Maven y cuentas con contraseñas desconocidas. No se han reproducido aquí; las variables de inicialización no sirven para restablecer contraseñas de cuentas existentes.</p>
+<p><strong>Resultado:</strong> las dos marcas temporales se guardaron en el mismo registro. Las horas indicadas son las que aparecen en la base de datos, no las del reloj visible del dispositivo.</p>
+<h2 id="pruebas-pendientes">Pruebas pendientes</h2>
+<p>Falta documentar la ejecución de pruebas de credenciales incorrectas, acceso a recursos ajenos, rechazo de duplicados y fechas bloqueadas, capacidad diaria, fichajes simultáneos e importaciones XML válidas e inválidas. También falta realizar una validación con usuarios del centro.</p>
+<p>No se presenta una batería automatizada de negocio ni una validación exhaustiva del sistema.</p>
 
 
 

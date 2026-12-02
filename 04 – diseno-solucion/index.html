@@ -375,6 +375,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaz
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#flujo-de-una-solicitud" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -386,32 +397,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#calendario-y-disponibilidad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Calendario y disponibilidad
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#flujo-de-fichaje" class="md-nav__link">
     <span class="md-ellipsis">
       
         Flujo de fichaje
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interfaz" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Interfaz
       
     </span>
   </a>
@@ -707,6 +696,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaz
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#flujo-de-una-solicitud" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -718,32 +718,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#calendario-y-disponibilidad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Calendario y disponibilidad
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#flujo-de-fichaje" class="md-nav__link">
     <span class="md-ellipsis">
       
         Flujo de fichaje
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interfaz" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Interfaz
       
     </span>
   </a>
@@ -769,85 +747,49 @@
 
 <h1 id="diseno-de-la-solucion">Diseño de la solución</h1>
 <h2 id="propuesta">Propuesta</h2>
-<p>Sistema cliente-servidor con una API REST central y dos clientes independientes. La API aplica la autorización, las reglas de negocio y la persistencia. Los clientes presentan los datos y realizan comprobaciones para facilitar la introducción de información.</p>
-<p>Ambos clientes comparten identidad visual, autenticación, solicitudes propias, calendario, fichaje y ajustes de cuenta y conexión. WPF incorpora además las pantallas de gestión administrativa; Flutter incorpora avisos y modo oscuro.</p>
-<h2 id="flujo-de-una-solicitud">Flujo de una solicitud</h2>
-<pre><code class="language-mermaid">sequenceDiagram
-    actor P as Profesor
-    participant C as Flutter o WPF
-    participant A as API REST
-    participant D as WPF de dirección
-    P-&gt;&gt;C: Elegir fecha y enviar
-    C-&gt;&gt;A: POST solicitud
-    A-&gt;&gt;A: Comprobar bloqueo y duplicado
-    A--&gt;&gt;C: Solicitud PENDIENTE o error
-    D-&gt;&gt;A: Consultar solicitudes
-    D-&gt;&gt;A: PATCH estado APROBADA o RECHAZADA
-    A-&gt;&gt;A: Comprobar estado y capacidad al aprobar
-    A--&gt;&gt;D: Estado guardado o error
-    C-&gt;&gt;A: Actualizar solicitudes
-    A--&gt;&gt;C: Estado actual
-</code></pre>
-<p>Al crear, el servidor fuerza el estado pendiente. El profesor puede anular una pendiente; esta operación borra el registro. Una resolución no se puede repetir ni devolver a pendiente mediante el endpoint de cambio de estado.</p>
-<p>El campo <code>motivo</code> describe la solicitud del profesor. No sustituye a la motivación de una denegación, que todavía no tiene campo ni flujo propio.</p>
-<h2 id="calendario-y-disponibilidad">Calendario y disponibilidad</h2>
-<p>El calendario permite navegar por meses o semanas, volver a hoy y seleccionar una fecha para consultar sus eventos. Los bloqueos incluyen fecha de inicio, fecha final y un tipo descriptivo.</p>
-<ul>
-<li>El profesor consulta bloqueos y solicitudes propias en ambos clientes.</li>
-<li>El administrador consulta los bloqueos en Flutter.</li>
-<li>En WPF, el administrador también ve las solicitudes del día, la ocupación aprobada frente a la capacidad y los controles para crear, editar y borrar bloqueos.</li>
-<li>Los formularios de solicitud excluyen fines de semana, días bloqueados y fechas ya solicitadas; limitan la selección desde hoy hasta un año.</li>
-</ul>
-<p>El texto «Día libre» en Flutter indica que no se han cargado eventos para ese día. No representa por sí solo una autorización ni una comprobación de todos los requisitos del permiso.</p>
-<h2 id="flujo-de-fichaje">Flujo de fichaje</h2>
-<ol>
-<li>El profesor abre Inicio y el cliente consulta el fichaje actual.</li>
-<li>Si no hay entrada abierta, <strong>Fichar</strong> envía una petición sin profesor ni hora en el cuerpo.</li>
-<li>La API identifica al profesor mediante su cuenta y registra la hora del servidor.</li>
-<li><strong>Desfichar</strong> cierra ese mismo registro.</li>
-<li>Ante un fallo de envío, el cliente exige actualizar el estado antes de volver a operar.</li>
-</ol>
-<p>El reloj de Inicio usa la hora local del equipo o dispositivo. Las horas registradas las decide la API en UTC y los clientes las convierten a su zona local al mostrarlas.</p>
-<h2 id="interfaz">Interfaz</h2>
+<p>Dos aplicaciones con una misma identidad visual y una API compartida. En el diseño se utilizan tarjetas, navegación por secciones y colores para distinguir los estados.</p>
 <table>
 <thead>
 <tr>
-<th>Elemento</th>
-<th>Diseño</th>
+<th>Estado</th>
+<th>Color</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Identidad</td>
-<td>Azul <code>#1C3A70</code> y dorado <code>#E9BC3C</code></td>
+<td>Pendiente</td>
+<td>Ámbar</td>
 </tr>
 <tr>
-<td>Cabecera</td>
-<td>Banda azul con borde inferior curvado</td>
+<td>Aprobada</td>
+<td>Verde</td>
 </tr>
 <tr>
-<td>Contenido</td>
-<td>Tarjetas y formularios con esquinas redondeadas</td>
-</tr>
-<tr>
-<td>Estados</td>
-<td>Pendiente en ámbar, aprobada en verde y rechazada en rojo</td>
-</tr>
-<tr>
-<td>Navegación WPF</td>
-<td>Inicio, Calendario, Permisos y Perfil; Ajustes desde Inicio</td>
-</tr>
-<tr>
-<td>Navegación Flutter</td>
-<td>Inicio, Calendario, Permisos, Avisos y Perfil; Permisos se oculta a ADMIN</td>
-</tr>
-<tr>
-<td>Ajustes</td>
-<td>Credenciales y servidor en ambos; apariencia también en Flutter</td>
+<td>Rechazada</td>
+<td>Rojo</td>
 </tr>
 </tbody>
 </table>
-<p>Las vistas presentan estados de carga y errores según la operación. La gestión de WPF permite filtrar solicitudes por nombre del profesor y fecha, cambiar entre pendientes y resueltas y actualizar la lista.</p>
+<h2 id="interfaz">Interfaz</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Flutter: modo claro</th>
+<th style="text-align: center;">Flutter: modo oscuro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Menú claro" src="../assets/flutter-claro.png" /></td>
+<td style="text-align: center;"><img alt="Menú oscuro" src="../assets/flutter-oscuro.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Capturas del producto actual con una cuenta ficticia.</em></p>
+<h2 id="flujo-de-una-solicitud">Flujo de una solicitud</h2>
+<p>Profesor solicita → API registra como pendiente → administrador revisa en WPF → API guarda la resolución → profesor consulta el estado actualizado.</p>
+<h2 id="flujo-de-fichaje">Flujo de fichaje</h2>
+<p>Profesor ficha → API guarda la entrada → el mismo profesor puede desfichar desde cualquiera de los dos clientes.</p>
 
 
 

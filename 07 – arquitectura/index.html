@@ -456,10 +456,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tecnologias-declaradas" class="md-nav__link">
+  <a href="#tecnologias-utilizadas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tecnologías declaradas
+        Tecnologías utilizadas
       
     </span>
   </a>
@@ -471,28 +471,6 @@
     <span class="md-ellipsis">
       
         Capas de la API
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#organizacion-de-flutter" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Organización de Flutter
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#organizacion-de-wpf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Organización de WPF
       
     </span>
   </a>
@@ -707,10 +685,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tecnologias-declaradas" class="md-nav__link">
+  <a href="#tecnologias-utilizadas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tecnologías declaradas
+        Tecnologías utilizadas
       
     </span>
   </a>
@@ -722,28 +700,6 @@
     <span class="md-ellipsis">
       
         Capas de la API
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#organizacion-de-flutter" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Organización de Flutter
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#organizacion-de-wpf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Organización de WPF
       
     </span>
   </a>
@@ -769,212 +725,51 @@
 
 <h1 id="arquitectura-y-tecnologias">Arquitectura y tecnologías</h1>
 <h2 id="arquitectura-general">Arquitectura general</h2>
-<pre><code class="language-mermaid">flowchart LR
-    F[&quot;Flutter · Android / proyecto iOS&quot;] --&gt;|&quot;HTTP y JSON · Bearer JWT&quot;| A[&quot;API Spring Boot&quot;]
-    W[&quot;WPF · Windows&quot;] --&gt;|&quot;HTTP y JSON · Bearer JWT&quot;| A
-    A --&gt; S[&quot;Servicios y reglas de negocio&quot;]
-    S --&gt; R[&quot;Repositorios JPA / consultas nativas&quot;]
-    R --&gt; B[(&quot;MySQL / MariaDB&quot;)]
-</code></pre>
-<p>Los clientes solo acceden a la API. La identidad del usuario y los permisos se comprueban en el servidor; ocultar un botón en el cliente no sustituye a esa autorización.</p>
-<p>La sesión de los clientes se mantiene en memoria. La URL del servidor se guarda localmente y puede cambiarse desde el login o Ajustes. Los datos de negocio se conservan en la base compartida.</p>
-<h2 id="tecnologias-declaradas">Tecnologías declaradas</h2>
+<p><img alt="Arquitectura cliente-servidor" src="../assets/arquitectura.svg" /></p>
+<p>Los clientes envían peticiones HTTP a la API REST y reciben datos JSON. La API verifica la identidad y los permisos y accede a MySQL. Los clientes no se conectan directamente a la base de datos.</p>
+<h2 id="tecnologias-utilizadas">Tecnologías utilizadas</h2>
 <table>
 <thead>
 <tr>
 <th>Tecnología</th>
-<th>Declaración en el proyecto</th>
 <th>Uso</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Java</td>
-<td>17 en <code>pom.xml</code></td>
-<td>API</td>
+<td>Flutter, Dart, Provider</td>
+<td>Interfaz móvil y estado.</td>
 </tr>
 <tr>
-<td>Spring Boot</td>
-<td>4.1.2</td>
-<td>Aplicación REST</td>
+<td>C#, WPF, XAML</td>
+<td>Interfaz de escritorio.</td>
 </tr>
 <tr>
-<td>Spring Security OAuth2 Resource Server</td>
-<td>Dependencias de Spring Boot</td>
-<td>JWT y autorización</td>
+<td>Java, Spring Boot, Spring Security</td>
+<td>API, lógica de negocio y autorización.</td>
 </tr>
 <tr>
-<td>Spring Data JPA, Hibernate y Lombok</td>
-<td>Dependencias de Maven</td>
-<td>Entidades y acceso a datos</td>
+<td>JPA, Hibernate, MySQL</td>
+<td>Persistencia de datos.</td>
 </tr>
 <tr>
-<td>MySQL Connector/J</td>
-<td>Driver JDBC configurado</td>
-<td>Conexión a MySQL; adaptación local utilizada también con MariaDB/XAMPP</td>
+<td>Swagger / OpenAPI</td>
+<td>Consulta y prueba de endpoints.</td>
 </tr>
 <tr>
-<td>Maven Wrapper</td>
-<td>Distribución 3.9.9</td>
-<td>Preparación y ejecución de la API</td>
+<td>Figma</td>
+<td>Prototipado visual.</td>
 </tr>
 <tr>
-<td>Springdoc OpenAPI</td>
-<td>3.0.1</td>
-<td>Swagger UI y especificación OpenAPI</td>
-</tr>
-<tr>
-<td>Flutter y Dart</td>
-<td>Dart <code>^3.13.5</code> en <code>pubspec.yaml</code></td>
-<td>Cliente móvil</td>
-</tr>
-<tr>
-<td>Provider, http, intl y shared_preferences</td>
-<td><code>pubspec.yaml</code></td>
-<td>Estado, peticiones, fechas y URL persistente</td>
-</tr>
-<tr>
-<td>C# y WPF</td>
-<td><code>net10.0-windows</code></td>
-<td>Cliente de escritorio</td>
-</tr>
-<tr>
-<td>MkDocs Material</td>
-<td>Tema indicado en <code>mkdocs.yml</code></td>
-<td>Memoria técnica</td>
+<td>Git, GitHub, Markdown, MkDocs</td>
+<td>Versionado y documentación.</td>
 </tr>
 </tbody>
 </table>
-<p>WPF se compila y ejecuta en Windows con el SDK de .NET 10. La versión de destino está en <code>AppEscritorioWPF/AppEscritorioGestor.csproj</code>.</p>
-<p>El repositorio contiene proyectos Android e iOS para Flutter. La presencia del proyecto iOS no acredita una compilación o validación funcional de esa plataforma. No se incluyen proyectos Flutter web o Windows.</p>
 <h2 id="capas-de-la-api">Capas de la API</h2>
-<table>
-<thead>
-<tr>
-<th>Paquete</th>
-<th>Responsabilidad</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>controller</code></td>
-<td>Rutas REST, validación de entrada y códigos de respuesta</td>
-</tr>
-<tr>
-<td><code>service</code></td>
-<td>Reglas, propiedad de solicitudes y transacciones</td>
-</tr>
-<tr>
-<td><code>repository</code></td>
-<td>Interfaces JPA y consultas de horarios, solicitudes y fichajes</td>
-</tr>
-<tr>
-<td><code>model</code></td>
-<td>Ocho entidades y enumerados</td>
-</tr>
-<tr>
-<td><code>dto</code></td>
-<td>Contratos de autenticación, perfil, importación y fichaje; resumen de profesores</td>
-</tr>
-<tr>
-<td><code>exception</code></td>
-<td>Formato <code>ApiError</code> y traducción de excepciones a respuestas HTTP</td>
-</tr>
-<tr>
-<td><code>security</code></td>
-<td>Firma, validación y vigencia de JWT; reglas por rol</td>
-</tr>
-<tr>
-<td><code>config</code></td>
-<td>OpenAPI, cuentas iniciales y reloj UTC del servidor</td>
-</tr>
-</tbody>
-</table>
-<p>Las consultas de sesiones por día y el bloqueo de profesor para fichaje utilizan SQL nativo. El resto del acceso se apoya principalmente en Spring Data JPA.</p>
-<h2 id="organizacion-de-flutter">Organización de Flutter</h2>
-<table>
-<thead>
-<tr>
-<th>Carpeta dentro de <code>lib</code></th>
-<th>Responsabilidad</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>config</code></td>
-<td>URL de la API, endpoints y tiempo de espera</td>
-</tr>
-<tr>
-<td><code>services</code></td>
-<td>Peticiones HTTP, token y traducción de errores</td>
-</tr>
-<tr>
-<td><code>providers</code></td>
-<td>Estado de autenticación, solicitudes, bloqueos, fichaje, calendario y tema</td>
-</tr>
-<tr>
-<td><code>models</code></td>
-<td>Modelos de usuario, profesor, solicitud, bloqueo y fichaje</td>
-</tr>
-<tr>
-<td><code>screens</code></td>
-<td>Pantallas de acceso, inicio, solicitudes, calendario, avisos, perfil y ajustes</td>
-</tr>
-<tr>
-<td><code>widgets</code></td>
-<td>Controles comunes, tarjetas y componentes de calendario y solicitudes</td>
-</tr>
-<tr>
-<td><code>navigation</code></td>
-<td>Cambio de sección y limpieza de sesión</td>
-</tr>
-<tr>
-<td><code>theme</code> y <code>utils</code></td>
-<td>Tema visual y utilidades de fechas</td>
-</tr>
-</tbody>
-</table>
-<p><code>main.dart</code> carga la URL persistida, inicializa fechas en español y registra los proveedores globales.</p>
-<h2 id="organizacion-de-wpf">Organización de WPF</h2>
-<table>
-<thead>
-<tr>
-<th>Archivo o carpeta</th>
-<th>Responsabilidad</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>MainWindow.xaml.cs</code></td>
-<td>Navegación y respuesta a eventos de las vistas</td>
-</tr>
-<tr>
-<td><code>Views</code></td>
-<td>UserControls, tarjetas y ventanas de bloqueo, servidor y credenciales</td>
-</tr>
-<tr>
-<td><code>Services/ApiCliente.cs</code></td>
-<td>Cliente HTTP compartido con cabecera Bearer</td>
-</tr>
-<tr>
-<td><code>Data/Sesion.cs</code></td>
-<td>Usuario, token indirecto y listas en memoria</td>
-</tr>
-<tr>
-<td><code>Data/ConfiguracionLocal.cs</code></td>
-<td>Persistencia de la URL en <code>%LOCALAPPDATA%/AppEscritorioGestor/ajustes.json</code></td>
-</tr>
-<tr>
-<td><code>Models</code></td>
-<td>Modelos y conversiones de JSON, fechas y enumerados</td>
-</tr>
-<tr>
-<td><code>App.xaml</code></td>
-<td>Colores, estilos y recursos visuales</td>
-</tr>
-</tbody>
-</table>
-<p>La lógica de interfaz utiliza código asociado a las vistas y eventos que recibe la ventana principal. El <a href="../08%20%E2%80%93%20desarrollo/#mapa-de-codigo-por-funcion">mapa de código por función</a> indica dónde empieza cada flujo.</p>
+<p><code>Controller</code> recibe la petición; <code>Service</code> aplica las reglas; <code>Repository</code> consulta o guarda los datos. Las entidades representan el modelo persistente.</p>
+<p>Flutter separa pantallas, modelos, servicios y proveedores. WPF utiliza vistas XAML, código asociado a las vistas y un cliente HTTP común (<code>ApiCliente.cs</code>).</p>
+<p>La demostración se realiza en Android y Windows; no acredita funcionamiento en iOS ni un despliegue de producción.</p>
 
 
 

@@ -526,28 +526,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#datos-tratados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Datos tratados
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#matriz-de-permisos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Matriz de permisos
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#autenticacion-y-tokens" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -570,43 +548,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuracion-y-almacenamiento-local" class="md-nav__link">
+  <a href="#matriz-de-permisos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuración y almacenamiento local
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#minimizacion-y-errores" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Minimización y errores
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importacion-y-coherencia" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importación y coherencia
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#situacion-del-despliegue-y-datos-de-prueba" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Situación del despliegue y datos de prueba
+        Matriz de permisos
       
     </span>
   </a>
@@ -740,28 +685,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#datos-tratados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Datos tratados
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#matriz-de-permisos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Matriz de permisos
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#autenticacion-y-tokens" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -784,43 +707,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuracion-y-almacenamiento-local" class="md-nav__link">
+  <a href="#matriz-de-permisos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuración y almacenamiento local
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#minimizacion-y-errores" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Minimización y errores
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importacion-y-coherencia" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importación y coherencia
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#situacion-del-despliegue-y-datos-de-prueba" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Situación del despliegue y datos de prueba
+        Matriz de permisos
       
     </span>
   </a>
@@ -856,104 +746,28 @@
 
 
 <h1 id="seguridad-y-proteccion-de-datos">Seguridad y protección de datos</h1>
-<h2 id="datos-tratados">Datos tratados</h2>
-<p>El modelo almacena datos identificativos, de contacto y profesionales del profesor; las cuentas incluyen username, hash de contraseña, rol y vinculación opcional con profesor.</p>
-<p>Las solicitudes incluyen fecha, estado, tipo lectivo y motivo opcional. Los fichajes contienen profesor y horas de entrada y salida. El motivo es texto libre y debe limitarse a la información necesaria para la gestión.</p>
+<h2 id="autenticacion-y-tokens">Autenticación y tokens</h2>
+<p>Al iniciar sesión, la API comprueba las credenciales y devuelve un JWT. Los clientes lo envían en la cabecera <code>Authorization: Bearer</code> de las peticiones protegidas. El servidor valida el token y aplica restricciones por rol.</p>
+<h2 id="contrasenas-y-cambios-de-cuenta">Contraseñas y cambios de cuenta</h2>
+<p>El código utiliza BCrypt para almacenar hashes de contraseñas. El cambio de credenciales exige la contraseña actual y la API comprueba la vigencia de los tokens frente a las credenciales actuales.</p>
 <h2 id="matriz-de-permisos">Matriz de permisos</h2>
 <table>
 <thead>
 <tr>
-<th>Recurso u operación</th>
-<th>ADMIN</th>
-<th>PROFESOR</th>
+<th>Profesor</th>
+<th>Administrador</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Login</td>
-<td>Público</td>
-<td>Público</td>
-</tr>
-<tr>
-<td>Perfil propio y cambio de credenciales</td>
-<td>Sí</td>
-<td>Sí</td>
-</tr>
-<tr>
-<td>Bloqueos y configuración</td>
-<td>Lectura y escritura</td>
-<td>Lectura</td>
-</tr>
-<tr>
-<td>Profesores, grupos, horarios y consulta de sesiones</td>
-<td>Sí</td>
-<td>No</td>
-</tr>
-<tr>
-<td>Importación XML</td>
-<td>Sí</td>
-<td>No</td>
-</tr>
-<tr>
-<td>Listar y consultar solicitudes</td>
-<td>Todas</td>
-<td>Solo propias</td>
-</tr>
-<tr>
-<td>Crear solicitudes</td>
-<td>Para profesor indicado</td>
-<td>Siempre para su profesor asociado</td>
-</tr>
-<tr>
-<td>Modificar o borrar solicitudes</td>
-<td>Sí, incluidas resueltas</td>
-<td>Solo propias pendientes</td>
-</tr>
-<tr>
-<td>Aprobar o rechazar mediante PATCH</td>
-<td>Sí, únicamente pendientes</td>
-<td>No</td>
-</tr>
-<tr>
-<td>Fichaje actual, entrada y salida</td>
-<td>No</td>
-<td>Solo propios</td>
+<td>Sus permisos, perfil y fichajes.</td>
+<td>Gestión de solicitudes, bloqueos y recursos del centro.</td>
 </tr>
 </tbody>
 </table>
-<p>Dirección y administración técnica comparten <code>ADMIN</code>. No se implementan perfiles más detallados.</p>
-<h2 id="autenticacion-y-tokens">Autenticación y tokens</h2>
-<p>La API usa JWT firmados con HS256 y enviados como Bearer. La duración predeterminada es de 60 minutos, configurable mediante <code>JWT_EXPIRACION_MINUTOS</code>.</p>
-<p>El token incluye username como sujeto, roles y un sello HMAC de vigencia. El servidor comprueba firma, expiración y correspondencia del sello con la cuenta actual. Al cambiar credenciales se genera un hash nuevo y los tokens anteriores de esa cuenta dejan de servir, también en otros clientes.</p>
-<p>El JWT no contiene la contraseña ni su hash BCrypt. No hay endpoint de renovación de token. Las sesiones de los clientes se mantienen en memoria y requieren un nuevo login cuando el token deja de ser válido.</p>
-<p>No requieren autenticación <code>/api/auth/login</code>, Swagger UI, <code>/v3/api-docs/**</code> y <code>/error</code>. Los recursos de negocio sí la requieren. La API devuelve <code>401</code> por falta de autenticación y <code>403</code> por falta de permisos.</p>
-<p>La API configura sesiones HTTP sin estado y deshabilita CSRF para este uso con Bearer.</p>
-<h2 id="contrasenas-y-cambios-de-cuenta">Contraseñas y cambios de cuenta</h2>
-<p>Las contraseñas se almacenan como <strong>hash BCrypt</strong>, no como cifrado reversible. El cambio propio exige la contraseña actual y conserva el ID, el rol y el profesor vinculado.</p>
-<ul>
-<li>Username: no vacío, máximo 50 caracteres y sin espacios en los extremos.</li>
-<li>Nueva contraseña: no vacía ni formada solo por espacios; máximo 72 bytes UTF-8.</li>
-<li>Un nombre ocupado produce conflicto.</li>
-<li>El cambio es transaccional y requiere indicar un cambio de nombre o enviar una contraseña nueva.</li>
-<li>No se incluyen recuperación de contraseña, MFA ni administración de altas de cuentas desde la interfaz.</li>
-</ul>
-<p>Las cuentas iniciales solo se crean si no hay usuarios. Cambiar <code>ADMIN1_PASSWORD</code> o <code>USER1_PASSWORD</code> no restablece cuentas existentes.</p>
-<h2 id="configuracion-y-almacenamiento-local">Configuración y almacenamiento local</h2>
-<p><code>JWT_SECRET</code>, <code>ADMIN1_PASSWORD</code> y <code>USER1_PASSWORD</code> son obligatorias en la configuración actual, incluso cuando ya existen cuentas. Las variables <code>DB_*</code> permiten sustituir los valores locales de reserva de la conexión: localhost, usuario root y contraseña vacía.</p>
-<p>Los clientes guardan la URL del servidor, sin guardar contraseñas en ese ajuste. Flutter usa SharedPreferences y WPF <code>%LOCALAPPDATA%/AppEscritorioGestor/ajustes.json</code>.</p>
-<h2 id="minimizacion-y-errores">Minimización y errores</h2>
-<p><code>/api/auth/me</code> devuelve el perfil propio mediante DTO. Los endpoints de profesores devuelven un resumen con ID, nombre, apellidos, departamento y especialidad; las relaciones serializadas omiten varios campos personales. Las solicitudes se filtran por propietario en el servidor.</p>
-<p>El manejador de errores devuelve un formato común. Los fallos internos se registran en el servidor y se muestran al cliente con un mensaje genérico.</p>
-<h2 id="importacion-y-coherencia">Importación y coherencia</h2>
-<p>El lector XML deshabilita DOCTYPE, entidades externas y acceso externo a DTD o esquemas. Valida estructura, campos y DNI duplicados antes de insertar dentro de una transacción.</p>
-<p>El fichaje se protege mediante autorización exclusiva para PROFESOR y bloqueo transaccional por profesor. Las horas las asigna el servidor.</p>
-<h2 id="situacion-del-despliegue-y-datos-de-prueba">Situación del despliegue y datos de prueba</h2>
-<p>Las URL de reserva utilizan HTTP local; Android permite tráfico sin TLS. El código no aporta una configuración de despliegue HTTPS. Para un uso real con datos personales quedan por preparar el transporte seguro, las copias de seguridad, la retención de datos y el control de acceso al entorno.</p>
-<p>Para la demostración usamos una base aislada con cuentas de prueba y el XML de ejemplo.</p>
-<p>La aplicación no incorpora auditoría de accesos o cambios ni conservación de las solicitudes anuladas. Estos mecanismos siguen pendientes, junto con la validación del procedimiento de protección de datos del centro.</p>
+<p>La autorización no depende solamente de ocultar botones: las rutas y los servicios del backend también realizan comprobaciones. La validación negativa completa está pendiente.</p>
 <h2 id="publicacion-y-privacidad">Publicación y privacidad</h2>
-<p>En la presentación aparecen los nombres de pila del equipo. Los ejemplos usan datos ficticios. MkDocs también copia archivos que se añadan a <code>docs/</code>, así que dejamos fuera el enunciado original, las capturas con datos y los volcados de la base. Antes de publicar, revisamos las páginas generadas y su índice de búsqueda.</p>
-<p>Si también se hace público el repositorio de código, revisar sus ramas e historial, incluidos los metadatos de autor. Si alguna credencial presente en un commit se ha reutilizado fuera de pruebas, revocarla o rotarla antes de publicar. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">Guía de GitHub sobre datos sensibles en el historial</a></p>
+<p>Utilizamos datos ficticios en las demostraciones. No se incluyen contraseñas, tokens ni datos reales del profesorado en las evidencias. La API se utiliza en un entorno local de pruebas; faltan HTTPS y una revisión de seguridad antes de un despliegue real.</p>
 
 
 

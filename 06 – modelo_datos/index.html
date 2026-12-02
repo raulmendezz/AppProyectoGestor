@@ -439,61 +439,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#enumerados-y-formatos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enumerados y formatos
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#integridad-y-reglas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Integridad y reglas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#parametros-y-datos-iniciales" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parámetros y datos iniciales
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sql-de-instalacion-y-esquema-jpa" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SQL de instalación y esquema JPA
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#datos-todavia-no-modelados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Datos todavía no modelados
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -739,61 +684,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#enumerados-y-formatos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enumerados y formatos
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#integridad-y-reglas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Integridad y reglas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#parametros-y-datos-iniciales" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parámetros y datos iniciales
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sql-de-instalacion-y-esquema-jpa" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SQL de instalación y esquema JPA
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#datos-todavia-no-modelados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Datos todavía no modelados
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -813,177 +703,54 @@
 
 <h1 id="modelo-de-datos">Modelo de datos</h1>
 <h2 id="entidades-y-relaciones">Entidades y relaciones</h2>
-<p>El modelo JPA contiene <strong>ocho entidades</strong>. La base de datos predeterminada se llama <code>gestion_digital_permisos</code>.</p>
-<pre><code class="language-mermaid">erDiagram
-    PROFESORES ||--o{ GRUPOS_ALUMNADO : asociado
-    PROFESORES ||--o{ SESIONES_HORARIO : imparte
-    GRUPOS_ALUMNADO ||--o{ SESIONES_HORARIO : contiene
-    PROFESORES ||--o{ MOSCOSOS_SOLICITUDES : solicita
-    PROFESORES o|--o| USUARIOS : vinculado
-    PROFESORES ||--o{ FICHAJES : registra
-    PROFESORES {
-        bigint id_profesor PK
-        varchar dni UK
-        varchar nombre
-        varchar apellidos
-    }
-    GRUPOS_ALUMNADO {
-        varchar cod_grupo PK
-        bigint id_profesor FK
-    }
-    SESIONES_HORARIO {
-        bigint id_sesion PK
-        varchar cod_grupo FK
-        bigint id_profesor FK
-        time hora_inicio
-        time hora_fin
-        varchar dia_semana
-    }
-    MOSCOSOS_SOLICITUDES {
-        bigint id_solicitud PK
-        bigint id_profesor FK
-        date fecha
-        varchar estado
-        varchar tipo_lectivo
-        varchar motivo
-    }
-    USUARIOS {
-        bigint id_usuario PK
-        varchar username UK
-        varchar password
-        varchar rol
-        bigint id_profesor FK
-    }
-    FICHAJES {
-        bigint id_fichaje PK
-        bigint id_profesor FK
-        datetime entrada
-        datetime salida
-    }
-    BLOQUEOS_CALENDARIO {
-        bigint id PK
-        date fecha_inicio
-        date fecha_fin
-        varchar tipo
-    }
-    CONFIGURACION {
-        varchar clave PK
-        varchar valor
-    }
-</code></pre>
-<p>Cada grupo, sesión, solicitud y fichaje pertenece a un profesor. Cada sesión pertenece también a un grupo. La cuenta puede no tener profesor; un profesor puede tener como máximo una cuenta vinculada. El administrador inicial no tiene profesor asociado.</p>
-<p>El diagrama resume claves y campos relevantes. La tabla siguiente completa los datos del profesor. <code>PK</code> identifica una clave primaria, <code>FK</code> una clave externa y <code>UK</code> un valor único; <code>usuarios.id_profesor</code> es además único y opcional. El motivo y la salida del fichaje también son opcionales.</p>
+<p>La base de datos <code>gestion_digital_permisos</code> contiene ocho tablas, comprobadas en phpMyAdmin.</p>
+<p><img alt="Relaciones principales del modelo" src="../assets/modelo.svg" /></p>
+<p><em>Esquema simplificado de las relaciones del modelo JPA. No representa todos los atributos.</em></p>
 <h2 id="tablas">Tablas</h2>
 <table>
 <thead>
 <tr>
 <th>Tabla</th>
-<th>Clave primaria</th>
-<th>Datos principales</th>
+<th>Finalidad</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>profesores</code></td>
-<td><code>id_profesor</code>, autogenerada</td>
-<td>Nombre, apellidos, DNI único, CP, localidad, teléfono, dirección, cuerpo, especialidad y departamento</td>
-</tr>
-<tr>
-<td><code>grupos_alumnado</code></td>
-<td><code>cod_grupo</code>, texto de hasta 30 caracteres</td>
-<td><code>id_profesor</code> obligatorio</td>
-</tr>
-<tr>
-<td><code>sesiones_horario</code></td>
-<td><code>id_sesion</code>, autogenerada</td>
-<td>Grupo, profesor, hora de inicio, hora final y día de la semana</td>
-</tr>
-<tr>
-<td><code>moscosos_solicitudes</code></td>
-<td><code>id_solicitud</code>, autogenerada</td>
-<td>Profesor, fecha del permiso, estado, tipo lectivo y motivo opcional</td>
-</tr>
-<tr>
-<td><code>bloqueos_calendario</code></td>
-<td><code>id</code>, autogenerada</td>
-<td>Fecha inicial, final y tipo descriptivo</td>
-</tr>
-<tr>
-<td><code>configuracion</code></td>
-<td><code>clave</code>, texto de hasta 60 caracteres</td>
-<td><code>valor</code>, texto de hasta 100 caracteres</td>
+<td>Datos del profesorado.</td>
 </tr>
 <tr>
 <td><code>usuarios</code></td>
-<td><code>id_usuario</code>, autogenerada</td>
-<td>Username único, hash de contraseña, rol y profesor opcional con unicidad</td>
+<td>Cuenta, hash de contraseña, rol y vínculo opcional con profesor.</td>
+</tr>
+<tr>
+<td><code>moscosos_solicitudes</code></td>
+<td>Fecha, estado, tipo y motivo del permiso.</td>
+</tr>
+<tr>
+<td><code>bloqueos_calendario</code></td>
+<td>Intervalos de fechas restringidas.</td>
 </tr>
 <tr>
 <td><code>fichajes</code></td>
-<td><code>id_fichaje</code>, autogenerada</td>
-<td>Profesor, entrada obligatoria y salida nullable</td>
+<td>Entrada y salida por profesor.</td>
+</tr>
+<tr>
+<td><code>grupos_alumnado</code></td>
+<td>Grupos asociados a profesores.</td>
+</tr>
+<tr>
+<td><code>sesiones_horario</code></td>
+<td>Sesiones, horas, profesor y grupo.</td>
+</tr>
+<tr>
+<td><code>configuracion</code></td>
+<td>Parámetros de la aplicación.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="enumerados-y-formatos">Enumerados y formatos</h2>
-<table>
-<thead>
-<tr>
-<th>Concepto</th>
-<th>Valores o formato</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>EstadoSolicitud</code></td>
-<td><code>PENDIENTE</code>, <code>APROBADA</code>, <code>RECHAZADA</code></td>
-</tr>
-<tr>
-<td><code>TipoLectivo</code></td>
-<td><code>LECTIVO</code>, <code>NO_LECTIVO</code></td>
-</tr>
-<tr>
-<td><code>DiaSemana</code></td>
-<td><code>LUNES</code>, <code>MARTES</code>, <code>MIERCOLES</code>, <code>JUEVES</code>, <code>VIERNES</code></td>
-</tr>
-<tr>
-<td><code>Rol</code></td>
-<td><code>ADMIN</code>, <code>PROFESOR</code></td>
-</tr>
-<tr>
-<td>Fechas de permisos y bloqueos</td>
-<td><code>LocalDate</code>; JSON <code>yyyy-MM-dd</code></td>
-</tr>
-<tr>
-<td>Horas de sesiones</td>
-<td><code>LocalTime</code></td>
-</tr>
-<tr>
-<td>Entrada y salida</td>
-<td><code>Instant</code>; JSON de instante UTC con sufijo <code>Z</code></td>
-</tr>
-</tbody>
-</table>
-<p>El motivo de la solicitud es nullable y admite hasta 200 caracteres. La API lo conserva si un <code>PUT</code> omite el campo o envía <code>null</code>; una cadena vacía lo borra. Flutter todavía no lo representa en su modelo.</p>
-<p>Un fichaje con <code>salida = null</code> permanece abierto aunque se cierre la aplicación o cambie el día. Se permiten varios intervalos cerrados por jornada.</p>
-<h2 id="integridad-y-reglas">Integridad y reglas</h2>
-<ul>
-<li>DNI y username tienen unicidad en sus tablas; <code>usuarios.id_profesor</code> también es único.</li>
-<li>Las claves externas mantienen las relaciones con profesores y grupos.</li>
-<li>El SQL incluye comprobaciones para el orden de fechas de los bloqueos, el orden de horas de las sesiones y los valores del tipo lectivo.</li>
-<li>La prevención de solicitudes repetidas, los solapes y la capacidad diaria se comprueban en servicios; no hay una restricción única de profesor y fecha en el SQL.</li>
-<li><code>fichajes</code> tiene el índice <code>idx_fichajes_profesor_salida</code>. La exclusión de dos fichajes abiertos se aplica bloqueando la fila del profesor dentro de la transacción, sin una restricción única equivalente en la tabla.</li>
-<li>No se configura borrado en cascada para eliminar el historial de un profesor.</li>
-</ul>
-<h2 id="parametros-y-datos-iniciales">Parámetros y datos iniciales</h2>
-<p><code>ConfiguracionService</code> crea <code>capacidad_diaria = "5"</code> si la clave falta. Representa el máximo de solicitudes aprobadas para una misma fecha, sin separar tipos lectivos.</p>
-<p><code>DataSeeder</code> crea las cuentas de ejemplo únicamente si <code>usuarios</code> está vacía. Vincula la cuenta PROFESOR al profesor con ID 1 si existe; si no existe, crea un profesor ficticio y vincula la cuenta a ese registro. No actualiza las cuentas existentes al reiniciar.</p>
-<h2 id="sql-de-instalacion-y-esquema-jpa">SQL de instalación y esquema JPA</h2>
-<p>El archivo <code>apiProyecto/database/gestion_digital_permisos.sql</code> contiene siete tablas, incluida <code>fichajes</code> y la columna <code>motivo</code>. <strong>No incluye la tabla <code>configuracion</code></strong>, que pertenece al modelo JPA y se crea con <code>spring.jpa.hibernate.ddl-auto=update</code>; su valor inicial se inserta desde el servicio.</p>
-<p>Las instrucciones <code>CREATE TABLE IF NOT EXISTS</code> no migran tablas existentes. Hibernate intenta actualizar el esquema, pero no debe suponerse que corrija restricciones antiguas. El esquema efectivamente instalado debe revisarse por separado.</p>
-<p>Una instalación antigua puede conservar <code>NO LECTIVO</code>, incompatible con el enum actual <code>NO_LECTIVO</code>. La propuesta de revisión está en <code>apiProyecto/database/revision_tipo_lectivo.txt</code>; no es una migración ejecutada.</p>
-<h2 id="datos-todavia-no-modelados">Datos todavía no modelados</h2>
-<p>No existen campos para curso, fecha de presentación, saldo de días, fecha o autor de resolución, motivo de denegación, plan de actividades ni historial de estados. Tampoco existe un estado ANULADA: anular una pendiente elimina su fila.</p>
+<p><img alt="Ocho tablas en phpMyAdmin" src="../assets/mysql-tablas.png" /></p>
+<p>La tabla de fichajes permite que entrada y salida pertenezcan al mismo registro. La salida permanece vacía mientras el fichaje está abierto.</p>
 
 
 
