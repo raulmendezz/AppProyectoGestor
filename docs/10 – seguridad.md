@@ -69,6 +69,12 @@ El fichaje se protege mediante autorización exclusiva para PROFESOR y bloqueo t
 
 Las URL de reserva utilizan HTTP local; Android permite tráfico sin TLS. El código no aporta una configuración de despliegue HTTPS. Para un uso real con datos personales quedan por preparar el transporte seguro, las copias de seguridad, la retención de datos y el control de acceso al entorno.
 
-El profesor de inicialización y el XML de ejemplo contienen datos ficticios. No se ha inspeccionado el contenido de una base en uso y no se afirma que todos sus datos sean de prueba.
+Para la demostración usamos una base aislada con cuentas de prueba y el XML de ejemplo.
 
 La aplicación no incorpora auditoría de accesos o cambios ni conservación de las solicitudes anuladas. Estos mecanismos siguen pendientes, junto con la validación del procedimiento de protección de datos del centro.
+
+## Publicación y privacidad
+
+En la presentación aparecen los nombres de pila del equipo. Los ejemplos usan datos ficticios. MkDocs también copia archivos que se añadan a `docs/`, así que dejamos fuera el enunciado original, las capturas con datos y los volcados de la base. Antes de publicar, revisamos las páginas generadas y su índice de búsqueda.
+
+Si también se hace público el repositorio de código, revisar sus ramas e historial, incluidos los metadatos de autor. Si alguna credencial presente en un commit se ha reutilizado fuera de pruebas, revocarla o rotarla antes de publicar. [Guía de GitHub sobre datos sensibles en el historial](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

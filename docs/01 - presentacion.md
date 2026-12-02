@@ -1,41 +1,18 @@
 # Presentación del proyecto
 
-## Título y descripción
+Somos Marcel, Raúl y Samuel, tres estudiantes de 2.º de Desarrollo de Aplicaciones Multiplataforma. En este proyecto intermodular trabajamos sobre las solicitudes de permiso por asuntos particulares del profesorado.
 
-**Gestión digital de permisos por asuntos particulares.**
+El punto de partida era un formulario en papel o escaneado. El profesor lo entrega a dirección y espera la respuesta. Queríamos que pudiera hacer la solicitud y ver su estado desde el móvil, y que dirección pudiera revisar los permisos de un día desde el ordenador.
 
-El proyecto responde a la necesidad de digitalizar las solicitudes de permisos del profesorado del IES Marcos Zaragoza. El procedimiento de partida utiliza formularios en papel o escaneados, que la dirección revisa para autorizar o denegar cada permiso.
+El resultado es una aplicación móvil con Flutter, una de escritorio con WPF y una API de Spring Boot que guarda los datos de las dos. En esta versión, el profesor puede pedir un día, seguir el estado de su solicitud y anularla mientras esté pendiente. Dirección puede resolverla en WPF y gestionar los bloqueos del calendario. También integramos el fichaje en ambos clientes.
 
-La solución centraliza los datos en una API REST y ofrece dos clientes: una aplicación móvil desarrollada con Flutter y una aplicación de escritorio para Windows con WPF. Además de la gestión de permisos, incorpora el registro de entradas y salidas del profesorado.
+## El encargo y la entrega
 
-## Objetivos
+El enunciado toma como referencia la Instrucción 1/2026 y el modelo de solicitud del 03/09/2026. A partir del encargo, [anotamos qué reglas cubre la aplicación](03%20%E2%80%93%20analisis-requisitos.md#cobertura-de-las-reglas-del-enunciado) y cuáles quedan por resolver, como el saldo por curso o la motivación de una denegación.
 
-- Permitir que cada docente cree y consulte sus solicitudes y anule las pendientes.
-- Facilitar a la dirección la consulta y resolución de solicitudes y el mantenimiento de bloqueos del calendario.
-- Aplicar en el servidor las comprobaciones implementadas de fechas bloqueadas, duplicados, capacidad diaria y transiciones de estado.
-- Compartir entre móvil y escritorio el estado de los permisos y del fichaje.
-- Permitir cambiar las credenciales propias y la dirección del servidor desde los clientes.
-
-El saldo de días, los plazos completos del procedimiento, la motivación de las resoluciones y la auditoría de cambios forman parte de los objetivos pendientes.
-
-## Equipo de trabajo
-
-| Nombre | Grupo |
+| Entregable | Dónde está en la memoria |
 |---|---|
-| Marcel | 2.º DAM |
-| Raúl | 2.º DAM |
-| Samuel | 2.º DAM |
-
-## Centro
-
-IES Marcos Zaragoza, Villajoyosa (Alicante). Curso 2026/2027.
-
-El curso y los integrantes han sido confirmados por el equipo. La planificación por sprints se mantiene como propuesta provisional; las fechas reales no coincidieron exactamente con las previstas.
-
-## Referencias y alcance de la memoria
-
-La propuesta inicial cita la Instrucción 1/2026 de la Dirección General de Personal Docente, el modelo de solicitud fechado el 03/09/2026, el diagrama E/R inicial y una propuesta de sprints.
-
-La revisión de esta memoria se basa en los archivos de `apiProyecto`, `AppMovilFlutter`, `AppEscritorioWPF` y la configuración de MkDocs. No se aportan aquí los documentos normativos originales ni una validación de cumplimiento completo.
-
-La documentación se organiza con MkDocs Material y puede generar un sitio estático. En esta copia no se incluye evidencia de una publicación vigente en GitHub Pages.
+| Análisis de actores, requisitos y reglas | [Análisis de requisitos](03%20%E2%80%93%20analisis-requisitos.md) |
+| Modelo E/R, tablas y datos de prueba | [Modelo de datos](06%20%E2%80%93%20modelo_datos.md) e [importación XML](08%20%E2%80%93%20desarrollo.md#importacion-xml) |
+| Entregas y organización del código | [Evolución del proyecto](05%20%E2%80%93%20planificacion.md#como-fue-avanzando-el-proyecto) y [mapa de código](08%20%E2%80%93%20desarrollo.md#mapa-de-codigo-por-funcion) |
+| Instalación, pruebas y demostración | [Puesta en marcha](11%20%E2%80%93%20puesta_marcha.md), [plan de pruebas](09%20%E2%80%93%20pruebas.md) y [guion de demostración](12%20%E2%80%93%20manuales.md#guion-para-la-demostracion) |

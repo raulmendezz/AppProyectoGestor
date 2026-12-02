@@ -28,10 +28,10 @@ La sesión de los clientes se mantiene en memoria. La URL del servidor se guarda
 | Springdoc OpenAPI | 3.0.1 | Swagger UI y especificación OpenAPI |
 | Flutter y Dart | Dart `^3.13.5` en `pubspec.yaml` | Cliente móvil |
 | Provider, http, intl y shared_preferences | `pubspec.yaml` | Estado, peticiones, fechas y URL persistente |
-| C# y WPF | `net9.0-windows` | Cliente de escritorio |
+| C# y WPF | `net10.0-windows` | Cliente de escritorio |
 | MkDocs Material | Tema indicado en `mkdocs.yml` | Memoria técnica |
 
-El destino de WPF es **.NET 9 para Windows**. Los README existentes recomiendan el SDK de .NET 10 para el entorno de desarrollo; eso no cambia el `TargetFramework` del proyecto ni elimina el requisito del runtime correspondiente al ejecutarlo.
+WPF se compila y ejecuta en Windows con el SDK de .NET 10. La versión de destino está en `AppEscritorioWPF/AppEscritorioGestor.csproj`.
 
 El repositorio contiene proyectos Android e iOS para Flutter. La presencia del proyecto iOS no acredita una compilación o validación funcional de esa plataforma. No se incluyen proyectos Flutter web o Windows.
 
@@ -77,4 +77,4 @@ Las consultas de sesiones por día y el bloqueo de profesor para fichaje utiliza
 | `Models` | Modelos y conversiones de JSON, fechas y enumerados |
 | `App.xaml` | Colores, estilos y recursos visuales |
 
-La lógica de interfaz utiliza código asociado a las vistas y eventos que recibe la ventana principal. No hay una capa de ViewModels que permita describirlo como una implementación MVVM.
+La lógica de interfaz utiliza código asociado a las vistas y eventos que recibe la ventana principal. El [mapa de código por función](08%20%E2%80%93%20desarrollo.md#mapa-de-codigo-por-funcion) indica dónde empieza cada flujo.

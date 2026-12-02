@@ -1,14 +1,10 @@
 # Pruebas y validación
 
-## Alcance de la evidencia
+## Qué hemos comprobado
 
-La revisión de documentación del **30/11/2026** contrasta los archivos fuente, el modelo, el SQL y las configuraciones de los tres módulos. No equivale a ejecutar la API, los clientes o una batería funcional contra la base de datos.
+La documentación se comprobó generando el sitio con `mkdocs build --strict`. El funcionamiento de la aplicación se comprueba por separado, con la API y los dos clientes conectados a la misma base de pruebas.
 
-La versión anterior de esta página registraba como correctas pruebas manuales de login, solicitudes, resolución y bloqueos en WPF. Se conserva ese antecedente, pero no se dispone aquí de fecha de ejecución, capturas, logs ni datos de entorno para reproducirlo como validación de la versión actual.
-
-En la segunda revisión se ha validado la documentación con `py -m mkdocs build --strict --site-dir .tmp-docs-review`. Se han comprobado los enlaces y anclas locales del HTML generado, los dos ejemplos JSON, el equilibrio de los bloques de código y la estructura de las tablas. Las 14 páginas están en la navegación y los tres diagramas Mermaid se incluyen en la salida HTML.
-
-También se han contrastado las ocho entidades con las siete tablas del SQL, las nueve rutas base de controladores y las nueve variables de entorno de `application.properties`. Los 15 requisitos funcionales, ocho casos de uso y 39 pruebas previstas tienen identificadores únicos, y las referencias del apartado de requisitos corresponden a pruebas existentes. Esta comprobación usa MkDocs 1.6.1, Material 9.8.1 y PyMdown Extensions 13.1 instalados en el entorno de revisión; sus versiones no están fijadas como dependencias del proyecto.
+En una versión anterior anotamos como correctos el inicio de sesión, el envío y la resolución de solicitudes y los bloqueos en WPF. Volveremos a pasar esos casos con la versión actual y a guardar la fecha, los datos de prueba y el resultado.
 
 ## Pruebas automatizadas disponibles
 
@@ -80,6 +76,18 @@ Todos los casos de esta tabla están **pendientes de ejecución en esta revisió
 - Crear un bloqueo sobre una solicitud existente: actualmente no se modifica la solicitud y resolver no vuelve a validar el bloqueo.
 - Fallo al cargar bloqueos o solicitudes antes de pedir un día: comprobar especialmente WPF, donde el calendario solo aplica sus restricciones después de una carga correcta y el botón de envío no exige que esa carga haya terminado.
 - Revisar el esquema real de una instalación antigua con `NO LECTIVO`, sin aplicar una migración a partir de suposiciones.
+
+## Pruebas de reglas pendientes del enunciado
+
+Estos casos se incorporarán a la aceptación cuando se acuerde e implemente cada regla. Los resultados esperados se concretarán con el criterio del centro.
+
+| Regla | Casos que debe cubrir la prueba |
+|---|---|
+| Curso, saldo y nombramientos | Cambio de curso, agotamiento de un tipo de día, nombramiento parcial y sucesión de dos nombramientos dentro del mismo curso. |
+| Plazos y excepciones | Un día antes y en el mínimo de siete días, límite de un mes según el calendario y registro de una excepción revisada. |
+| Calendario y consecutividad | Primer y último día lectivo de cada ventana restringida, fiesta local aplicable y permiso en viernes con una segunda solicitud el lunes. |
+| Capacidad y turnos | Salto de 20 a 21 docentes y de 200 a 201, reparto que da fracciones y prioridad de quien aún no ha disfrutado permisos. |
+| Resolución, plan y trazabilidad | Denegación motivada, estado tras un plazo sin respuesta, registro de autor y fecha, comprobación del plan de actividades y derivación de una solicitud de dirección. |
 
 ## Registro de resultados
 

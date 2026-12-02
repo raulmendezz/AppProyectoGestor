@@ -139,6 +139,8 @@ El valor debe ser un entero no negativo. Cero impide nuevas aprobaciones; no eli
 
 El formato exige los diez campos del profesor, sin ID ni atributos XML. Los DNI no pueden repetirse en el archivo ni existir en la base. No se crean usuarios ni contraseñas. La importación de grupos y horarios y una pantalla de carga en clientes quedan pendientes.
 
+El [ejemplo de XML](08%20%E2%80%93%20desarrollo.md#ejemplo-de-xml) sirve para preparar la primera carga.
+
 ### Cuentas y mantenimiento
 
 Los CRUD de profesores, grupos y horarios están disponibles para ADMIN en la API. No hay endpoint de alta o restablecimiento de usuarios.
@@ -146,3 +148,11 @@ Los CRUD de profesores, grupos y horarios están disponibles para ADMIN en la AP
 Las variables `ADMIN1_*` y `USER1_*` solo inicializan una base sin usuarios. No se deben borrar cuentas para intentar recuperar credenciales; esa recuperación requiere un procedimiento de administración todavía no implementado.
 
 La guía para instalar y arrancar los módulos está en [Puesta en marcha](11%20%E2%80%93%20puesta_marcha.md).
+
+## Guion para la demostración
+
+Podemos repartir la demostración en tres partes, con una base de pruebas y cuentas ficticias.
+
+1. **Flutter.** Entramos como profesor, pedimos un día y mostramos cómo queda pendiente. Después fichamos.
+2. **WPF.** Entramos como administrador y resolvemos la solicitud. Actualizamos la lista de Flutter para ver el cambio. Luego entramos en WPF como profesor y cerramos el fichaje que quedó abierto desde el móvil.
+3. **API y datos.** Importamos el XML desde Swagger. Repetimos la carga para mostrar el aviso de duplicado. Terminamos explicando [qué partes del enunciado cubrimos](03%20%E2%80%93%20analisis-requisitos.md#cobertura-de-las-reglas-del-enunciado) y qué queda pendiente.

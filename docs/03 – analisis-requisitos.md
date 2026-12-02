@@ -58,6 +58,25 @@ Las restricciones de fines de semana, fechas anteriores a hoy y selección hasta
 
 Crear un bloqueo no modifica las solicitudes ya existentes. La resolución comprueba estado y capacidad, sin volver a comprobar si después se añadió un bloqueo para esa fecha.
 
+## Cobertura de las reglas del enunciado
+
+La tabla sigue los apartados 3 a 6 del enunciado del Proyecto Intermodular. Las condiciones descritas son las del encargo académico. La implantación en un centro requiere validar su interpretación y los datos de cada curso.
+
+| Regla del enunciado | Estado y decisión pendiente |
+|---|---|
+| Cupo anual de hasta seis días, tres lectivos y tres no lectivos, del 1 de septiembre al 31 de julio. El saldo no pasa al curso siguiente. | **Pendiente.** El sistema registra el tipo de la solicitud. Faltan curso, saldo por tipo y criterio de consumo para distinguir días solicitados, aprobados y disfrutados. |
+| Proporcionalidad según la duración de los nombramientos, conservando el saldo pendiente entre nombramientos del mismo curso. | **Pendiente.** Faltan datos de nombramientos y un criterio validado de cómputo y redondeo. |
+| Antelación de siete días naturales a un mes, con revisión de circunstancias excepcionales. | **Pendiente.** Los clientes ofrecen un intervalo de selección distinto y falta la fecha de presentación. Queda por diseñar cómo se registra y revisa una excepción. |
+| Resolución expresa, denegación motivada y silencio negativo. | **Parcial.** Dirección resuelve pendientes en WPF y el estado pendiente nunca se contabiliza como aprobado. Faltan la motivación de la denegación y la gestión del silencio. El motivo opcional del formulario pertenece a la solicitud del docente. |
+| Fechas restringidas al inicio y final del curso, alrededor de Navidad, Pascua y fiestas locales, durante evaluaciones y entre las evaluaciones finales. | **Parcial.** ADMIN puede definir intervalos de bloqueo. Faltan el calendario lectivo por curso, el cálculo de las ventanas de siete días lectivos y la comprobación al resolver una solicitud previa al bloqueo. |
+| Evitar permisos en días lectivos consecutivos, considerando viernes y lunes consecutivos. | **Pendiente.** El servidor comprueba duplicados de una misma fecha. Falta comparar fechas lectivas consecutivas entre solicitudes y permisos autorizados. |
+| Límite de docentes por día lectivo según la plantilla. El enunciado fija un cupo de 1 hasta 20 docentes, uno más por cada tramo de 20 hasta 200, y 11 por encima de 200. | **Parcial.** La API aplica una capacidad diaria global configurable, con valor inicial 5, a todas las aprobaciones. Faltan el cálculo a partir de la plantilla y la aplicación específica a días lectivos. |
+| Reparto proporcional entre turnos y prioridad para quien todavía no ha disfrutado permisos. | **Pendiente.** Hay que modelar los turnos y documentar el criterio de redondeo y las prioridades que acuerde el centro. |
+| Autorización humana condicionada al servicio y tramitación de solicitudes de dirección ante la Dirección Territorial. | **Parcial.** ADMIN revisa y resuelve en WPF. Quedan por definir el perfil de gestión diferenciado y el flujo territorial. |
+| Plan de actividades para el alumnado. | **Pendiente.** Hay que acordar qué dato acredita su entrega y en qué punto se comprueba. |
+
+El fichaje compartido amplía la aplicación. La importación se puede demostrar con profesorado ficticio, mientras que la carga de grupos y horarios, los informes por turno y saldo y la trazabilidad de cambios forman parte de los entregables pendientes. El [plan de pruebas](09%20%E2%80%93%20pruebas.md#pruebas-de-reglas-pendientes-del-enunciado) recoge los casos que habrá que ejecutar al completar esas reglas.
+
 ## Casos de uso
 
 | Caso | Actor | Secuencia y resultado |
@@ -101,4 +120,4 @@ Estos criterios se concretan en los casos del [plan de pruebas](09%20%E2%80%93%2
 | RF12 · Avisos | Consulta en Flutter | P33, P38 |
 | RF13–RF15 · Funciones pendientes | Por definir al concretar su alcance | Se añadirán criterios específicos antes de implementarlas |
 
-Las pruebas de capacidad y duplicados describen operaciones secuenciales. Los escenarios simultáneos figuran por separado en Pruebas y validación, porque su garantía requiere trabajo adicional.
+Las pruebas de capacidad y duplicados describen operaciones secuenciales. Los [escenarios simultáneos](09%20%E2%80%93%20pruebas.md#escenarios-pendientes-de-robustez) figuran en el plan de pruebas. El [mapa de código](08%20%E2%80%93%20desarrollo.md#mapa-de-codigo-por-funcion) enlaza estos requisitos con los componentes y los manuales.

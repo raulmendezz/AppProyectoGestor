@@ -5,13 +5,11 @@
 | Componente | Requisito según los archivos del proyecto |
 |---|---|
 | Base de datos | MySQL; el entorno local también contempla MariaDB desde XAMPP |
-| API | JDK 17 compatible con el proyecto y Maven Wrapper incluido |
-| WPF | Windows, SDK compatible con `net9.0-windows` y runtime de escritorio .NET 9 para ejecutar |
+| API | JDK 17 y Maven Wrapper incluido |
+| WPF | Windows y SDK de .NET 10 para el proyecto `net10.0-windows` |
 | Flutter | SDK de Flutter cuyo Dart satisfaga `^3.13.5`; emulador o dispositivo con herramientas Android |
 | iOS | Proyecto incluido; requiere entorno macOS/Xcode y validación específica pendiente |
 | Documentación | Python, MkDocs y Material para MkDocs |
-
-Los README recomiendan el SDK de .NET 10 como herramienta de desarrollo. El proyecto WPF sigue dirigido a .NET 9; comprobar el runtime disponible si se compila con un SDK posterior.
 
 Cada bloque de comandos de esta página parte de una terminal en la **carpeta raíz del proyecto**, salvo cuando se indica que continúa en la misma terminal.
 
@@ -74,6 +72,8 @@ cd apiProyecto
 
 También puede abrirse `apiProyecto/src/main/java/com/example/api_bloqueoDias/ApiBloqueoDiasApplication.java` en VS Code y ejecutar con **F5**, con el soporte de Java instalado y las mismas variables disponibles.
 
+`java -version` permite comprobar el JDK activo en la terminal. Si hay varias versiones instaladas, comprobar también el JDK que utiliza el editor.
+
 Esperar al arranque completo. Por defecto:
 
 - API: `http://localhost:8080`.
@@ -104,7 +104,7 @@ dotnet --list-sdks
 dotnet --list-runtimes
 ```
 
-La aplicación requiere el entorno de escritorio correspondiente a su destino `net9.0-windows`.
+La aplicación requiere el runtime de escritorio correspondiente a `net10.0-windows`.
 
 ## 5. Ejecutar Flutter
 
@@ -159,7 +159,22 @@ El sitio de desarrollo se sirve por defecto en `http://127.0.0.1:8000`. En la mi
 py -m mkdocs build --strict
 ```
 
-La salida predeterminada es `site/`. En otros entornos se puede sustituir `py` por el comando de Python instalado. No se incluyen versiones fijadas de las dependencias de documentación ni un flujo de publicación en esta copia.
+La salida predeterminada es `site/`. Si el lanzador `py` no encuentra la instalación en Windows, usar la ruta del intérprete instalado. Por ejemplo, en PowerShell se puede ejecutar `& "<ruta a python.exe>" -m mkdocs build --strict`. En otros sistemas, sustituir `py` por el comando de Python instalado.
+
+## 8. Publicar la memoria en GitHub Pages
+
+1. Revisar [publicación y privacidad](10%20%E2%80%93%20seguridad.md#publicacion-y-privacidad) y comprobar las páginas generadas.
+2. Desde la raíz, ejecutar el comando. MkDocs genera la memoria y sube el resultado a la rama `gh-pages` de `origin`.
+
+```powershell
+py -m mkdocs gh-deploy --strict
+```
+
+3. En **Settings → Pages**, seleccionar **Deploy from a branch**, rama `gh-pages` y carpeta `/ (root)`. Abrir la URL publicada y comprobar el inicio, la búsqueda y al menos un enlace a otro apartado.
+
+GitHub Pages sirve el HTML generado desde `docs/`. La API, la base de datos y los dos clientes se ejecutan según los pasos anteriores. En un repositorio público, el código y su historial de Git son consultables independientemente del sitio de Pages.
+
+[Publicación en MkDocs](https://www.mkdocs.org/user-guide/deploying-your-docs/#project-pages) · [Configuración de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Diagnóstico
 

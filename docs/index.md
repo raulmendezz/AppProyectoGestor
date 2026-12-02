@@ -1,65 +1,27 @@
-# Documentación del proyecto
+# Gestión digital de permisos por asuntos particulares
 
-**Gestión digital de permisos por asuntos particulares**  
-IES Marcos Zaragoza, Villajoyosa (Alicante) · Proyecto Intermodular, 2.º DAM · Curso 2026/2027
+Proyecto intermodular de un equipo de tres estudiantes de 2.º DAM · Curso 2026/2027
 
-Equipo: Marcel, Raúl y Samuel.
+Partimos de un trámite que se hacía en papel. Queríamos que un profesor pudiera pedir un día y consultar desde el móvil si seguía pendiente, y que dirección pudiera revisar esa misma solicitud desde el ordenador.
 
-## Estado de esta documentación
+Lo primero que subimos a Git fue el prototipo en Flutter. Después conectamos el inicio de sesión, las solicitudes y el calendario a la API. Cuando añadimos WPF, ya podíamos trabajar sobre la misma solicitud desde dos aplicaciones. [Así fue avanzando el proyecto](05%20%E2%80%93%20planificacion.md#como-fue-avanzando-el-proyecto).
 
-Revisión del código y de la configuración disponible a **30 de noviembre de 2026**.
+## Qué funciona hoy
 
-El proyecto reúne una API REST con Spring Boot, una aplicación móvil Flutter y un cliente de escritorio WPF. Permite solicitar permisos, consultar su estado y registrar entradas y salidas del profesorado. La dirección utiliza WPF o la API para resolver solicitudes y mantener los bloqueos del calendario.
-
-Esta memoria describe las funciones presentes en el código. Los requisitos iniciales que aún no tienen implementación se identifican como pendientes; la referencia a la Instrucción 1/2026 expresa el contexto del proyecto, sin acreditar una validación normativa completa.
-
-El equipo ha confirmado el curso 2026/2027 y el carácter provisional de la planificación por sprints. Sus fechas previstas no coinciden exactamente con las fechas reales de desarrollo.
-
-## Guía de lectura
-
-| Apartado | Contenido |
-|---|---|
-| [Presentación](01%20-%20presentacion.md) | Objetivo, equipo y alcance de la memoria |
-| [Caracterización](02%20%E2%80%93%20caracterizacion.md) | Problema, interesados y alcance actual |
-| [Análisis de requisitos](03%20%E2%80%93%20analisis-requisitos.md) | Funciones, reglas implementadas y criterios de aceptación |
-| [Diseño de la solución](04%20%E2%80%93%20diseno-solucion.md) | Flujos e interfaces de los dos clientes |
-| [Planificación](05%20%E2%80%93%20planificacion.md) | Calendario propuesto y seguimiento de entregables |
-| [Modelo de datos](06%20%E2%80%93%20modelo_datos.md) | Ocho entidades, relaciones y diferencias entre JPA y SQL |
-| [Arquitectura](07%20%E2%80%93%20arquitectura.md) | Tecnologías y organización de las aplicaciones |
-| [Desarrollo](08%20%E2%80%93%20desarrollo.md) | Estructura real, endpoints y decisiones de implementación |
-| [Pruebas](09%20%E2%80%93%20pruebas.md) | Evidencias disponibles y casos que deben ejecutarse |
-| [Seguridad](10%20%E2%80%93%20seguridad.md) | Permisos, credenciales y tratamiento de los datos |
-| [Puesta en marcha](11%20%E2%80%93%20puesta_marcha.md) | Preparación de la base de datos, API, clientes y MkDocs |
-| [Manuales](12%20%E2%80%93%20manuales.md) | Uso por profesorado, dirección y administración |
-| [Conclusiones](13%20%E2%80%93%20conclusiones.md) | Resultados, limitaciones y mejoras pendientes |
-
-## Funciones por cliente
-
-| Función | Flutter | WPF |
+| Tarea | Flutter | WPF |
 |---|---|---|
-| Inicio de sesión y perfil | Sí | Sí |
-| Solicitudes propias del profesor y anulación de pendientes | Sí | Sí |
-| Motivo opcional de la solicitud | Sin formulario ni visualización | Sí, hasta 200 caracteres |
-| Resolución de solicitudes y filtros por profesor y fecha | Sin interfaz de gestión | Sí, ADMIN |
-| Consulta de bloqueos | Sí | Sí |
-| Crear, editar y borrar bloqueos | Sin interfaz de gestión | Sí, ADMIN |
-| Fichar y desfichar | Sí, PROFESOR | Sí, PROFESOR |
-| Cambiar credenciales y servidor | Sí | Sí |
-| Avisos de solicitudes resueltas y bloqueos próximos | Sí | Sin pantalla propia |
-| Modo oscuro | Sí | Sin ajuste equivalente |
+| Iniciar sesión, ver el perfil y cambiar credenciales | Sí | Sí |
+| Pedir un día, consultar solicitudes y anular una pendiente | Sí | Sí |
+| Indicar el tipo de día y añadir un motivo | Envía la solicitud como lectiva | Permite elegir el tipo y escribir un motivo |
+| Consultar el calendario y fichar | Sí | Sí |
+| Resolver solicitudes y gestionar bloqueos | Consulta del calendario | Sí, con el perfil de administración |
+| Consultar avisos y cambiar a modo oscuro | Sí | — |
 
-La API y la base de datos son compartidas. Los cambios realizados en un cliente se consultan desde el otro al actualizar los datos; no hay sincronización mediante notificaciones en tiempo real.
+Con Swagger también podemos importar profesorado desde XML y ajustar la capacidad diaria. [Desarrollo y contrato de la API](08%20%E2%80%93%20desarrollo.md).
 
-## Cómo mantener esta base documental
+## Por dónde empezar
 
-Los identificadores RF, CU y P permiten relacionar requisitos, casos de uso y pruebas. Se conservan cuando una función evoluciona; los identificadores nuevos se añaden sin renumerar los anteriores.
-
-| Si cambia… | Fuente que debe contrastarse | Apartados que deben revisarse |
-|---|---|---|
-| Una función o pantalla | `AppMovilFlutter/lib` y `AppEscritorioWPF/Views` | Requisitos, diseño, desarrollo, manuales y tabla de funciones de esta página |
-| Una ruta o regla de acceso | Paquetes `controller`, `service` y `security` de la API | Requisitos, desarrollo, seguridad y pruebas |
-| Una entidad o restricción | Paquete `model`, repositorios y `apiProyecto/database` | Modelo de datos, desarrollo e instalación |
-| Una dependencia o parámetro | `pom.xml`, `pubspec.yaml`, `.csproj` y `application.properties` | Arquitectura e instalación |
-| Una entrega o prueba ejecutada | Registro del equipo y evidencia de ejecución | Planificación y pruebas |
-
-En cada actualización se indica qué está implementado, qué sigue pendiente y qué se ha probado realmente. Las mejoras propuestas no se consideran entregas realizadas ni requisitos aprobados por el centro. Las fechas reales y el reparto individual se incorporarán cuando el equipo aporte sus registros.
+- [Puesta en marcha](11%20%E2%80%93%20puesta_marcha.md) para arrancar la API y las aplicaciones.
+- [Manual](12%20%E2%80%93%20manuales.md) para pedir un día, resolverlo y preparar la demostración.
+- [Requisitos del enunciado](03%20%E2%80%93%20analisis-requisitos.md#cobertura-de-las-reglas-del-enunciado) para ver qué cubre esta versión.
+- [Plan de pruebas](09%20%E2%80%93%20pruebas.md) para comprobar cada flujo con datos ficticios.
