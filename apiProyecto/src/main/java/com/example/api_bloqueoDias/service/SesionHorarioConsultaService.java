@@ -1,5 +1,6 @@
 package com.example.api_bloqueoDias.service;
 
+import com.example.api_bloqueoDias.dto.ResumenDiaDTO;
 import com.example.api_bloqueoDias.repository.SesionHorarioConsultaRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,14 +14,19 @@ public class SesionHorarioConsultaService {
         this.repository = repository;
     }
 
-    public List<Map<String, Object>> resumenPorDia() {
-        List<Map<String, Object>> resultado = new ArrayList<>();
+    public List<ResumenDiaDTO> resumenPorDia() {
+
+        List<ResumenDiaDTO> resultado = new ArrayList<>();
+
         for (Object[] fila : repository.contarPorDia()) {
-            Map<String, Object> item = new LinkedHashMap<>();
-            item.put("diaSemana", fila[0]);
-            item.put("totalSesiones", fila[1]);
-            resultado.add(item);
+            int dia = ((Number) fila[0]).intValue();
+            long total = ((Number) fila[1]).longValue();
+
+            resultado.add(new ResumenDiaDTO(dia, total));
         }
+
         return resultado;
+
+
     }
 }

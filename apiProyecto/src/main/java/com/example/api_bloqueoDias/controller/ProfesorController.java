@@ -41,7 +41,9 @@ public class ProfesorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ProfesorResumenDto.from(service.crear(entidad)));
     }
 
+    //operation hace q ese tenxto de parametro aparezca en Swagger
     @Operation(summary = "Importa profesores nuevos desde XML: todo o nada")
+
     @PostMapping(value = "/importar-xml", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ImportacionProfesoresDto> importarXml(@RequestParam("archivo") MultipartFile archivo) {
         return ResponseEntity.status(HttpStatus.CREATED).body(importacionService.importar(archivo));

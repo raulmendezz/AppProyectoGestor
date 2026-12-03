@@ -132,10 +132,10 @@ public class MoscosoSolicitudService {
     }
 
     private void validarSolicitud(MoscosoSolicitud e, Long idExcluir) {
-        // 3.1: fecha bloqueada en el calendario
+        //fecha bloqueada en el calendario
         if (e.getFecha() != null && bloqueoRepository.existsByFechaInicioLessThanEqualAndFechaFinGreaterThanEqual(e.getFecha(), e.getFecha()))
             throw new ReglaNegocioException("La fecha " + e.getFecha() + " está bloqueada en el calendario.");
-        // 3.2: mismo profesor, misma fecha
+        // mismo profesor, misma fecha
         if (e.getProfesor() != null && e.getFecha() != null) {
             boolean duplicado = idExcluir == null
                     ? repository.existsByProfesorIdProfesorAndFecha(e.getProfesor().getIdProfesor(), e.getFecha())
@@ -149,7 +149,7 @@ public class MoscosoSolicitudService {
         if (d.getProfesor() != null) a.setProfesor(d.getProfesor());
         if (d.getFecha() != null) a.setFecha(d.getFecha());
         if (d.getTipoLectivo() != null) a.setTipoLectivo(d.getTipoLectivo());
-        // Los clientes que no envían motivo conservan el texto ya registrado.
+        //los clientes que no envían motivo conservan el texto ya registrado.
         if (d.getMotivo() != null) a.setMotivo(d.getMotivo());
     }
 }
