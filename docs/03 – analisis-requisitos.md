@@ -1,27 +1,21 @@
 # Análisis de requisitos
 
-## Requisitos funcionales y cobertura
+## Funcionalidades de esta entrega
 
-La siguiente tabla describe funcionalidades presentes en el código, no una certificación de que todas sus pruebas hayan sido superadas.
-
-| Funcionalidad | Disponibilidad |
+| Profesorado · Flutter | Dirección · WPF |
 |---|---|
-| Acceso, perfil y cambio de credenciales | Flutter y WPF |
-| Solicitar permisos, consultarlos y anular pendientes | Flutter y WPF |
-| Motivo opcional y selección de tipo de día | WPF y API; Flutter envía lectivo |
-| Aprobar o rechazar solicitudes; filtros | WPF y API, ADMIN |
-| Calendario y bloqueos | Consulta en ambos; gestión en WPF y API |
-| Fichar y desfichar | Flutter y WPF, PROFESOR |
-| Avisos y tema oscuro | Flutter |
-| Configurar URL del servidor | Flutter y WPF |
-| Gestión de profesores, grupos y horarios; importación XML; capacidad diaria | API |
+| Iniciar sesión y consultar el perfil. | Iniciar sesión como administrador. |
+| Solicitar permisos, consultar estados y anular pendientes. | Consultar, filtrar, aprobar y rechazar solicitudes. |
+| Consultar calendario, bloqueos y avisos. | Consultar y gestionar bloqueos del calendario. |
+| Registrar entrada y salida. | Consultar perfil y cambiar credenciales. |
+| Cambiar tema y credenciales. | |
 
-## Reglas de negocio implementadas
+La API centraliza la gestión de datos, horarios, grupos y parámetros del sistema. El motivo opcional y el tipo de día forman parte del modelo de solicitudes.
 
-El servicio de solicitudes comprueba duplicados y fechas bloqueadas al crear o modificar; al aprobar comprueba el estado pendiente y la capacidad diaria. El fichaje comprueba que exista una única entrada abierta por profesor. La interfaz ayuda a seleccionar fechas válidas, pero no sustituye las comprobaciones del servidor.
+## Reglas de negocio
 
-## Cobertura de las reglas del enunciado
+El servidor comprueba duplicados y fechas bloqueadas al crear o modificar solicitudes. Al aprobar comprueba el estado pendiente y la capacidad diaria. El fichaje comprueba que exista una única entrada abierta por profesor.
 
-Todavía faltan reglas completas de saldo anual, plazos y días consecutivos, así como la motivación de denegaciones, el historial de cambios y la exportación de informes. La importación disponible es de profesores, no de grupos u horarios.
+## Alcance pendiente
 
-No se afirma que la aplicación cumpla todo el procedimiento administrativo. Las pruebas observadas se recogen en el [apartado de pruebas](09%20%E2%80%93%20pruebas.md).
+Quedan por completar las reglas de saldo anual, plazos y días consecutivos, así como la motivación de denegaciones, el historial de cambios y los informes. Los resultados observados se recogen en el [apartado de pruebas](09%20%E2%80%93%20pruebas.md).

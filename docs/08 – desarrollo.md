@@ -18,7 +18,10 @@
 | Solicitudes | `MoscosoSolicitudService.java` |
 | Autenticación | `AuthService.java` |
 | Fichaje | `FichajeService.java` |
-| Importación de profesores | `ProfesorImportacionService.java` |
+
+## Aplicaciones
+
+Flutter permite solicitar y consultar permisos y registrar la jornada. WPF se presenta como la herramienta de dirección para gestionar solicitudes y bloqueos. Ambos clientes utilizan la misma API REST.
 
 ## Contrato HTTP
 
@@ -31,14 +34,10 @@ Ejemplos de rutas del backend actual:
 | `PATCH /api/moscosos-solicitudes/{id}/estado` | Resolver solicitud. |
 | `POST /api/fichajes/entrada` | Fichar. |
 | `POST /api/fichajes/salida` | Desfichar. |
-| `POST /api/profesores/importar-xml` | Importar profesorado. |
 
 ![Endpoints de credenciales y fichajes en Swagger](assets/swagger-fichajes.png)
 
 ## Fichaje y concurrencia
 
-El servidor obtiene la hora y registra la entrada o salida del profesor autenticado. El servicio utiliza transacciones y bloquea el profesor durante la operación para evitar fichajes abiertos simultáneos. La prueba cruzada entre clientes se documenta en el apartado de pruebas; la concurrencia no se ha validado con una prueba específica.
+El servidor obtiene la hora y registra la entrada o salida del profesor autenticado. El servicio utiliza transacciones y bloquea el profesor durante la operación para evitar fichajes abiertos simultáneos. En esta entrega el registro de jornada se realiza desde Flutter. La concurrencia no se ha validado con una prueba específica.
 
-## Importación XML
-
-La API recibe un fichero XML y valida los datos antes de guardar los profesores. `ProfesorImportacionService` utiliza una transacción para que la carga se realice completa o se rechace. El endpoint existe en Swagger; la ejecución completa con un archivo válido e inválido queda por documentar.

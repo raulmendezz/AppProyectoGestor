@@ -9,7 +9,7 @@ Hemos trabajado conjuntamente en el análisis, diseño, programación y document
 ## El encargo y la entrega
 
 - Presentación del proyecto con sus fases, tecnologías, problemas y soluciones.
-- Demostración funcional de Flutter y WPF.
+- Demostración funcional de Flutter (profesorado) y WPF (dirección).
 - Memoria técnica escrita en Markdown y generada con MkDocs.
 
-El proyecto se encuentra en desarrollo: no pretende cubrir todavía todas las reglas del procedimiento original.
+Esta memoria recoge el alcance de la entrega del 4 de diciembre de 2026. El proyecto se encuentra en desarrollo: no pretende cubrir todavía todas las reglas del procedimiento original.

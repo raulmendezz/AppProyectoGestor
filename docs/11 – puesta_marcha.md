@@ -39,7 +39,7 @@ flutter run
 | WPF | `http://localhost:8080` |
 | Emulador Android | `http://10.0.2.2:8080` |
 
-La dirección se puede modificar en la configuración del cliente.
+Las direcciones corresponden al entorno local de desarrollo. La configuración de conexión forma parte de la puesta en marcha técnica.
 
 ## 3. Documentación
 
@@ -56,4 +56,6 @@ Para publicar desde un repositorio Git con permisos de escritura:
 python -m mkdocs gh-deploy
 ```
 
-GitHub Pages debe configurarse para servir la rama `gh-pages` desde `/ (root)`. Este procedimiento publica la memoria, no la API ni las aplicaciones.
+GitHub Pages sirve la rama `gh-pages` desde `/ (root)`. Este procedimiento publica la memoria, no la API ni las aplicaciones.
+
+[Documentación publicada](https://raulmendezz.github.io/AppProyectoGestor/)

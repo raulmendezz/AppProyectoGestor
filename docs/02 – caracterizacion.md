@@ -11,8 +11,8 @@ El uso de formularios separados dificulta centralizar la información. Queremos 
 - Digitalizar la solicitud de permisos y su consulta.
 - Facilitar la gestión administrativa y los bloqueos del calendario.
 - Compartir los datos entre móvil y escritorio mediante una API.
-- Incorporar el registro de entrada y salida del profesor.
+- Incorporar el registro de entrada y salida del profesor desde la aplicación móvil.
 
 ## Interesados
 
-Los usuarios directos son profesorado y dirección. En el código se representan mediante los roles `PROFESOR` y `ADMIN`.
+Los perfiles de la entrega son profesorado (Flutter) y dirección (WPF). En el código se representan mediante los roles `PROFESOR` y `ADMIN`.

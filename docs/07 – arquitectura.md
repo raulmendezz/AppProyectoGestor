@@ -4,14 +4,14 @@
 
 ![Arquitectura cliente-servidor](assets/arquitectura.svg)
 
-Los clientes envían peticiones HTTP a la API REST y reciben datos JSON. La API verifica la identidad y los permisos y accede a MySQL. Los clientes no se conectan directamente a la base de datos.
+En el alcance de esta entrega, Flutter es el cliente del profesorado y WPF el cliente de dirección. Los clientes envían peticiones HTTP a la API REST y reciben datos JSON. La API verifica la identidad y los permisos y accede a MySQL. Los clientes no se conectan directamente a la base de datos.
 
 ## Tecnologías utilizadas
 
 | Tecnología | Uso |
 |---|---|
 | Flutter, Dart, Provider | Interfaz móvil y estado. |
-| C#, WPF, XAML | Interfaz de escritorio. |
+| C#, WPF, XAML | Interfaz administrativa de escritorio. |
 | Java, Spring Boot, Spring Security | API, lógica de negocio y autorización. |
 | JPA, Hibernate, MySQL | Persistencia de datos. |
 | Swagger / OpenAPI | Consulta y prueba de endpoints. |
