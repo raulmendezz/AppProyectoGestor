@@ -13,7 +13,7 @@
 <title>Flutter</title>
 <path fill="#f5f7fa" stroke="#1c3a70" d="M129,-220C129,-220 12,-220 12,-220 6,-220 0,-214 0,-208 0,-208 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 129,-174 129,-174 135,-174 141,-180 141,-186 141,-186 141,-208 141,-208 141,-214 135,-220 129,-220"/>
 <text text-anchor="middle" x="70.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#1c3a70">Flutter</text>
-<text text-anchor="middle" x="70.5" y="-186.6" font-family="DejaVu Sans" font-size="13.00" fill="#1c3a70">Aplicación móvil</text>
+<text text-anchor="middle" x="70.5" y="-186.6" font-family="DejaVu Sans" font-size="13.00" fill="#1c3a70">Móvil · Profesorado</text>
 </g>
 <!-- API -->
 <g id="node3" class="node">
@@ -35,7 +35,7 @@
 <title>WPF</title>
 <path fill="#f5f7fa" stroke="#1c3a70" d="M350,-220C350,-220 185,-220 185,-220 179,-220 173,-214 173,-208 173,-208 173,-186 173,-186 173,-180 179,-174 185,-174 185,-174 350,-174 350,-174 356,-174 362,-180 362,-186 362,-186 362,-208 362,-208 362,-214 356,-220 350,-220"/>
 <text text-anchor="middle" x="267.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#1c3a70">WPF</text>
-<text text-anchor="middle" x="267.5" y="-186.6" font-family="DejaVu Sans" font-size="13.00" fill="#1c3a70">Aplicación de escritorio</text>
+<text text-anchor="middle" x="267.5" y="-186.6" font-family="DejaVu Sans" font-size="13.00" fill="#1c3a70">Escritorio · Dirección</text>
 </g>
 <!-- WPF&#45;&gt;API -->
 <g id="edge2" class="edge">

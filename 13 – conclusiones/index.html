@@ -700,7 +700,7 @@
 
 
 <h1 id="conclusiones-y-mejoras-futuras">Conclusiones y mejoras futuras</h1>
-<p>Hemos construido un prototipo que conecta dos aplicaciones a una API y una base de datos compartidas. Las pruebas realizadas muestran los estados de permisos, los bloqueos del calendario y el registro de un fichaje iniciado en WPF y cerrado en Flutter.</p>
+<p>Hemos desarrollado un prototipo que conecta dos aplicaciones a una API y una base de datos compartidas. Las pruebas muestran la gestión de permisos desde el móvil, su resolución desde dirección, los bloqueos del calendario y el registro de jornada del profesorado.</p>
 <h2 id="problemas-y-soluciones-tecnicas">Problemas y soluciones técnicas</h2>
 <table>
 <thead>
@@ -715,24 +715,19 @@
 <td>API REST y MySQL.</td>
 </tr>
 <tr>
-<td>Conectar escritorio y emulador a la API</td>
-<td>URL configurable en los clientes.</td>
-</tr>
-<tr>
 <td>Distinguir profesor y administrador</td>
-<td>Autenticación y autorización en el servidor.</td>
+<td>Autenticación y autorización por rol en el servidor.</td>
 </tr>
 <tr>
-<td>Compartir una entrada y su salida</td>
-<td>Registro centralizado de fichajes.</td>
+<td>Registrar la jornada del profesor</td>
+<td>Registro centralizado de entradas y salidas.</td>
 </tr>
 </tbody>
 </table>
-<p>Estas son decisiones de diseño comprobables; no representan una lista de incidencias históricas fechadas.</p>
 <h2 id="que-nos-queda-por-mejorar">Qué nos queda por mejorar</h2>
 <ul>
 <li>Completar las reglas administrativas pendientes, especialmente saldos y plazos.</li>
-<li>Ampliar las pruebas de errores, seguridad y concurrencia.</li>
+<li>Ampliar las pruebas de errores y seguridad.</li>
 <li>Incorporar historial de cambios, motivación de resoluciones e informes.</li>
 <li>Validar el producto con el centro antes de su implantación.</li>
 </ul>

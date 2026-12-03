@@ -494,6 +494,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aplicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aplicaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contrato-http" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -509,17 +520,6 @@
     <span class="md-ellipsis">
       
         Fichaje y concurrencia
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importacion-xml" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importación XML
       
     </span>
   </a>
@@ -718,6 +718,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aplicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aplicaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contrato-http" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -733,17 +744,6 @@
     <span class="md-ellipsis">
       
         Fichaje y concurrencia
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importacion-xml" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importación XML
       
     </span>
   </a>
@@ -824,12 +824,10 @@
 <td>Fichaje</td>
 <td><code>FichajeService.java</code></td>
 </tr>
-<tr>
-<td>Importación de profesores</td>
-<td><code>ProfesorImportacionService.java</code></td>
-</tr>
 </tbody>
 </table>
+<h2 id="aplicaciones">Aplicaciones</h2>
+<p>Flutter permite solicitar y consultar permisos y registrar la jornada. WPF se presenta como la herramienta de dirección para gestionar solicitudes y bloqueos. Ambos clientes utilizan la misma API REST.</p>
 <h2 id="contrato-http">Contrato HTTP</h2>
 <p>Ejemplos de rutas del backend actual:</p>
 <table>
@@ -860,17 +858,11 @@
 <td><code>POST /api/fichajes/salida</code></td>
 <td>Desfichar.</td>
 </tr>
-<tr>
-<td><code>POST /api/profesores/importar-xml</code></td>
-<td>Importar profesorado.</td>
-</tr>
 </tbody>
 </table>
 <p><img alt="Endpoints de credenciales y fichajes en Swagger" src="../assets/swagger-fichajes.png" /></p>
 <h2 id="fichaje-y-concurrencia">Fichaje y concurrencia</h2>
-<p>El servidor obtiene la hora y registra la entrada o salida del profesor autenticado. El servicio utiliza transacciones y bloquea el profesor durante la operación para evitar fichajes abiertos simultáneos. La prueba cruzada entre clientes se documenta en el apartado de pruebas; la concurrencia no se ha validado con una prueba específica.</p>
-<h2 id="importacion-xml">Importación XML</h2>
-<p>La API recibe un fichero XML y valida los datos antes de guardar los profesores. <code>ProfesorImportacionService</code> utiliza una transacción para que la carga se realice completa o se rechace. El endpoint existe en Swagger; la ejecución completa con un archivo válido e inválido queda por documentar.</p>
+<p>El servidor obtiene la hora y registra la entrada o salida del profesor autenticado. El servicio utiliza transacciones y bloquea el profesor durante la operación para evitar fichajes abiertos simultáneos. En esta entrega el registro de jornada se realiza desde Flutter. La concurrencia no se ha validado con una prueba específica.</p>
 
 
 

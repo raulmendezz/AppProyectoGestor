@@ -521,10 +521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#prueba-de-integracion-fichaje-multiplataforma" class="md-nav__link">
+  <a href="#registro-de-jornada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prueba de integración: fichaje multiplataforma
+        Registro de jornada
       
     </span>
   </a>
@@ -707,10 +707,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#prueba-de-integracion-fichaje-multiplataforma" class="md-nav__link">
+  <a href="#registro-de-jornada" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prueba de integración: fichaje multiplataforma
+        Registro de jornada
       
     </span>
   </a>
@@ -747,7 +747,7 @@
 
 <h1 id="pruebas-y-validacion">Pruebas y validación</h1>
 <h2 id="que-hemos-comprobado">Qué hemos comprobado</h2>
-<p>Pruebas manuales realizadas el <strong>2 de diciembre de 2026</strong> en local con datos ficticios. Los resultados siguientes se limitan a las operaciones observadas y a las capturas disponibles.</p>
+<p>Pruebas manuales en local con datos ficticios durante la preparación de la entrega. Los resultados se limitan a las operaciones observadas.</p>
 <table>
 <thead>
 <tr>
@@ -757,24 +757,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Acceso a los menús</td>
-<td>Se muestran las interfaces de profesor y administrador.</td>
+<td>Acceso y apariencia</td>
+<td>Menú del profesor en Flutter (claro y oscuro) y menú de dirección en WPF.</td>
 </tr>
 <tr>
-<td>Apariencia</td>
-<td>El menú de Flutter se muestra en tema claro y oscuro.</td>
-</tr>
-<tr>
-<td>Solicitudes</td>
-<td>Una pendiente, una aprobada y una rechazada aparecen en WPF.</td>
+<td>Gestión de solicitudes</td>
+<td>Creación y anulación en Flutter; aprobación y rechazo desde WPF.</td>
 </tr>
 <tr>
 <td>Calendario</td>
-<td>Flutter muestra esos estados y el bloqueo de exámenes.</td>
+<td>Flutter muestra los estados y el bloqueo de exámenes.</td>
 </tr>
 <tr>
-<td>Fichaje cruzado</td>
-<td>Entrada desde WPF y salida desde Flutter; ambas almacenadas en MySQL.</td>
+<td>Integración</td>
+<td>Las resoluciones de dirección aparecen al consultar los permisos desde Flutter.</td>
+</tr>
+<tr>
+<td>Registro de jornada</td>
+<td>Entrada registrada desde Flutter; se muestra la opción de desfichar.</td>
 </tr>
 <tr>
 <td>API y base de datos</td>
@@ -789,44 +789,11 @@
 <p><em>Solicitud del 4 de diciembre aprobada y del 10 rechazada.</em></p>
 <p><img alt="Calendario de Flutter" src="../assets/flutter-calendario.png" /></p>
 <p><em>Los tres estados y el bloqueo del 14 al 18 de diciembre aparecen en el calendario del profesor.</em></p>
-<h2 id="prueba-de-integracion-fichaje-multiplataforma">Prueba de integración: fichaje multiplataforma</h2>
-<p>Se registró la entrada desde WPF con el profesor de prueba y la salida desde Flutter, utilizando la misma cuenta y API.</p>
-<p><img alt="Fichaje abierto en WPF" src="../assets/wpf-fichaje.png" /></p>
-<p><img alt="Entrada y salida almacenadas en MySQL" src="../assets/mysql-fichaje.png" /></p>
-<table>
-<thead>
-<tr>
-<th>Resultado en la base de datos</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ID de fichaje</td>
-<td>1</td>
-</tr>
-<tr>
-<td>ID de profesor</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Entrada</td>
-<td>02/12/2026 21:04:05</td>
-</tr>
-<tr>
-<td>Salida</td>
-<td>02/12/2026 21:08:41</td>
-</tr>
-<tr>
-<td>Duración</td>
-<td>4 min 36 s</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Resultado:</strong> las dos marcas temporales se guardaron en el mismo registro. Las horas indicadas son las que aparecen en la base de datos, no las del reloj visible del dispositivo.</p>
+<h2 id="registro-de-jornada">Registro de jornada</h2>
+<p><img alt="Entrada registrada desde Flutter" src="../assets/flutter-fichaje.png" /></p>
+<p><em>Fotograma de la demostración real del 2 de diciembre. Se observa la confirmación de entrada y el botón Desfichar.</em></p>
 <h2 id="pruebas-pendientes">Pruebas pendientes</h2>
-<p>Falta documentar la ejecución de pruebas de credenciales incorrectas, acceso a recursos ajenos, rechazo de duplicados y fechas bloqueadas, capacidad diaria, fichajes simultáneos e importaciones XML válidas e inválidas. También falta realizar una validación con usuarios del centro.</p>
-<p>No se presenta una batería automatizada de negocio ni una validación exhaustiva del sistema.</p>
+<p>Ampliar las comprobaciones de credenciales incorrectas, acceso a recursos ajenos, duplicados, fechas bloqueadas, capacidad diaria y concurrencia. Falta validar el producto con usuarios del centro. No se afirma que todas las reglas estén verificadas.</p>
 
 
 

@@ -548,10 +548,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#matriz-de-permisos" class="md-nav__link">
+  <a href="#roles-y-uso-previsto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Matriz de permisos
+        Roles y uso previsto
       
     </span>
   </a>
@@ -707,10 +707,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#matriz-de-permisos" class="md-nav__link">
+  <a href="#roles-y-uso-previsto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Matriz de permisos
+        Roles y uso previsto
       
     </span>
   </a>
@@ -750,12 +750,12 @@
 <p>Al iniciar sesión, la API comprueba las credenciales y devuelve un JWT. Los clientes lo envían en la cabecera <code>Authorization: Bearer</code> de las peticiones protegidas. El servidor valida el token y aplica restricciones por rol.</p>
 <h2 id="contrasenas-y-cambios-de-cuenta">Contraseñas y cambios de cuenta</h2>
 <p>El código utiliza BCrypt para almacenar hashes de contraseñas. El cambio de credenciales exige la contraseña actual y la API comprueba la vigencia de los tokens frente a las credenciales actuales.</p>
-<h2 id="matriz-de-permisos">Matriz de permisos</h2>
+<h2 id="roles-y-uso-previsto">Roles y uso previsto</h2>
 <table>
 <thead>
 <tr>
-<th>Profesor</th>
-<th>Administrador</th>
+<th>Profesor · Flutter</th>
+<th>Administrador · WPF</th>
 </tr>
 </thead>
 <tbody>
@@ -765,7 +765,7 @@
 </tr>
 </tbody>
 </table>
-<p>La autorización no depende solamente de ocultar botones: las rutas y los servicios del backend también realizan comprobaciones. La validación negativa completa está pendiente.</p>
+<p>La autorización no depende solamente de ocultar botones: las rutas y los servicios del backend también realizan comprobaciones. La validación negativa completa está pendiente. El reparto de aplicaciones descrito es el alcance de esta entrega, no una certificación de las restricciones de acceso de cada cliente.</p>
 <h2 id="publicacion-y-privacidad">Publicación y privacidad</h2>
 <p>Utilizamos datos ficticios en las demostraciones. No se incluyen contraseñas, tokens ni datos reales del profesorado en las evidencias. La API se utiliza en un entorno local de pruebas; faltan HTTPS y una revisión de seguridad antes de un despliegue real.</p>
 
