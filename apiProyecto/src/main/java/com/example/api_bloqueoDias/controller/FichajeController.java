@@ -13,24 +13,28 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/fichajes")
 public class FichajeController {
- private final FichajeService service;
- public FichajeController(FichajeService service) { this.service = service; }
+    private final FichajeService service;
 
- @Operation(summary = "Consulta si el profesor conectado tiene un fichaje abierto")
- @GetMapping("/actual")
- public ResponseEntity<EstadoFichajeDto> actual(@AuthenticationPrincipal Jwt jwt) {
-  return ResponseEntity.ok(service.actual(jwt.getSubject()));
- }
+    public FichajeController(FichajeService service) {
+        this.service = service;
+    }
 
- @Operation(summary = "Registra una entrada con la hora del servidor")
- @PostMapping("/entrada")
- public ResponseEntity<FichajeDto> entrar(@AuthenticationPrincipal Jwt jwt) {
-  return ResponseEntity.status(HttpStatus.CREATED).body(service.entrar(jwt.getSubject()));
- }
+    //parte de fichajes
+    @Operation(summary = "Consulta si el profesor conectado tiene un fichaje abierto")
+    @GetMapping("/actual")
+    public ResponseEntity<EstadoFichajeDto> actual(@AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(service.actual(jwt.getSubject()));
+    }
 
- @Operation(summary = "Registra la salida del fichaje abierto")
- @PostMapping("/salida")
- public ResponseEntity<FichajeDto> salir(@AuthenticationPrincipal Jwt jwt) {
-  return ResponseEntity.ok(service.salir(jwt.getSubject()));
- }
+    @Operation(summary = "Registra una entrada con la hora del servidor")
+    @PostMapping("/entrada")
+    public ResponseEntity<FichajeDto> entrar(@AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.entrar(jwt.getSubject()));
+    }
+
+    @Operation(summary = "Registra la salida del fichaje abierto")
+    @PostMapping("/salida")
+    public ResponseEntity<FichajeDto> salir(@AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(service.salir(jwt.getSubject()));
+    }
 }

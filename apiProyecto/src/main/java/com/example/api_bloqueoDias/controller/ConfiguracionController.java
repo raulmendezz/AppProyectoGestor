@@ -13,6 +13,7 @@ import java.util.List;
 public class ConfiguracionController {
     private final ConfiguracionService service;
 
+    //controlador q recibe por http y se lo pasa a configuracionService
     public ConfiguracionController(ConfiguracionService service) {
         this.service = service;
     }
@@ -20,7 +21,6 @@ public class ConfiguracionController {
     @GetMapping
     public ResponseEntity<List<Configuracion>> listar() {
         return ResponseEntity.ok(service.listar());
-        //f
     }
 
     @GetMapping("/{clave}")

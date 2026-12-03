@@ -42,7 +42,7 @@ public class MoscosoSolicitudController {
         return ResponseEntity.ok(service.actualizar(id, entidad, jwt));
     }
 
-    // Solo ADMIN (regla en SecurityConfig)
+    // Ssolo el admin tiene acceso a este metodo
     @PatchMapping("/{id}/estado")
     public ResponseEntity<MoscosoSolicitud> cambiarEstado(@PathVariable Long id, @Valid @RequestBody CambioEstadoDto dto) {
         return ResponseEntity.ok(service.cambiarEstado(id, dto.estado()));

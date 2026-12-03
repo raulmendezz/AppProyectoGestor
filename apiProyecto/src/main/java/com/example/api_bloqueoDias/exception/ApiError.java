@@ -1,3 +1,6 @@
 package com.example.api_bloqueoDias.exception;
+
 import java.time.LocalDateTime;
-public record ApiError(LocalDateTime timestamp, int status, String error, String message, String path) {}
+
+public record ApiError(LocalDateTime timestamp, int status, String error, String message, String path) {
+}
